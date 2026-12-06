@@ -264,6 +264,16 @@ class NurulAdzanViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun refreshNotificationSchedules() {
+        viewModelScope.launch {
+            NotificationScheduler.scheduleAll(
+                appContext,
+                _uiState.value.preferences,
+                _uiState.value.worshipReminders
+            )
+        }
+    }
+
     fun onPermissionsUpdated(locationGranted: Boolean, notificationGranted: Boolean) {
         _uiState.update {
             it.copy(
