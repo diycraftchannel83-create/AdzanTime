@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">Hari Raya</string>
     <string name="ev_adha_sum">Mengenang teladan keikhlasan dan pengorbanan Nabi Ibrahim AS serta Nabi Ismail AS.</string>
     <string name="ev_adha_amalan">Solat Aidiladha, ibadah korban, dan mengagihkan daging kepada yang memerlukan.</string>
+    <string name="exact_alarm_permission_explanation">Benarkan penggera tepat supaya peringatan waktu solat dan ibadah diterima hampir pada waktu yang dijadualkan. Jika tidak dibenarkan, Android mungkin melambatkannya.</string>
+    <string name="btn_enable_exact_alarms">Aktifkan peringatan tepat pada waktunya</string>
 </resources>
