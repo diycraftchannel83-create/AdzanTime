@@ -2,6 +2,9 @@ package com.example
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
+import android.content.Intent
+import android.provider.Settings
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -144,6 +147,19 @@ fun AdzanTimeApp(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) {
         checkPermissionsAndSync()
+    }
+
+    val exactAlarmPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) {
+        viewModel.refreshNotificationSchedules()
+    }
+
+    val canScheduleExactAlarms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        (baseContext.getSystemService(android.content.Context.ALARM_SERVICE) as AlarmManager)
+            .canScheduleExactAlarms()
+    } else {
+        true
     }
 
     LaunchedEffect(Unit) {
@@ -379,6 +395,7 @@ fun AdzanTimeApp(
                         playingAudioId = state.playingAudioId,
                         hasLocationPermission = state.gpsLocation.permissionGranted,
                         hasNotificationPermission = state.hasNotificationPermission,
+                        canScheduleExactAlarms = canScheduleExactAlarms,
                         onSelectTheme = { viewModel.setThemeOption(it) },
                         onSelectDarkMode = { viewModel.setDarkModeOption(it) },
                         onSelectLanguage = { viewModel.setLanguageOption(it) },
@@ -387,6 +404,14 @@ fun AdzanTimeApp(
                         onSelectCalcMethod = { viewModel.setCalculationMethod(it) },
                         onTestAdzanNotification = { viewModel.testAdzanNotification() },
                         onRequestPermissions = { permissionLauncher.launch(requiredPermissions) },
+                        onRequestExactAlarmPermission = {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+                                    data = android.net.Uri.parse("package:${baseContext.packageName}")
+                                }
+                                exactAlarmPermissionLauncher.launch(intent)
+                            }
+                        },
                         onDismiss = {
                             viewModel.stopAudioPreview()
                             showSettingsSheet = false
