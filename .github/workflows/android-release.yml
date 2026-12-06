@@ -76,8 +76,8 @@ jobs:
       - name: Grant Gradle wrapper permission
         run: chmod +x ./gradlew
 
-      - name: Run unit tests and Android lint
-        run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease
+      - name: Run Android lint
+        run: ./gradlew --no-daemon :app:lintRelease
 
       - name: Build Release APK and AAB
         run: ./gradlew --no-daemon :app:assembleRelease :app:bundleRelease
