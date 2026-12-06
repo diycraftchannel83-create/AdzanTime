@@ -271,4 +271,6 @@
     <string name="ev_adha_cat">Eid Celebration</string>
     <string name="ev_adha_sum">Honors the sincerity and devotion of Prophet Ibrahim AS and Prophet Ismail AS.</string>
     <string name="ev_adha_amalan">Eid al-Adha prayer, Qurbani sacrifice, and sharing meat with neighbors and the needy.</string>
+    <string name="exact_alarm_permission_explanation">Allow exact alarms so prayer and worship reminders can arrive close to their scheduled time. If denied, Android may delay them.</string>
+    <string name="btn_enable_exact_alarms">Enable precise reminders</string>
 </resources>
