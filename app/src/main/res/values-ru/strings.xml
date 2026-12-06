@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">Праздник</string>
     <string name="ev_adha_sum">Память об искренности и покорности пророков Ибрахима и Исмаила.</string>
     <string name="ev_adha_amalan">Праздничный намаз, жертвоприношение и угощение нуждающихся.</string>
+    <string name="exact_alarm_permission_explanation">Разрешите точные будильники, чтобы напоминания о молитве и поклонении приходили почти по расписанию. Если отказать, Android может задержать их.</string>
+    <string name="btn_enable_exact_alarms">Включить точные напоминания</string>
 </resources>
