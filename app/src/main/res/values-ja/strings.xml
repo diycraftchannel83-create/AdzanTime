@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">礼拝時間</string>
+    <string name="nav_mosques">モスク</string>
+    <string name="nav_calendar">イスラム暦</string>
+    <string name="nav_worship">日々の礼拝</string>
+    <string name="nav_prophets">預言者物語</string>
+
+    <string name="prayer_subuh">ファジュル</string>
+    <string name="prayer_syuruq">日の出</string>
+    <string name="prayer_dzuhur">ズフル</string>
+    <string name="prayer_ashar">アスル</string>
+    <string name="prayer_maghrib">マグリブ</string>
+    <string name="prayer_isya">イシャー</string>
+
+    <string name="mode_silent">消音</string>
+    <string name="mode_notification">通知のみ</string>
+    <string name="mode_adzan">アザーン音</string>
+
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">ファジュル 20° · イシャー 18°</string>
+    <string name="calc_mwl_title">世界イスラム連盟 (MWL)</string>
+    <string name="calc_mwl_sub">ファジュル 18° · イシャー 17°</string>
+    <string name="calc_umm_title">ウンム・アルクラー</string>
+    <string name="calc_umm_sub">ファジュル 18.5° · イシャー +90分</string>
+    <string name="calc_egypt_title">エジプト測量局</string>
+    <string name="calc_egypt_sub">ファジュル 19.5° · イシャー 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">ファジュル 15° · イシャー 15°</string>
+
+    <string name="sound_makkah_title">マッカのアザーン</string>
+    <string name="sound_makkah_desc">ヒジャーズ旋法 · マスジド・ハラーム</string>
+    <string name="sound_madinah_title">マディーナのアザーン</string>
+    <string name="sound_madinah_desc">バヤーティ旋法 · 預言者のモスク</string>
+    <string name="sound_nusantara_title">ヌサンタラのアザーン</string>
+    <string name="sound_nusantara_desc">太鼓と美しい旋律</string>
+    <string name="sound_lembut_title">穏やかなチャイム</string>
+    <string name="sound_lembut_desc">静かなクリスタル音</string>
+
+    <string name="theme_zamrud_title">マディーナ・エメラルド</string>
+    <string name="theme_zamrud_sub">伝統的な深緑と温かな金色</string>
+    <string name="theme_senja_title">マッカの夕暮れ</string>
+    <string name="theme_senja_sub">温かなテラコッタと黄金の砂</string>
+    <string name="theme_qamar_title">カマルの夜</string>
+    <string name="theme_qamar_sub">静かな深夜の藍と柔らかな銀</string>
+    <string name="theme_fajar_title">ヌサンタラの夜明け</string>
+    <string name="theme_fajar_sub">朝のティールと明るいアイボリー</string>
+
+    <string name="dark_mode_system">システム設定</string>
+    <string name="dark_mode_light">ライト</string>
+    <string name="dark_mode_dark">ダーク</string>
+
+    <string name="lang_system">システム既定</string>
+    <string name="label_language">言語</string>
+
+    <string name="gps_default_location">インドネシア・ジャカルタ</string>
+    <string name="gps_default_status">既定の位置を使用中です。リアルタイム追跡には GPS を有効にしてください。</string>
+    <string name="gps_permission_missing">位置情報の権限がありません。GPS を許可してください。</string>
+    <string name="gps_updating">リアルタイム GPS 座標を更新中...</string>
+    <string name="gps_active_fmt">GPS 有効 · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">GPS 更新完了 (±%1$d m)</string>
+    <string name="gps_waiting">GPS 信号を待機中</string>
+    <string name="btn_enable_gps">GPS を有効化</string>
+    <string name="cd_refresh_gps">GPS を更新</string>
+    <string name="cd_settings">テーマとアザーン音の設定</string>
+    <string name="toward_prayer_fmt">次の礼拝 %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">キブラ %1$d° %2$s</string>
+    <string name="today_prayer_schedule">本日の礼拝スケジュール</string>
+    <string name="badge_next">次</string>
+    <string name="tap_to_change_mode_fmt">タップして変更: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">%1$s の時間の教え</string>
+
+    <string name="qibla_title">キブラの方角</string>
+    <string name="cd_close_compass">コンパスを閉じる</string>
+    <string name="qibla_aligned">キブラを正確に向いています！</string>
+    <string name="qibla_rotate_device">金の矢印の方向に端末を回してください</string>
+    <string name="qibla_from_true_north">真北からのキブラ角度</string>
+    <string name="kaaba_direction">カアバの方角</string>
+    <string name="distance_to_makkah">マッカまでの距離</string>
+    <string name="km_fmt">%1$d km</string>
+
+    <string name="dir_n">北</string>
+    <string name="dir_ne">北東</string>
+    <string name="dir_e">東</string>
+    <string name="dir_se">南東</string>
+    <string name="dir_s">南</string>
+    <string name="dir_sw">南西</string>
+    <string name="dir_w">西</string>
+    <string name="dir_nw">北西</string>
+
+    <string name="mosques_title">近くのモスク</string>
+    <string name="mosques_subtitle_fmt">リアルタイム GPS 基準: %1$s</string>
+    <string name="mosques_search_hint">モスク名や通りを検索...</string>
+    <string name="mosques_story_badge">カアバとモスクの物語</string>
+    <string name="mosques_loading">現在地周辺のモスクを検索中...</string>
+    <string name="mosques_error_title">近くのモスクを読み込めませんでした</string>
+    <string name="mosques_empty_fmt">半径 %1$d km 以内にモスクが見つかりません</string>
+    <string name="mosques_expand_radius">検索範囲を 10 km に拡大</string>
+    <string name="btn_retry">再試行</string>
+    <string name="btn_navigate">経路案内</string>
+    <string name="bearing_fmt">方角 %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">車椅子対応</string>
+    <string name="fac_ac">冷暖房完備</string>
+    <string name="fac_wudu">トイレ・ウドゥー</string>
+    <string name="fac_jamaah">集団礼拝</string>
+    <string name="fac_mushola">礼拝室</string>
+
+    <string name="calendar_title">ヒジュラ暦と行事</string>
+    <string name="btn_today">今日</string>
+    <string name="legend_today">今日</string>
+    <string name="legend_ayyamul_bidh">白日の断食 (13–15 日)</string>
+    <string name="cal_friday">金曜日 (合同礼拝の日)</string>
+    <string name="cal_ayyamul_bidh">アッヤームル・ビードの断食</string>
+    <string name="cal_mon_thu">月・木曜日のスンナ断食</string>
+    <string name="cal_normal_day">通常日 · ズィクルを増やし時間通りに礼拝しましょう。</string>
+    <string name="hijri_story_badge">ヒジュラ暦の知恵</string>
+    <string name="islamic_events_header">イスラム宗教行事カレンダー</string>
+    <string name="countdown_today">今日</string>
+    <string name="countdown_tomorrow">明日</string>
+    <string name="countdown_days_fmt">あと %1$d 日</string>
+    <string name="approx_gregorian_fmt">西暦目安: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">推奨される行い: %1$s</string>
+    <string name="btn_story_verse">物語と節</string>
+    <string name="label_remind">通知</string>
+
+    <string name="worship_title">毎日の礼拝リマインダー</string>
+    <string name="worship_subtitle">ズィクル・スンナ礼拝・クルアーン朗誦の自動スケジュール</string>
+    <string name="btn_add">追加</string>
+    <string name="worship_progress_title">本日の達成状況</string>
+    <string name="btn_reminder_tone">通知音</string>
+    <string name="btn_test_notif">テスト通知</string>
+    <string name="worship_story_badge">日々の礼拝の手本</string>
+    <string name="btn_prophet_example">預言者の模範</string>
+    <string name="set_time_title_fmt">%1$s の時刻設定</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="add_worship_dialog_title">礼拝リマインダーを追加</string>
+    <string name="add_worship_name_hint">礼拝名（例: ラワーティブ礼拝）</string>
+    <string name="add_worship_note_hint">簡単なメモ</string>
+
+    <string name="prophets_banner_title">預言者たちの物語とクルアーンの節</string>
+    <string name="prophets_banner_sub">日々のすべての礼拝と結びつくクルアーンの学び。</string>
+    <string name="prophets_search_hint">預言者・章名・教えを検索...</string>
+    <string name="filter_all_fmt">すべて (%1$d)</string>
+    <string name="filter_saved_fmt">保存済み (%1$d)</string>
+    <string name="filter_prayer">礼拝</string>
+    <string name="filter_mosque">モスク</string>
+    <string name="filter_calendar">カレンダー</string>
+    <string name="filter_worship">日々の礼拝</string>
+    <string name="read_more_arrow">続きを読む →</string>
+    <string name="read_story_verse_arrow">物語と節をすべて読む →</string>
+    <string name="prophet_detail_header">預言者物語とクルアーン</string>
+    <string name="word_of_allah">アッラーの御言葉</string>
+    <string name="story_tadabbur_title">物語と省察</string>
+    <string name="lessons_title">実践すべき教え</string>
+
+    <string name="settings_title">テーマとアザーン設定</string>
+    <string name="settings_theme_section">画面テーマ</string>
+    <string name="settings_display_mode">表示モード</string>
+    <string name="settings_adzan_sound">アザーン音声の選択</string>
+    <string name="btn_test_adzan_notif">アザーン通知をテスト送信</string>
+    <string name="settings_calc_method">礼拝時刻の計算方法</string>
+    <string name="btn_enable_permissions">GPS と通知の権限を有効にする</string>
+
+    <string name="snack_enable_gps">座標を追跡するには GPS 位置情報の権限を有効にしてください。</string>
+    <string name="snack_loc_updated_fmt">現在地を更新しました: %1$s</string>
+    <string name="snack_gps_unavailable">GPS 信号を取得できません。端末の GPS を確認してください。</string>
+    <string name="snack_prayer_mode_fmt">%1$s 通知: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">アザーンテスト通知を送信しました (%1$s)。</string>
+    <string name="snack_test_worship_sent">毎日の礼拝テスト通知を送信しました。</string>
+    <string name="snack_worship_time_fmt">礼拝時間を %1$02d:%2$02d に更新しました</string>
+    <string name="snack_worship_added_fmt">リマインダー「%1$s」を追加しました。</string>
+    <string name="notif_test_adzan_title_fmt">アザーンテスト · %1$s</string>
+    <string name="notif_test_worship_title">毎日の礼拝リマインダーテスト</string>
+    <string name="notif_test_worship_body">ズィクルと朗誦の時間 · 預言者ダーウードの模範 (38:18)</string>
+
+    <string-array name="gregorian_months">
+        <item>1月</item><item>2月</item><item>3月</item><item>4月</item>
+        <item>5月</item><item>6月</item><item>7月</item><item>8月</item>
+        <item>9月</item><item>10月</item><item>11月</item><item>12月</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>日曜日</item><item>月曜日</item><item>火曜日</item><item>水曜日</item>
+        <item>木曜日</item><item>金曜日</item><item>土曜日</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>日</item><item>月</item><item>火</item><item>水</item>
+        <item>木</item><item>金</item><item>土</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">タハッジュドとウィトル礼拝</string>
+    <string name="worship_tahajud_desc">夜半過ぎに起きて祈りとドゥアーを捧げます。</string>
+    <string name="worship_dzikir_pagi_title">朝のズィクル</string>
+    <string name="worship_dzikir_pagi_desc">一日の平安と守護を願う朝の唱念。</string>
+    <string name="worship_dhuha_title">ドゥハーのスンナ礼拝</string>
+    <string name="worship_dhuha_desc">午前中に2〜4ラカアト行い、身体の恵みに感謝します。</string>
+    <string name="worship_tilawah_title">毎日のクルアーン朗誦</string>
+    <string name="worship_tilawah_desc">毎日少なくとも1ページまたは10節を読み、意味を味わいます。</string>
+    <string name="worship_dzikir_petang_title">夕方のズィクルと祈り</string>
+    <string name="worship_dzikir_petang_desc">夕暮れ時に賛美と感謝、許しの祈りを唱えます。</string>
+    <string name="worship_muhasabah_title">就寝前の省察とドゥアー</string>
+    <string name="worship_muhasabah_desc">寝る前にイスティグファール、玉座の節、アーダムの悔悟の祈りを唱えます。</string>
+
+    <string name="ev_tahun_baru_title">イスラム新年 (ムハッラム月1日)</string>
+    <string name="ev_tahun_baru_cat">イスラムの重要な日</string>
+    <string name="ev_tahun_baru_sum">預言者ムハンマド ﷺ のマッカからマディーナへのヒジュラを記念する新年。</string>
+    <string name="ev_tahun_baru_amalan">自己省察、新年の祈り、家族との絆を深めること。</string>
+
+    <string name="ev_asyura_title">アーシューラー (ムハッラム月10日)</string>
+    <string name="ev_asyura_cat">スンナ断食と歴史</string>
+    <string name="ev_asyura_sum">アッラーが紅海で預言者ムーサーと民をファラオから救われた歴史的な日。</string>
+    <string name="ev_asyura_amalan">9日・10日の断食と孤児への施し。</string>
+
+    <string name="ev_maulid_title">預言者生誕祭 ﷺ</string>
+    <string name="ev_maulid_cat">イスラムの重要な日</string>
+    <string name="ev_maulid_sum">全宇宙への慈悲である預言者ムハンマド ﷺ のご生誕を記念します。</string>
+    <string name="ev_maulid_amalan">サラワートを多く唱え、伝記を学び、施しを行います。</string>
+
+    <string name="ev_isra_title">イスラーとミウラージュ ﷺ</string>
+    <string name="ev_isra_cat">イスラムの重要な日</string>
+    <string name="ev_isra_sum">預言者 ﷺ の夜の旅と昇天、五回の礼拝の授与を記念します。</string>
+    <string name="ev_isra_amalan">五回の礼拝の厳守、夜の礼拝、ズィクル。</string>
+
+    <string name="ev_nisfu_title">シャアバーン月半ばの夜</string>
+    <string name="ev_nisfu_cat">尊い夜</string>
+    <string name="ev_nisfu_sum">ラマダーン月に向けた精神的準備の時。</string>
+    <string name="ev_nisfu_amalan">許しの祈り、ドゥアー、シャアバーン月のスンナ断食。</string>
+
+    <string name="ev_ramadhan_title">ラマダーン月1日 (断食開始)</string>
+    <string name="ev_ramadhan_cat">聖なる月</string>
+    <string name="ev_ramadhan_sum">クルアーンが啓示された聖なる断食月ラマダーンの初日。</string>
+    <string name="ev_ramadhan_amalan">断食の意図、タラーウィーフ礼拝、毎日の朗誦目標。</string>
+
+    <string name="ev_nuzulul_title">クルアーン啓示の日 (ラマダーン17日)</string>
+    <string name="ev_nuzulul_cat">聖なる月</string>
+    <string name="ev_nuzulul_sum">ヒラーの洞窟で最初の啓示が預言者 ﷺ に下された記念日。</string>
+    <string name="ev_nuzulul_amalan">クルアーンの朗誦と省察、イウティカーフ、夜の祈り。</string>
+
+    <string name="ev_fitri_title">イード・アル＝フィトル (シャウワール1日)</string>
+    <string name="ev_fitri_cat">祝日</string>
+    <string name="ev_fitri_sum">ラマダーンの断食とザカートゥル・フィトルを完遂した祝福の祝日。</string>
+    <string name="ev_fitri_amalan">イード礼拝、ザカートゥル・フィトル、タクビール、互いに許し合うこと。</string>
+
+    <string name="ev_arafah_title">アラファの日 (ズー・アル＝ヒッジャ9日)</string>
+    <string name="ev_arafah_cat">スンナ断食と巡礼</string>
+    <string name="ev_arafah_sum">ハッジの頂点の日。祈りが最も聞き届けられる祝福の日。</string>
+    <string name="ev_arafah_amalan">アラファの断食（非巡礼者）、タルビヤ、タクビール、ドゥアー。</string>
+
+    <string name="ev_adha_title">イード・アル＝アドハー (犠牲祭 10日)</string>
+    <string name="ev_adha_cat">祝日</string>
+    <string name="ev_adha_sum">預言者イブラーヒームとイスマーイールの誠実な献身と従順を讃える祝日。</string>
+    <string name="ev_adha_amalan">イード礼拝、犠牲の捧げ物、隣人や貧しい人々への分かち合い。</string>
+</resources>

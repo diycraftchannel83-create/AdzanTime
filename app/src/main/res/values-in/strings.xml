@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <!-- Navigation -->
+    <string name="nav_schedule">Jadwal</string>
+    <string name="nav_mosques">Masjid</string>
+    <string name="nav_calendar">Kalender</string>
+    <string name="nav_worship">Ibadah</string>
+    <string name="nav_prophets">Kisah Nabi</string>
+
+    <!-- Prayer Names -->
+    <string name="prayer_subuh">Subuh</string>
+    <string name="prayer_syuruq">Syuruq</string>
+    <string name="prayer_dzuhur">Dzuhur</string>
+    <string name="prayer_ashar">Ashar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isya</string>
+
+    <!-- Notification Modes -->
+    <string name="mode_silent">Senyap</string>
+    <string name="mode_notification">Notifikasi</string>
+    <string name="mode_adzan">Suara Adzan</string>
+
+    <!-- Calculation Methods -->
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">Fajr 20° · Isya 18° (Standar Indonesia)</string>
+    <string name="calc_mwl_title">Muslim World League</string>
+    <string name="calc_mwl_sub">Fajr 18° · Isya 17°</string>
+    <string name="calc_umm_title">Umm Al-Qura</string>
+    <string name="calc_umm_sub">Fajr 18.5° · Isya +90 mnt</string>
+    <string name="calc_egypt_title">Egyptian General</string>
+    <string name="calc_egypt_sub">Fajr 19.5° · Isya 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">Fajr 15° · Isya 15°</string>
+
+    <!-- Adzan Sounds -->
+    <string name="sound_makkah_title">Adzan Makkah</string>
+    <string name="sound_makkah_desc">Maqam Hijaz · Masjidil Haram</string>
+    <string name="sound_madinah_title">Adzan Madinah</string>
+    <string name="sound_madinah_desc">Maqam Bayati · Masjid Nabawi</string>
+    <string name="sound_nusantara_title">Adzan Nusantara</string>
+    <string name="sound_nusantara_desc">Bedug &amp; Lantunan Merdu</string>
+    <string name="sound_lembut_title">Nada Lembut</string>
+    <string name="sound_lembut_desc">Dentingan Kristal Tenang</string>
+
+    <!-- Themes & Dark Mode -->
+    <string name="theme_zamrud_title">Zamrud Madinah</string>
+    <string name="theme_zamrud_sub">Hijau zamrud klasik &amp; emas hangat</string>
+    <string name="theme_senja_title">Senja Makkah</string>
+    <string name="theme_senja_sub">Terakota hangat &amp; pasir keemasan</string>
+    <string name="theme_qamar_title">Malam Qamar</string>
+    <string name="theme_qamar_sub">Indigo malam tenang &amp; perak lembut</string>
+    <string name="theme_fajar_title">Fajar Nusantara</string>
+    <string name="theme_fajar_sub">Biru toska fajar &amp; gading cerah</string>
+
+    <string name="dark_mode_system">Ikuti Sistem</string>
+    <string name="dark_mode_light">Terang</string>
+    <string name="dark_mode_dark">Gelap</string>
+
+    <!-- Languages -->
+    <string name="lang_system">Ikuti Sistem</string>
+    <string name="label_language">Bahasa</string>
+
+    <!-- Home / Schedule Screen -->
+    <string name="gps_default_location">Jakarta Pusat, Indonesia</string>
+    <string name="gps_default_status">Menggunakan lokasi default. Aktifkan GPS untuk pelacakan real-time.</string>
+    <string name="gps_permission_missing">Izin lokasi belum aktif. Izinkan GPS untuk pelacakan real-time.</string>
+    <string name="gps_updating">GPS aktif · Memperbarui koordinat real-time...</string>
+    <string name="gps_active_fmt">GPS Real-time · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">GPS diperbarui (±%1$d m)</string>
+    <string name="gps_waiting">Menunggu sinyal GPS</string>
+    <string name="btn_enable_gps">Aktifkan GPS</string>
+    <string name="cd_refresh_gps">Perbarui GPS</string>
+    <string name="cd_settings">Tema dan suara adzan</string>
+    <string name="toward_prayer_fmt">Menuju Waktu %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">Kiblat %1$d° %2$s</string>
+    <string name="today_prayer_schedule">Jadwal Sholat Hari Ini</string>
+    <string name="badge_next">Berikutnya</string>
+    <string name="tap_to_change_mode_fmt">Ketuk untuk ubah: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">Hikmah Waktu %1$s</string>
+
+    <!-- Qibla Compass -->
+    <string name="qibla_title">Arah Kiblat</string>
+    <string name="cd_close_compass">Tutup kompas</string>
+    <string name="qibla_aligned">Menghadap Kiblat dengan Tepat!</string>
+    <string name="qibla_rotate_device">Putar perangkat searah panah emas</string>
+    <string name="qibla_from_true_north">Sudut Kiblat dari Utara Sejati</string>
+    <string name="kaaba_direction">Arah Ka\'bah</string>
+    <string name="distance_to_makkah">Jarak ke Makkah</string>
+    <string name="km_fmt">%1$d km</string>
+
+    <!-- Cardinal Directions -->
+    <string name="dir_n">Utara</string>
+    <string name="dir_ne">Timur Laut</string>
+    <string name="dir_e">Timur</string>
+    <string name="dir_se">Tenggara</string>
+    <string name="dir_s">Selatan</string>
+    <string name="dir_sw">Barat Daya</string>
+    <string name="dir_w">Barat</string>
+    <string name="dir_nw">Barat Laut</string>
+
+    <!-- Mosques Screen -->
+    <string name="mosques_title">Masjid Terdekat</string>
+    <string name="mosques_subtitle_fmt">Berbasis koordinat GPS real-time: %1$s</string>
+    <string name="mosques_search_hint">Cari nama masjid atau jalan...</string>
+    <string name="mosques_story_badge">Kisah Baitullah &amp; Masjid</string>
+    <string name="mosques_loading">Mencari masjid di sekitar lokasi Anda...</string>
+    <string name="mosques_error_title">Gagal Memuat Masjid Terdekat</string>
+    <string name="mosques_empty_fmt">Belum ada masjid ditemukan dalam radius %1$d km</string>
+    <string name="mosques_expand_radius">Perluas Radius ke 10 km</string>
+    <string name="btn_retry">Coba Lagi</string>
+    <string name="btn_navigate">Arahkan</string>
+    <string name="bearing_fmt">Arah %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">Akses Kursi Roda</string>
+    <string name="fac_ac">Ber-AC</string>
+    <string name="fac_wudu">Toilet &amp; Wudhu</string>
+    <string name="fac_jamaah">Sholat Jamaah</string>
+    <string name="fac_mushola">Mushola</string>
+
+    <!-- Calendar & Islamic Events -->
+    <string name="calendar_title">Kalender Hijriah &amp; Acara</string>
+    <string name="btn_today">Hari Ini</string>
+    <string name="legend_today">Hari Ini</string>
+    <string name="legend_ayyamul_bidh">Ayyamul Bidh (13–15 H)</string>
+    <string name="cal_friday">Hari Jumat (Sayyidul Ayyam)</string>
+    <string name="cal_ayyamul_bidh">Puasa Sunnah Ayyamul Bidh</string>
+    <string name="cal_mon_thu">Puasa Sunnah Senin-Kamis</string>
+    <string name="cal_normal_day">Hari biasa · Perbanyak dzikir &amp; sholat tepat waktu.</string>
+    <string name="hijri_story_badge">Hikmah Penanggalan Hijriah</string>
+    <string name="islamic_events_header">Kalender Acara Keagamaan Islam</string>
+    <string name="countdown_today">Hari Ini</string>
+    <string name="countdown_tomorrow">Besok</string>
+    <string name="countdown_days_fmt">%1$d hari lagi</string>
+    <string name="approx_gregorian_fmt">Perkiraan Masehi: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">Amalan: %1$s</string>
+    <string name="btn_story_verse">Kisah &amp; Ayat</string>
+    <string name="label_remind">Ingatkan</string>
+
+    <!-- Worship Reminders -->
+    <string name="worship_title">Pengingat Ibadah Harian</string>
+    <string name="worship_subtitle">Jadwal otomatis dzikir, sholat sunnah &amp; tilawah</string>
+    <string name="btn_add">Tambah</string>
+    <string name="worship_progress_title">Capaian Ibadah Hari Ini</string>
+    <string name="btn_reminder_tone">Nada Pengingat</string>
+    <string name="btn_test_notif">Uji Notifikasi</string>
+    <string name="worship_story_badge">Teladan Ibadah Harian</string>
+    <string name="btn_prophet_example">Teladan Nabi</string>
+    <string name="set_time_title_fmt">Atur Jam %1$s</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="add_worship_dialog_title">Tambah Pengingat Ibadah</string>
+    <string name="add_worship_name_hint">Nama Ibadah (mis. Sholat Rawatib)</string>
+    <string name="add_worship_note_hint">Catatan singkat</string>
+
+    <!-- Prophet Stories -->
+    <string name="prophets_banner_title">Kisah Para Nabi &amp; Ayat Al-Qur\'an</string>
+    <string name="prophets_banner_sub">Nilai edukatif dari Al-Qur\'an yang terhubung dengan setiap ibadah harian Anda.</string>
+    <string name="prophets_search_hint">Cari nama nabi, surah, atau hikmah...</string>
+    <string name="filter_all_fmt">Semua (%1$d)</string>
+    <string name="filter_saved_fmt">Tersimpan (%1$d)</string>
+    <string name="filter_prayer">Sholat</string>
+    <string name="filter_mosque">Masjid</string>
+    <string name="filter_calendar">Kalender</string>
+    <string name="filter_worship">Ibadah Harian</string>
+    <string name="read_more_arrow">Baca Selengkapnya →</string>
+    <string name="read_story_verse_arrow">Baca kisah &amp; ayat selengkapnya →</string>
+    <string name="prophet_detail_header">Kisah Nabi &amp; Ayat Al-Qur\'an</string>
+    <string name="word_of_allah">Firman Allah SWT</string>
+    <string name="story_tadabbur_title">Kisah &amp; Tadabbur</string>
+    <string name="lessons_title">Hikmah untuk Diamalkan</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Kustomisasi Tema &amp; Adzan</string>
+    <string name="settings_theme_section">Tema Antarmuka</string>
+    <string name="settings_display_mode">Mode Tampilan</string>
+    <string name="settings_adzan_sound">Suara Adzan Pilihan</string>
+    <string name="btn_test_adzan_notif">Kirim Notifikasi Uji Adzan</string>
+    <string name="settings_calc_method">Metode Hisab Waktu Sholat</string>
+    <string name="btn_enable_permissions">Aktifkan Izin GPS &amp; Notifikasi</string>
+
+    <!-- Snackbars & Notifications -->
+    <string name="snack_enable_gps">Aktifkan izin lokasi GPS untuk melacak koordinat Anda.</string>
+    <string name="snack_loc_updated_fmt">Lokasi diperbarui: %1$s</string>
+    <string name="snack_gps_unavailable">Sinyal GPS belum tersedia. Pastikan GPS perangkat aktif.</string>
+    <string name="snack_prayer_mode_fmt">Pengingat %1$s: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">Notifikasi uji adzan dikirim (%1$s).</string>
+    <string name="snack_test_worship_sent">Notifikasi uji ibadah harian dikirim.</string>
+    <string name="snack_worship_time_fmt">Jadwal ibadah diperbarui ke %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">Pengingat \'%1$s\' ditambahkan.</string>
+    <string name="notif_test_adzan_title_fmt">Uji Adzan · %1$s</string>
+    <string name="notif_test_worship_title">Uji Pengingat Ibadah Harian</string>
+    <string name="notif_test_worship_body">Waktunya berdzikir &amp; tilawah · Teladan Nabi Dawud AS (QS. Sad: 18)</string>
+
+    <!-- Months & Weekdays -->
+    <string-array name="gregorian_months">
+        <item>Januari</item><item>Februari</item><item>Maret</item><item>April</item>
+        <item>Mei</item><item>Juni</item><item>Juli</item><item>Agustus</item>
+        <item>September</item><item>Oktober</item><item>November</item><item>Desember</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>Minggu</item><item>Senin</item><item>Selasa</item><item>Rabu</item>
+        <item>Kamis</item><item>Jumat</item><item>Sabtu</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Min</item><item>Sen</item><item>Sel</item><item>Rab</item>
+        <item>Kam</item><item>Jum</item><item>Sab</item>
+    </string-array>
+
+    <!-- Worship Default Titles & Descriptions -->
+    <string name="worship_tahajud_title">Sholat Tahajud &amp; Witir</string>
+    <string name="worship_tahajud_desc">Bangun di sepertiga malam terakhir untuk bermunajat dan berdoa.</string>
+    <string name="worship_dzikir_pagi_title">Dzikir Pagi (Al-Ma\'tsurat)</string>
+    <string name="worship_dzikir_pagi_desc">Membaca wirid pagi untuk perlindungan dan ketenangan hati sepanjang hari.</string>
+    <string name="worship_dhuha_title">Sholat Sunnah Dhuha</string>
+    <string name="worship_dhuha_desc">2–4 rakaat di waktu dhuha sebagai sedekah syukur atas seluruh persendian.</string>
+    <string name="worship_tilawah_title">Tilawah Al-Qur\'an Harian</string>
+    <string name="worship_tilawah_desc">Membaca minimal 1 halaman atau 10 ayat disertai tadabbur maknanya.</string>
+    <string name="worship_dzikir_petang_title">Dzikir Petang &amp; Doa Sore</string>
+    <string name="worship_dzikir_petang_desc">Menutup aktivitas sore dengan tasbih, tahmid, dan istighfar.</string>
+    <string name="worship_muhasabah_title">Muhasabah &amp; Doa Sebelum Tidur</string>
+    <string name="worship_muhasabah_desc">Membaca istighfar, Ayat Kursi, dan doa taubat Nabi Adam AS sebelum tidur.</string>
+
+    <!-- Islamic Events -->
+    <string name="ev_tahun_baru_title">Tahun Baru Islam (1 Muharram)</string>
+    <string name="ev_tahun_baru_cat">Hari Besar Islam</string>
+    <string name="ev_tahun_baru_sum">Peringatan awal penanggalan Hijriah yang mengenang hijrah agung Nabi Muhammad ﷺ dari Makkah ke Madinah.</string>
+    <string name="ev_tahun_baru_amalan">Muhasabah diri, doa awal tahun, dan mempererat silaturahmi.</string>
+
+    <string name="ev_asyura_title">Hari Asyura (10 Muharram)</string>
+    <string name="ev_asyura_cat">Puasa Sunnah &amp; Sejarah</string>
+    <string name="ev_asyura_sum">Hari bersejarah saat Allah SWT menyelamatkan Nabi Musa AS dan kaumnya dari kejaran Fir\'aun di Laut Merah.</string>
+    <string name="ev_asyura_amalan">Puasa Tasu\'a (9 Muharram) &amp; Asyura (10 Muharram), serta menyantuni anak yatim.</string>
+
+    <string name="ev_maulid_title">Maulid Nabi Muhammad ﷺ</string>
+    <string name="ev_maulid_cat">Hari Besar Islam</string>
+    <string name="ev_maulid_sum">Memperingati hari kelahiran Nabi Muhammad ﷺ sang pembawa risalah rahmat bagi seluruh alam.</string>
+    <string name="ev_maulid_amalan">Memperbanyak shalawat, membaca sirah nabawiyah, dan bersedekah.</string>
+
+    <string name="ev_isra_title">Isra Mi\'raj Nabi Muhammad ﷺ</string>
+    <string name="ev_isra_cat">Hari Besar Islam</string>
+    <string name="ev_isra_sum">Peristiwa mukjizat perjalanan malam Rasulullah ﷺ dari Masjidil Haram ke Masjidil Aqsa hingga menerima syariat sholat lima waktu.</string>
+    <string name="ev_isra_amalan">Menjaga kualitas sholat lima waktu, sholat malam, dan dzikir.</string>
+
+    <string name="ev_nisfu_title">Malam Nisfu Sya\'ban</string>
+    <string name="ev_nisfu_cat">Malam Mulia</string>
+    <string name="ev_nisfu_sum">Pertengahan bulan Sya\'ban sebagai persiapan ruhani menjelang datangnya bulan suci Ramadhan.</string>
+    <string name="ev_nisfu_amalan">Memperbanyak istighfar, doa memohon ampunan, dan puasa sunnah Sya\'ban.</string>
+
+    <string name="ev_ramadhan_title">1 Ramadhan (Awal Puasa)</string>
+    <string name="ev_ramadhan_cat">Bulan Suci</string>
+    <string name="ev_ramadhan_sum">Hari pertama dimulainya ibadah puasa wajib Ramadhan, bulan diturunkannya Al-Qur\'an.</string>
+    <string name="ev_ramadhan_amalan">Niat puasa Ramadhan, sholat Tarawih, dan target tilawah Al-Qur\'an harian.</string>
+
+    <string name="ev_nuzulul_title">Nuzulul Qur\'an (17 Ramadhan)</string>
+    <string name="ev_nuzulul_cat">Bulan Suci</string>
+    <string name="ev_nuzulul_sum">Peringatan turunnya wahyu pertama Al-Qur\'an kepada Nabi Muhammad ﷺ di Gua Hira.</string>
+    <string name="ev_nuzulul_amalan">Khataman &amp; tadabbur Al-Qur\'an, i\'tikaf, dan qiyamul lail.</string>
+
+    <string name="ev_fitri_title">Hari Raya Idul Fitri (1 Syawal)</string>
+    <string name="ev_fitri_cat">Hari Raya</string>
+    <string name="ev_fitri_sum">Hari kemenangan umat Islam setelah menunaikan ibadah puasa dan zakat fitrah di bulan Ramadhan.</string>
+    <string name="ev_fitri_amalan">Sholat Id berjamaah, menunaikan zakat fitrah, takbiran, dan saling memaafkan.</string>
+
+    <string name="ev_arafah_title">Hari Arafah (9 Dzulhijjah)</string>
+    <string name="ev_arafah_cat">Puasa Sunnah &amp; Haji</string>
+    <string name="ev_arafah_sum">Puncak ibadah haji di Padang Arafah; hari di mana doa-doa sangat mustajab dan ampunan Allah tercurah.</string>
+    <string name="ev_arafah_amalan">Puasa Arafah (bagi yang tidak berhaji), memperbanyak talbiyah, takbir, dan doa.</string>
+
+    <string name="ev_adha_title">Hari Raya Idul Adha (10 Dzulhijjah)</string>
+    <string name="ev_adha_cat">Hari Raya</string>
+    <string name="ev_adha_sum">Mengenang keteladanan keikhlasan dan pengorbanan Nabi Ibrahim AS serta Nabi Ismail AS.</string>
+    <string name="ev_adha_amalan">Sholat Idul Adha, penyembelihan hewan kurban, dan berbagi daging kepada sesama.</string>
+</resources>

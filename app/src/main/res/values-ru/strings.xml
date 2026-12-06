@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">Расписание</string>
+    <string name="nav_mosques">Мечети</string>
+    <string name="nav_calendar">Календарь</string>
+    <string name="nav_worship">Поклонение</string>
+    <string name="nav_prophets">Пророки</string>
+
+    <string name="prayer_subuh">Фаджр</string>
+    <string name="prayer_syuruq">Восход</string>
+    <string name="prayer_dzuhur">Зухр</string>
+    <string name="prayer_ashar">Аср</string>
+    <string name="prayer_maghrib">Магриб</string>
+    <string name="prayer_isya">Иша</string>
+
+    <string name="mode_silent">Без звука</string>
+    <string name="mode_notification">Уведомление</string>
+    <string name="mode_adzan">Звук азана</string>
+
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">Фаджр 20° · Иша 18° (Стандарт Индонезии)</string>
+    <string name="calc_mwl_title">Всемирная исламская лига (MWL)</string>
+    <string name="calc_mwl_sub">Фаджр 18° · Иша 17°</string>
+    <string name="calc_umm_title">Умм аль-Кура</string>
+    <string name="calc_umm_sub">Фаджр 18.5° · Иша +90 мин</string>
+    <string name="calc_egypt_title">Египетское управление</string>
+    <string name="calc_egypt_sub">Фаджр 19.5° · Иша 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">Фаджр 15° · Иша 15°</string>
+
+    <string name="sound_makkah_title">Азан Мекки</string>
+    <string name="sound_makkah_desc">Макам Хиджаз · Запретная мечеть</string>
+    <string name="sound_madinah_title">Азан Медины</string>
+    <string name="sound_madinah_desc">Макам Баяти · Мечеть Пророка</string>
+    <string name="sound_nusantara_title">Азан Нусантары</string>
+    <string name="sound_nusantara_desc">Барабан бедуг и мелодия</string>
+    <string name="sound_lembut_title">Мягкий звон</string>
+    <string name="sound_lembut_desc">Спокойный кристальный тон</string>
+
+    <string name="theme_zamrud_title">Изумруд Медины</string>
+    <string name="theme_zamrud_sub">Классический изумруд и теплое золото</string>
+    <string name="theme_senja_title">Закат Мекки</string>
+    <string name="theme_senja_sub">Теплая терракота и золотой песок</string>
+    <string name="theme_qamar_title">Ночь Камар</string>
+    <string name="theme_qamar_sub">Полуночный индиго и мягкое серебро</string>
+    <string name="theme_fajar_title">Рассвет Нусантары</string>
+    <string name="theme_fajar_sub">Утренняя бирюза и слоновая кость</string>
+
+    <string name="dark_mode_system">Системная</string>
+    <string name="dark_mode_light">Светлая</string>
+    <string name="dark_mode_dark">Тёмная</string>
+
+    <string name="lang_system">Как в системе</string>
+    <string name="label_language">Язык</string>
+
+    <string name="gps_default_location">Джакарта, Индонезия</string>
+    <string name="gps_default_status">Используется позиция по умолчанию. Включите GPS.</string>
+    <string name="gps_permission_missing">Нет разрешения на геолокацию. Разрешите GPS.</string>
+    <string name="gps_updating">Обновление координат GPS...</string>
+    <string name="gps_active_fmt">GPS активен · %1$.4f, %2$.4f (±%3$d м)</string>
+    <string name="gps_updated_fmt">GPS обновлён (±%1$d м)</string>
+    <string name="gps_waiting">Ожидание сигнала GPS</string>
+    <string name="btn_enable_gps">Включить GPS</string>
+    <string name="cd_refresh_gps">Обновить GPS</string>
+    <string name="cd_settings">Темы и звук азана</string>
+    <string name="toward_prayer_fmt">До %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">Кибла %1$d° %2$s</string>
+    <string name="today_prayer_schedule">Расписание молитв на сегодня</string>
+    <string name="badge_next">Далее</string>
+    <string name="tap_to_change_mode_fmt">Нажмите для смены: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">Мудрость времени %1$s</string>
+
+    <string name="qibla_title">Направление Киблы</string>
+    <string name="cd_close_compass">Закрыть компас</string>
+    <string name="qibla_aligned">Точное направление на Киблу!</string>
+    <string name="qibla_rotate_device">Поверните устройство к золотой стрелке</string>
+    <string name="qibla_from_true_north">Угол Киблы от истинного севера</string>
+    <string name="kaaba_direction">Направление Каабы</string>
+    <string name="distance_to_makkah">Расстояние до Мекки</string>
+    <string name="km_fmt">%1$d км</string>
+
+    <string name="dir_n">Север</string>
+    <string name="dir_ne">Северо-восток</string>
+    <string name="dir_e">Восток</string>
+    <string name="dir_se">Юго-восток</string>
+    <string name="dir_s">Юг</string>
+    <string name="dir_sw">Юго-запад</string>
+    <string name="dir_w">Запад</string>
+    <string name="dir_nw">Северо-запад</string>
+
+    <string name="mosques_title">Ближайшие мечети</string>
+    <string name="mosques_subtitle_fmt">По данным GPS: %1$s</string>
+    <string name="mosques_search_hint">Поиск мечети или улицы...</string>
+    <string name="mosques_story_badge">История Каабы и мечетей</string>
+    <string name="mosques_loading">Поиск мечетей рядом с вами...</string>
+    <string name="mosques_error_title">Не удалось загрузить мечети</string>
+    <string name="mosques_empty_fmt">В радиусе %1$d км мечети не найдены</string>
+    <string name="mosques_expand_radius">Расширить радиус до 10 км</string>
+    <string name="btn_retry">Повторить</string>
+    <string name="btn_navigate">Маршрут</string>
+    <string name="bearing_fmt">Направление %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">Доступ для колясок</string>
+    <string name="fac_ac">Кондиционер</string>
+    <string name="fac_wudu">Туалет и омовение</string>
+    <string name="fac_jamaah">Коллективный намаз</string>
+    <string name="fac_mushola">Молельная комната</string>
+
+    <string name="calendar_title">Календарь Хиджры и события</string>
+    <string name="btn_today">Сегодня</string>
+    <string name="legend_today">Сегодня</string>
+    <string name="legend_ayyamul_bidh">Айямуль Бид (13–15)</string>
+    <string name="cal_friday">Пятница (Саййидуль-айям)</string>
+    <string name="cal_ayyamul_bidh">Пост Айямуль Бид</string>
+    <string name="cal_mon_thu">Пост по понедельникам и четвергам</string>
+    <string name="cal_normal_day">Обычный день · Поминайте Аллаха и совершайте намаз вовремя.</string>
+    <string name="hijri_story_badge">Мудрость календаря Хиджры</string>
+    <string name="islamic_events_header">Исламские праздники и даты</string>
+    <string name="countdown_today">Сегодня</string>
+    <string name="countdown_tomorrow">Завтра</string>
+    <string name="countdown_days_fmt">Через %1$d дн.</string>
+    <string name="approx_gregorian_fmt">Прим. по григорианскому: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">Рекомендуется: %1$s</string>
+    <string name="btn_story_verse">История и аят</string>
+    <string name="label_remind">Напомнить</string>
+
+    <string name="worship_title">Напоминания о поклонении</string>
+    <string name="worship_subtitle">Автоматическое расписание зикра, сунны и чтения Корана</string>
+    <string name="btn_add">Добавить</string>
+    <string name="worship_progress_title">Прогресс за сегодня</string>
+    <string name="btn_reminder_tone">Мелодия</string>
+    <string name="btn_test_notif">Тест уведомления</string>
+    <string name="worship_story_badge">Пример ежедневного поклонения</string>
+    <string name="btn_prophet_example">Пример пророка</string>
+    <string name="set_time_title_fmt">Время: %1$s</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="add_worship_dialog_title">Добавить напоминание</string>
+    <string name="add_worship_name_hint">Название (напр. Раватиб)</string>
+    <string name="add_worship_note_hint">Краткая заметка</string>
+
+    <string name="prophets_banner_title">Истории пророков и аяты Корана</string>
+    <string name="prophets_banner_sub">Духовные уроки Корана для каждого вашего ежедневного поклонения.</string>
+    <string name="prophets_search_hint">Поиск пророка, суры или урока...</string>
+    <string name="filter_all_fmt">Все (%1$d)</string>
+    <string name="filter_saved_fmt">Сохранённые (%1$d)</string>
+    <string name="filter_prayer">Намаз</string>
+    <string name="filter_mosque">Мечеть</string>
+    <string name="filter_calendar">Календарь</string>
+    <string name="filter_worship">Поклонение</string>
+    <string name="read_more_arrow">Читать далее →</string>
+    <string name="read_story_verse_arrow">Читать историю и аят полностью →</string>
+    <string name="prophet_detail_header">История пророка и аят Корана</string>
+    <string name="word_of_allah">Слово Аллаха</string>
+    <string name="story_tadabbur_title">История и размышление</string>
+    <string name="lessons_title">Уроки для практики</string>
+
+    <string name="settings_title">Настройка темы и азана</string>
+    <string name="settings_theme_section">Тема интерфейса</string>
+    <string name="settings_display_mode">Режим экрана</string>
+    <string name="settings_adzan_sound">Звук азана</string>
+    <string name="btn_test_adzan_notif">Тест уведомления азана</string>
+    <string name="settings_calc_method">Метод расчёта времени намаза</string>
+    <string name="btn_enable_permissions">Включить разрешения GPS и уведомлений</string>
+
+    <string name="snack_enable_gps">Включите доступ к GPS для отслеживания координат.</string>
+    <string name="snack_loc_updated_fmt">Местоположение обновлено: %1$s</string>
+    <string name="snack_gps_unavailable">Сигнал GPS недоступен. Проверьте GPS устройства.</string>
+    <string name="snack_prayer_mode_fmt">Напоминание %1$s: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">Тест азана отправлен (%1$s).</string>
+    <string name="snack_test_worship_sent">Тестовое напоминание отправлено.</string>
+    <string name="snack_worship_time_fmt">Время обновлено на %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">Напоминание \'%1$s\' добавлено.</string>
+    <string name="notif_test_adzan_title_fmt">Тест азана · %1$s</string>
+    <string name="notif_test_worship_title">Тест ежедневного напоминания</string>
+    <string name="notif_test_worship_body">Время зикра и чтения Корана · Пример пророка Дауда (38:18)</string>
+
+    <string-array name="gregorian_months">
+        <item>Январь</item><item>Февраль</item><item>Март</item><item>Апрель</item>
+        <item>Май</item><item>Июнь</item><item>Июль</item><item>Август</item>
+        <item>Сентябрь</item><item>Октябрь</item><item>Ноябрь</item><item>Декабрь</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>Воскресенье</item><item>Понедельник</item><item>Вторник</item><item>Среда</item>
+        <item>Четверг</item><item>Пятница</item><item>Суббота</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Вс</item><item>Пн</item><item>Вт</item><item>Ср</item>
+        <item>Чт</item><item>Пт</item><item>Сб</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">Намаз Тахаджуд и Витр</string>
+    <string name="worship_tahajud_desc">Пробуждение в последнюю треть ночи для молитвы и дуа.</string>
+    <string name="worship_dzikir_pagi_title">Утренний зикр</string>
+    <string name="worship_dzikir_pagi_desc">Чтение утреннего поминания Аллаха для мира и защиты.</string>
+    <string name="worship_dhuha_title">Сунна-намаз Духа</string>
+    <string name="worship_dhuha_desc">2–4 ракаата утром в благодарность за здоровье каждого сустава.</string>
+    <string name="worship_tilawah_title">Ежедневное чтение Корана</string>
+    <string name="worship_tilawah_desc">Читайте минимум 1 страницу или 10 аятов с размышлением.</string>
+    <string name="worship_dzikir_petang_title">Вечерний зикр и дуа</string>
+    <string name="worship_dzikir_petang_desc">Завершайте день тасбихом, тахмидом и истигфаром.</string>
+    <string name="worship_muhasabah_title">Самоанализ и дуа перед сном</string>
+    <string name="worship_muhasabah_desc">Чтение истигфара, аята аль-Курси и дуа покаяния пророка Адама перед сном.</string>
+
+    <string name="ev_tahun_baru_title">Исламский Новый год (1 Мухаррам)</string>
+    <string name="ev_tahun_baru_cat">Важная дата</string>
+    <string name="ev_tahun_baru_sum">Начало календаря Хиджры, посвящённое переселению пророка Мухаммада ﷺ в Медину.</string>
+    <string name="ev_tahun_baru_amalan">Самоанализ, молитва о благословенном годе и укрепление родственных уз.</string>
+
+    <string name="ev_asyura_title">День Ашура (10 Мухаррам)</string>
+    <string name="ev_asyura_cat">Пост и история</string>
+    <string name="ev_asyura_sum">Исторический день спасения пророка Мусы и его народа от войск фараона.</string>
+    <string name="ev_asyura_amalan">Пост 9 и 10 Мухаррама и помощь сиротам.</string>
+
+    <string name="ev_maulid_title">Мавлид ан-Наби ﷺ</string>
+    <string name="ev_maulid_cat">Важная дата</string>
+    <string name="ev_maulid_sum">Память о рождении пророка Мухаммада ﷺ, милости для всех миров.</string>
+    <string name="ev_maulid_amalan">Салават, изучение жизнеописания пророка и милостыня.</string>
+
+    <string name="ev_isra_title">Ночь Исра и Мирадж ﷺ</string>
+    <string name="ev_isra_cat">Важная дата</string>
+    <string name="ev_isra_sum">Чудесное ночное путешествие и вознесение пророка ﷺ, дарование пяти намазов.</string>
+    <string name="ev_isra_amalan">Своевременный намаз, ночная молитва и зикр.</string>
+
+    <string name="ev_nisfu_title">Ночь Бараат (15 Шаабан)</string>
+    <string name="ev_nisfu_cat">Благословенная ночь</string>
+    <string name="ev_nisfu_sum">Середина месяца Шаабан как духовная подготовка к Рамадану.</string>
+    <string name="ev_nisfu_amalan">Мольбы о прощении, дуа и добровольный пост.</string>
+
+    <string name="ev_ramadhan_title">1 Рамадан (Начало поста)</string>
+    <string name="ev_ramadhan_cat">Священный месяц</string>
+    <string name="ev_ramadhan_sum">Первый день обязательного поста в месяц ниспослания Корана.</string>
+    <string name="ev_ramadhan_amalan">Намерение на пост, таравих и ежедневное чтение Корана.</string>
+
+    <string name="ev_nuzulul_title">Ночь ниспослания Корана (17 Рамадан)</string>
+    <string name="ev_nuzulul_cat">Священный месяц</string>
+    <string name="ev_nuzulul_sum">Годовщина первых откровений Корана пророку Мухаммаду ﷺ в пещере Хира.</string>
+    <string name="ev_nuzulul_amalan">Чтение и размышление над Кораном, итикаф и ночные молитвы.</string>
+
+    <string name="ev_fitri_title">Ураза-байрам / Ид аль-Фитр (1 Шавваль)</string>
+    <string name="ev_fitri_cat">Праздник</string>
+    <string name="ev_fitri_sum">Праздник разговения после завершения поста в Рамадан и выплаты Закята аль-Фитр.</string>
+    <string name="ev_fitri_amalan">Праздничный намаз, закят аль-фитр, такбир и прощение друг друга.</string>
+
+    <string name="ev_arafah_title">День Арафа (9 Зуль-хиджа)</string>
+    <string name="ev_arafah_cat">Пост и Хадж</string>
+    <string name="ev_arafah_sum">Кульминация хаджа в долине Арафат; день особого принятия мольб.</string>
+    <string name="ev_arafah_amalan">Пост Арафа (для не совершающих хадж), тальбия, такбир и дуа.</string>
+
+    <string name="ev_adha_title">Курбан-байрам / Ид аль-Адха (10 Зуль-хиджа)</string>
+    <string name="ev_adha_cat">Праздник</string>
+    <string name="ev_adha_sum">Память об искренности и покорности пророков Ибрахима и Исмаила.</string>
+    <string name="ev_adha_amalan">Праздничный намаз, жертвоприношение и угощение нуждающихся.</string>
+</resources>

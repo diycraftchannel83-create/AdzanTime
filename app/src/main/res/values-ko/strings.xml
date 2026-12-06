@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">예배 시간</string>
+    <string name="nav_mosques">모스크</string>
+    <string name="nav_calendar">이슬람력</string>
+    <string name="nav_worship">일일 예배</string>
+    <string name="nav_prophets">선지자 이야기</string>
+
+    <string name="prayer_subuh">파즈르</string>
+    <string name="prayer_syuruq">일출</string>
+    <string name="prayer_dzuhur">주흐르</string>
+    <string name="prayer_ashar">아스르</string>
+    <string name="prayer_maghrib">마그립</string>
+    <string name="prayer_isya">이샤</string>
+
+    <string name="mode_silent">무음</string>
+    <string name="mode_notification">알림</string>
+    <string name="mode_adzan">아잔 소리</string>
+
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">파즈르 20° · 이샤 18° (인도네시아 표준)</string>
+    <string name="calc_mwl_title">세계이슬람연맹 (MWL)</string>
+    <string name="calc_mwl_sub">파즈르 18° · 이샤 17°</string>
+    <string name="calc_umm_title">움 알쿠라</string>
+    <string name="calc_umm_sub">파즈르 18.5° · 이샤 +90분</string>
+    <string name="calc_egypt_title">이집트 측량청</string>
+    <string name="calc_egypt_sub">파즈르 19.5° · 이샤 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">파즈르 15° · 이샤 15°</string>
+
+    <string name="sound_makkah_title">메카 아잔</string>
+    <string name="sound_makkah_desc">히자즈 선율 · 마스지드 알하람</string>
+    <string name="sound_madinah_title">메디나 아잔</string>
+    <string name="sound_madinah_desc">바야티 선율 · 선지자의 모스크</string>
+    <string name="sound_nusantara_title">누산타라 아잔</string>
+    <string name="sound_nusantara_desc">전통 북과 고운 선율</string>
+    <string name="sound_lembut_title">부드러운 알림음</string>
+    <string name="sound_lembut_desc">고요한 크리스탈 톤</string>
+
+    <string name="theme_zamrud_title">메디나 에메랄드</string>
+    <string name="theme_zamrud_sub">클래식 에메랄드 그린과 따뜻한 골드</string>
+    <string name="theme_senja_title">메카의 황혼</string>
+    <string name="theme_senja_sub">따뜻한 테라코타와 황금빛 모래</string>
+    <string name="theme_qamar_title">카마르의 밤</string>
+    <string name="theme_qamar_sub">깊은 밤 인디고와 은은한 실버</string>
+    <string name="theme_fajar_title">누산타라 여명</string>
+    <string name="theme_fajar_sub">아침 틸과 맑은 아이보리</string>
+
+    <string name="dark_mode_system">시스템 설정</string>
+    <string name="dark_mode_light">라이트</string>
+    <string name="dark_mode_dark">다크</string>
+
+    <string name="lang_system">시스템 기본값</string>
+    <string name="label_language">언어</string>
+
+    <string name="gps_default_location">인도네시아 자카르타</string>
+    <string name="gps_default_status">기본 위치 사용 중. 실시간 추적을 위해 GPS를 켜세요.</string>
+    <string name="gps_permission_missing">위치 권한이 없습니다. 실시간 추적을 위해 GPS를 허용하세요.</string>
+    <string name="gps_updating">실시간 GPS 좌표 업데이트 중...</string>
+    <string name="gps_active_fmt">실시간 GPS · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">GPS 업데이트 완료 (±%1$d m)</string>
+    <string name="gps_waiting">GPS 신호 대기 중</string>
+    <string name="btn_enable_gps">GPS 켜기</string>
+    <string name="cd_refresh_gps">GPS 새로고침</string>
+    <string name="cd_settings">테마 및 아잔 소리</string>
+    <string name="toward_prayer_fmt">다음 예배 %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">키블라 %1$d° %2$s</string>
+    <string name="today_prayer_schedule">오늘의 예배 시간표</string>
+    <string name="badge_next">다음</string>
+    <string name="tap_to_change_mode_fmt">탭하여 변경: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">%1$s 시간의 지혜</string>
+
+    <string name="qibla_title">키블라 방향</string>
+    <string name="cd_close_compass">나침반 닫기</string>
+    <string name="qibla_aligned">키블라 방향과 일치합니다!</string>
+    <string name="qibla_rotate_device">금색 화살표 방향으로 기기를 돌리세요</string>
+    <string name="qibla_from_true_north">진북 기준 키블라 각도</string>
+    <string name="kaaba_direction">카바 방향</string>
+    <string name="distance_to_makkah">메카까지의 거리</string>
+    <string name="km_fmt">%1$d km</string>
+
+    <string name="dir_n">북</string>
+    <string name="dir_ne">북동</string>
+    <string name="dir_e">동</string>
+    <string name="dir_se">남동</string>
+    <string name="dir_s">남</string>
+    <string name="dir_sw">남서</string>
+    <string name="dir_w">서</string>
+    <string name="dir_nw">북서</string>
+
+    <string name="mosques_title">주변 모스크</string>
+    <string name="mosques_subtitle_fmt">실시간 GPS 위치 기준: %1$s</string>
+    <string name="mosques_search_hint">모스크 이름 또는 거리 검색...</string>
+    <string name="mosques_story_badge">카바와 모스크 이야기</string>
+    <string name="mosques_loading">주변 모스크를 검색하는 중...</string>
+    <string name="mosques_error_title">모스크 목록을 불러오지 못했습니다</string>
+    <string name="mosques_empty_fmt">반경 %1$d km 내에 모스크가 없습니다</string>
+    <string name="mosques_expand_radius">반경 10 km로 확대</string>
+    <string name="btn_retry">다시 시도</string>
+    <string name="btn_navigate">길찾기</string>
+    <string name="bearing_fmt">방향 %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">휠체어 접근</string>
+    <string name="fac_ac">에어컨</string>
+    <string name="fac_wudu">화장실 및 우두</string>
+    <string name="fac_jamaah">합동 예배</string>
+    <string name="fac_mushola">기도실</string>
+
+    <string name="calendar_title">히즈라 달력 및 행사</string>
+    <string name="btn_today">오늘</string>
+    <string name="legend_today">오늘</string>
+    <string name="legend_ayyamul_bidh">아야물 비드 (13–15일)</string>
+    <string name="cal_friday">금요일 (합동 예배일)</string>
+    <string name="cal_ayyamul_bidh">아야물 비드 순나 금식</string>
+    <string name="cal_mon_thu">월·목요일 순나 금식</string>
+    <string name="cal_normal_day">평일 · 지크르를 늘리고 제시간에 예배하세요.</string>
+    <string name="hijri_story_badge">히즈라력의 지혜</string>
+    <string name="islamic_events_header">이슬람 종교 행사 달력</string>
+    <string name="countdown_today">오늘</string>
+    <string name="countdown_tomorrow">내일</string>
+    <string name="countdown_days_fmt">%1$d일 남음</string>
+    <string name="approx_gregorian_fmt">양력 예정: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">권장 실천: %1$s</string>
+    <string name="btn_story_verse">이야기 및 구절</string>
+    <string name="label_remind">알림</string>
+
+    <string name="worship_title">일일 예배 알림</string>
+    <string name="worship_subtitle">지크르, 순나 예배 및 꾸란 낭송 자동 일정</string>
+    <string name="btn_add">추가</string>
+    <string name="worship_progress_title">오늘의 예배 달성도</string>
+    <string name="btn_reminder_tone">알림음</string>
+    <string name="btn_test_notif">알림 테스트</string>
+    <string name="worship_story_badge">일일 예배의 모범</string>
+    <string name="btn_prophet_example">선지자 모범</string>
+    <string name="set_time_title_fmt">%1$s 시간 설정</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_cancel">취소</string>
+    <string name="add_worship_dialog_title">예배 알림 추가</string>
+    <string name="add_worship_name_hint">예배 이름 (예: 라와팁 예배)</string>
+    <string name="add_worship_note_hint">간단한 메모</string>
+
+    <string name="prophets_banner_title">선지자 이야기와 꾸란 구절</string>
+    <string name="prophets_banner_sub">매일의 모든 예배와 연결된 꾸란의 교훈과 지혜.</string>
+    <string name="prophets_search_hint">선지자, 수라 또는 교훈 검색...</string>
+    <string name="filter_all_fmt">전체 (%1$d)</string>
+    <string name="filter_saved_fmt">저장됨 (%1$d)</string>
+    <string name="filter_prayer">예배</string>
+    <string name="filter_mosque">모스크</string>
+    <string name="filter_calendar">달력</string>
+    <string name="filter_worship">일일 예배</string>
+    <string name="read_more_arrow">더 읽기 →</string>
+    <string name="read_story_verse_arrow">이야기와 구절 전체 보기 →</string>
+    <string name="prophet_detail_header">선지자 이야기와 꾸란 구절</string>
+    <string name="word_of_allah">알라의 말씀</string>
+    <string name="story_tadabbur_title">이야기와 성찰</string>
+    <string name="lessons_title">실천할 교훈</string>
+
+    <string name="settings_title">테마 및 아잔 설정</string>
+    <string name="settings_theme_section">인터페이스 테마</string>
+    <string name="settings_display_mode">화면 모드</string>
+    <string name="settings_adzan_sound">아잔 소리 선택</string>
+    <string name="btn_test_adzan_notif">아잔 테스트 알림 보내기</string>
+    <string name="settings_calc_method">예배 시간 계산 방식</string>
+    <string name="btn_enable_permissions">GPS 및 알림 권한 활성화</string>
+
+    <string name="snack_enable_gps">좌표를 추적하려면 GPS 위치 권한을 켜세요.</string>
+    <string name="snack_loc_updated_fmt">위치가 업데이트되었습니다: %1$s</string>
+    <string name="snack_gps_unavailable">GPS 신호를 받을 수 없습니다. 기기의 GPS를 확인하세요.</string>
+    <string name="snack_prayer_mode_fmt">%1$s 알림: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">테스트 아잔 알림을 보냈습니다 (%1$s).</string>
+    <string name="snack_test_worship_sent">일일 예배 테스트 알림을 보냈습니다.</string>
+    <string name="snack_worship_time_fmt">예배 시간이 %1$02d:%2$02d 로 변경되었습니다</string>
+    <string name="snack_worship_added_fmt">\'%1$s\' 알림이 추가되었습니다.</string>
+    <string name="notif_test_adzan_title_fmt">아잔 테스트 · %1$s</string>
+    <string name="notif_test_worship_title">일일 예배 알림 테스트</string>
+    <string name="notif_test_worship_body">지크르와 꾸란 낭송 시간 · 선지자 다우드의 모범 (38:18)</string>
+
+    <string-array name="gregorian_months">
+        <item>1월</item><item>2월</item><item>3월</item><item>4월</item>
+        <item>5월</item><item>6월</item><item>7월</item><item>8월</item>
+        <item>9월</item><item>10월</item><item>11월</item><item>12월</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>일요일</item><item>월요일</item><item>화요일</item><item>수요일</item>
+        <item>목요일</item><item>금요일</item><item>토요일</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>일</item><item>월</item><item>화</item><item>수</item>
+        <item>목</item><item>금</item><item>토</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">타하주드 및 위트르 예배</string>
+    <string name="worship_tahajud_desc">밤의 마지막 삼분의 일에 일어나 기도와 간구를 올립니다.</string>
+    <string name="worship_dzikir_pagi_title">아침 지크르</string>
+    <string name="worship_dzikir_pagi_desc">하루의 평안과 보호를 구하는 아침 찬미.</string>
+    <string name="worship_dhuha_title">두하 순나 예배</string>
+    <string name="worship_dhuha_desc">오전에 2~4라카아트 예배로 감사의 자선을 실천합니다.</string>
+    <string name="worship_tilawah_title">매일 꾸란 낭송</string>
+    <string name="worship_tilawah_desc">하루 최소 1페이지 또는 10구절을 읽고 뜻을 되새깁니다.</string>
+    <string name="worship_dzikir_petang_title">저녁 지크르와 기도</string>
+    <string name="worship_dzikir_petang_desc">타스비흐, 타흐미드, 이스티그파르로 하루를 마무리합니다.</string>
+    <string name="worship_muhasabah_title">취침 전 성찰과 두아</string>
+    <string name="worship_muhasabah_desc">자기 전 이스티그파르, 아야툴 쿠르시, 아담의 회개 기도를 읽습니다.</string>
+
+    <string name="ev_tahun_baru_title">이슬람 새해 (무하람 1일)</string>
+    <string name="ev_tahun_baru_cat">주요 기념일</string>
+    <string name="ev_tahun_baru_sum">선지자 무함마드 ﷺ의 메카에서 메디나로의 히즈라를 기념하는 새해.</string>
+    <string name="ev_tahun_baru_amalan">자기 성찰, 새해 기도, 가족 간 유대 강화.</string>
+
+    <string name="ev_asyura_title">아슈라 (무하람 10일)</string>
+    <string name="ev_asyura_cat">순나 금식 및 역사</string>
+    <string name="ev_asyura_sum">알라께서 홍해에서 선지자 무사와 백성을 파라오로부터 구하신 역사적인 날.</string>
+    <string name="ev_asyura_amalan">9·10일 금식 및 고아와 이웃 돕기.</string>
+
+    <string name="ev_maulid_title">마울리드 안나비 ﷺ</string>
+    <string name="ev_maulid_cat">주요 기념일</string>
+    <string name="ev_maulid_sum">온 세상의 자비로 오신 선지자 무함마드 ﷺ의 탄생을 기념합니다.</string>
+    <string name="ev_maulid_amalan">살라와트 암송, 선지자 전기 학습 및 자선.</string>
+
+    <string name="ev_isra_title">이스라와 미라즈 ﷺ</string>
+    <string name="ev_isra_cat">주요 기념일</string>
+    <string name="ev_isra_sum">선지자 ﷺ의 밤 여행과 승천, 하루 다섯 번 예배 계시를 기념합니다.</string>
+    <string name="ev_isra_amalan">다섯 번 예배 준수, 밤 예배 및 지크르.</string>
+
+    <string name="ev_nisfu_title">샤반월 보름밤 (15일)</string>
+    <string name="ev_nisfu_cat">축복받은 밤</string>
+    <string name="ev_nisfu_sum">라마단을 앞두고 영적 준비를 하는 샤반월의 중심.</string>
+    <string name="ev_nisfu_amalan">용서의 기도, 두아 및 샤반 순나 금식.</string>
+
+    <string name="ev_ramadhan_title">라마단 1일 (금식 시작)</string>
+    <string name="ev_ramadhan_cat">성스러운 달</string>
+    <string name="ev_ramadhan_sum">꾸란이 계시된 성스러운 라마단 의무 금식의 첫날.</string>
+    <string name="ev_ramadhan_amalan">금식 의도, 타라위흐 예배 및 일일 꾸란 낭송 목표.</string>
+
+    <string name="ev_nuzulul_title">꾸란 계시의 날 (라마단 17일)</string>
+    <string name="ev_nuzulul_cat">성스러운 달</string>
+    <string name="ev_nuzulul_sum">히라 동굴에서 선지자 무함마드 ﷺ께 꾸란 첫 계시가 내려진 날.</string>
+    <string name="ev_nuzulul_amalan">꾸란 낭송 및 묵상, 이티카프 및 밤 예배.</string>
+
+    <string name="ev_fitri_title">이드 알피트르 (샤왈 1일)</string>
+    <string name="ev_fitri_cat">명절</string>
+    <string name="ev_fitri_sum">라마단 금식과 자카툴 피트르를 완수한 기쁨의 축제.</string>
+    <string name="ev_fitri_amalan">합동 이드 예배, 자카트 납부, 타크비르 및 서로 용서하기.</string>
+
+    <string name="ev_arafah_title">아라파의 날 (둘히자 9일)</string>
+    <string name="ev_arafah_cat">순나 금식 및 성지순례</string>
+    <string name="ev_arafah_sum">아라파 평원의 하지 절정일이자 기도가 응답되는 날.</string>
+    <string name="ev_arafah_amalan">아라파 금식(비순례자), 탈비야, 타크비르 및 두아.</string>
+
+    <string name="ev_adha_title">이드 알아드하 (희생제 10일)</string>
+    <string name="ev_adha_cat">명절</string>
+    <string name="ev_adha_sum">선지자 이브라힘과 이스마일의 순종과 헌신을 기리는 명절.</string>
+    <string name="ev_adha_amalan">이드 예배, 쿠르반 희생 및 이웃과 나누기.</string>
+</resources>

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">礼拜时间</string>
+    <string name="nav_mosques">清真寺</string>
+    <string name="nav_calendar">伊斯兰历</string>
+    <string name="nav_worship">每日功修</string>
+    <string name="nav_prophets">先知故事</string>
+
+    <string name="prayer_subuh">晨礼</string>
+    <string name="prayer_syuruq">日出</string>
+    <string name="prayer_dzuhur">晌礼</string>
+    <string name="prayer_ashar">晡礼</string>
+    <string name="prayer_maghrib">昏礼</string>
+    <string name="prayer_isya">宵礼</string>
+
+    <string name="mode_silent">静音</string>
+    <string name="mode_notification">通知</string>
+    <string name="mode_adzan">宣礼声</string>
+
+    <string name="calc_kemenag_title">印尼宗教部 (Kemenag)</string>
+    <string name="calc_kemenag_sub">晨礼 20° · 宵礼 18°</string>
+    <string name="calc_mwl_title">世界穆斯林联盟 (MWL)</string>
+    <string name="calc_mwl_sub">晨礼 18° · 宵礼 17°</string>
+    <string name="calc_umm_title">乌姆·库拉 (Umm Al-Qura)</string>
+    <string name="calc_umm_sub">晨礼 18.5° · 宵礼 +90 分钟</string>
+    <string name="calc_egypt_title">埃及测量总局</string>
+    <string name="calc_egypt_sub">晨礼 19.5° · 宵礼 17.5°</string>
+    <string name="calc_isna_title">北美伊斯兰协会 (ISNA)</string>
+    <string name="calc_isna_sub">晨礼 15° · 宵礼 15°</string>
+
+    <string name="sound_makkah_title">麦加宣礼</string>
+    <string name="sound_makkah_desc">希贾兹调 · 禁寺</string>
+    <string name="sound_madinah_title">麦地那宣礼</string>
+    <string name="sound_madinah_desc">巴亚提调 · 先知寺</string>
+    <string name="sound_nusantara_title">努山塔拉宣礼</string>
+    <string name="sound_nusantara_desc">传统鼓声与悠扬旋律</string>
+    <string name="sound_lembut_title">柔和铃声</string>
+    <string name="sound_lembut_desc">宁静清脆提示音</string>
+
+    <string name="theme_zamrud_title">麦地那翡翠</string>
+    <string name="theme_zamrud_sub">经典翡翠绿与暖金色</string>
+    <string name="theme_senja_title">麦加暮色</string>
+    <string name="theme_senja_sub">温暖陶土与金沙色</string>
+    <string name="theme_qamar_title">静谧月夜</string>
+    <string name="theme_qamar_sub">午夜靛蓝与柔和银色</string>
+    <string name="theme_fajar_title">努山塔拉黎明</string>
+    <string name="theme_fajar_sub">清晨青绿与明亮象牙白</string>
+
+    <string name="dark_mode_system">跟随系统</string>
+    <string name="dark_mode_light">浅色</string>
+    <string name="dark_mode_dark">深色</string>
+
+    <string name="lang_system">跟随系统</string>
+    <string name="label_language">语言</string>
+
+    <string name="gps_default_location">印度尼西亚 雅加达</string>
+    <string name="gps_default_status">正在使用默认位置，请开启 GPS 进行实时定位。</string>
+    <string name="gps_permission_missing">尚未授予位置权限，请允许 GPS 实时定位。</string>
+    <string name="gps_updating">正在更新实时 GPS 坐标...</string>
+    <string name="gps_active_fmt">实时 GPS · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">GPS 已更新 (±%1$d m)</string>
+    <string name="gps_waiting">等待 GPS 信号</string>
+    <string name="btn_enable_gps">开启 GPS</string>
+    <string name="cd_refresh_gps">刷新 GPS</string>
+    <string name="cd_settings">主题与宣礼声音设置</string>
+    <string name="toward_prayer_fmt">距离 %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">朝向 %1$d° %2$s</string>
+    <string name="today_prayer_schedule">今日礼拜时间</string>
+    <string name="badge_next">下一场</string>
+    <string name="tap_to_change_mode_fmt">点击切换：%1$s</string>
+    <string name="wisdom_for_prayer_fmt">%1$s 时段智慧</string>
+
+    <string name="qibla_title">克尔白朝向</string>
+    <string name="cd_close_compass">关闭指南针</string>
+    <string name="qibla_aligned">已准确朝向克尔白！</string>
+    <string name="qibla_rotate_device">请将设备旋转至金色箭头方向</string>
+    <string name="qibla_from_true_north">相对正北的朝向角度</string>
+    <string name="kaaba_direction">朝向方位</string>
+    <string name="distance_to_makkah">距麦加距离</string>
+    <string name="km_fmt">%1$d 公里</string>
+
+    <string name="dir_n">北</string>
+    <string name="dir_ne">东北</string>
+    <string name="dir_e">东</string>
+    <string name="dir_se">东南</string>
+    <string name="dir_s">南</string>
+    <string name="dir_sw">西南</string>
+    <string name="dir_w">西</string>
+    <string name="dir_nw">西北</string>
+
+    <string name="mosques_title">附近清真寺</string>
+    <string name="mosques_subtitle_fmt">基于实时 GPS 位置：%1$s</string>
+    <string name="mosques_search_hint">搜索清真寺名称或街道...</string>
+    <string name="mosques_story_badge">天房与清真寺故事</string>
+    <string name="mosques_loading">正在搜索您附近的清真寺...</string>
+    <string name="mosques_error_title">加载附近清真寺失败</string>
+    <string name="mosques_empty_fmt">在 %1$d 公里范围内未找到清真寺</string>
+    <string name="mosques_expand_radius">扩大范围至 10 公里</string>
+    <string name="btn_retry">重试</string>
+    <string name="btn_navigate">导航</string>
+    <string name="bearing_fmt">方向 %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">无障碍通道</string>
+    <string name="fac_ac">空调设施</string>
+    <string name="fac_wudu">小净与洗手间</string>
+    <string name="fac_jamaah">集体礼拜</string>
+    <string name="fac_mushola">礼拜室</string>
+
+    <string name="calendar_title">伊斯兰历与节日</string>
+    <string name="btn_today">今天</string>
+    <string name="legend_today">今天</string>
+    <string name="legend_ayyamul_bidh">白昼斋 (13–15 日)</string>
+    <string name="cal_friday">主麻日 (聚礼日)</string>
+    <string name="cal_ayyamul_bidh">白昼副斋日</string>
+    <string name="cal_mon_thu">周一与周四副斋</string>
+    <string name="cal_normal_day">平常日 · 多记念真主并按时礼拜。</string>
+    <string name="hijri_story_badge">伊斯兰历法的智慧</string>
+    <string name="islamic_events_header">伊斯兰宗教节日日历</string>
+    <string name="countdown_today">今天</string>
+    <string name="countdown_tomorrow">明天</string>
+    <string name="countdown_days_fmt">还有 %1$d 天</string>
+    <string name="approx_gregorian_fmt">预计公历：%1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">推荐功修：%1$s</string>
+    <string name="btn_story_verse">故事与经文</string>
+    <string name="label_remind">提醒</string>
+
+    <string name="worship_title">每日功修提醒</string>
+    <string name="worship_subtitle">自动安排记念、副拜与古兰经诵读</string>
+    <string name="btn_add">添加</string>
+    <string name="worship_progress_title">今日功修进度</string>
+    <string name="btn_reminder_tone">提醒铃声</string>
+    <string name="btn_test_notif">测试通知</string>
+    <string name="worship_story_badge">每日功修典范</string>
+    <string name="btn_prophet_example">先知典范</string>
+    <string name="set_time_title_fmt">设置时间：%1$s</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">取消</string>
+    <string name="add_worship_dialog_title">添加功修提醒</string>
+    <string name="add_worship_name_hint">功修名称（如：圣行拜）</string>
+    <string name="add_worship_note_hint">简短备注</string>
+
+    <string name="prophets_banner_title">先知故事与古兰经文</string>
+    <string name="prophets_banner_sub">与您每日每项功修相连的古兰经教育智慧。</string>
+    <string name="prophets_search_hint">搜索先知、章节或智慧...</string>
+    <string name="filter_all_fmt">全部 (%1$d)</string>
+    <string name="filter_saved_fmt">已收藏 (%1$d)</string>
+    <string name="filter_prayer">礼拜</string>
+    <string name="filter_mosque">清真寺</string>
+    <string name="filter_calendar">日历</string>
+    <string name="filter_worship">每日功修</string>
+    <string name="read_more_arrow">阅读全文 →</string>
+    <string name="read_story_verse_arrow">阅读完整故事与经文 →</string>
+    <string name="prophet_detail_header">先知故事与古兰经文</string>
+    <string name="word_of_allah">真主的启示</string>
+    <string name="story_tadabbur_title">故事与省思</string>
+    <string name="lessons_title">可实践的智慧</string>
+
+    <string name="settings_title">自定义主题与宣礼</string>
+    <string name="settings_theme_section">界面主题</string>
+    <string name="settings_display_mode">显示模式</string>
+    <string name="settings_adzan_sound">选择宣礼声音</string>
+    <string name="btn_test_adzan_notif">发送宣礼测试通知</string>
+    <string name="settings_calc_method">礼拜时间计算方法</string>
+    <string name="btn_enable_permissions">开启 GPS 与通知权限</string>
+
+    <string name="snack_enable_gps">请开启 GPS 位置权限以追踪您的坐标。</string>
+    <string name="snack_loc_updated_fmt">位置已更新：%1$s</string>
+    <string name="snack_gps_unavailable">暂未获取 GPS 信号，请确保设备 GPS 已开启。</string>
+    <string name="snack_prayer_mode_fmt">%1$s 提醒：%2$s</string>
+    <string name="snack_test_adzan_sent_fmt">已发送宣礼测试通知（%1$s）。</string>
+    <string name="snack_test_worship_sent">已发送每日功修测试通知。</string>
+    <string name="snack_worship_time_fmt">功修提醒时间已更新为 %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">已添加提醒“%1$s”。</string>
+    <string name="notif_test_adzan_title_fmt">宣礼测试 · %1$s</string>
+    <string name="notif_test_worship_title">每日功修提醒测试</string>
+    <string name="notif_test_worship_body">记念真主与诵读古兰经时间 · 达乌德先知典范（38:18）</string>
+
+    <string-array name="gregorian_months">
+        <item>一月</item><item>二月</item><item>三月</item><item>四月</item>
+        <item>五月</item><item>六月</item><item>七月</item><item>八月</item>
+        <item>九月</item><item>十月</item><item>十一月</item><item>十二月</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>星期日</item><item>星期一</item><item>星期二</item><item>星期三</item>
+        <item>星期四</item><item>星期五</item><item>星期六</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>日</item><item>一</item><item>二</item><item>三</item>
+        <item>四</item><item>五</item><item>六</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">夜间拜与奇数拜</string>
+    <string name="worship_tahajud_desc">在后半夜醒来礼拜、祈祷与向真主倾诉。</string>
+    <string name="worship_dzikir_pagi_title">清晨记念 (早祷词)</string>
+    <string name="worship_dzikir_pagi_desc">诵念清晨赞词，祈求全天平安与内心宁静。</string>
+    <string name="worship_dhuha_title">上午副拜 (Dhuha)</string>
+    <string name="worship_dhuha_desc">上午礼二至四拜，作为感谢全身关节恩典的施舍。</string>
+    <string name="worship_tilawah_title">每日诵读古兰经</string>
+    <string name="worship_tilawah_desc">每天至少诵读一页或十节经文并参悟其含义。</string>
+    <string name="worship_dzikir_petang_title">傍晚记念与祈祷</string>
+    <string name="worship_dzikir_petang_desc">以赞美、颂扬与求恕结束白天的事务。</string>
+    <string name="worship_muhasabah_title">睡前省察与祈祷</string>
+    <string name="worship_muhasabah_desc">睡前诵念求恕词、宝座经文及阿丹先知的忏悔祈祷。</string>
+
+    <string name="ev_tahun_baru_title">伊斯兰历新年 (1 穆哈兰姆)</string>
+    <string name="ev_tahun_baru_cat">重要伊斯兰节日</string>
+    <string name="ev_tahun_baru_sum">纪念先知穆罕默德 ﷺ 从麦加迁徙至麦地那的伊斯兰历新年起点。</string>
+    <string name="ev_tahun_baru_amalan">自我省察、新年祈祷并增进亲友往来。</string>
+
+    <string name="ev_asyura_title">阿舒拉日 (10 穆哈兰姆)</string>
+    <string name="ev_asyura_cat">副斋与历史</string>
+    <string name="ev_asyura_sum">纪念真主在红海拯救穆萨先知及其信众脱离法老追捕的历史日。</string>
+    <string name="ev_asyura_amalan">九、十日副斋及关爱孤儿与弱者。</string>
+
+    <string name="ev_maulid_title">圣纪节 ﷺ</string>
+    <string name="ev_maulid_cat">重要伊斯兰节日</string>
+    <string name="ev_maulid_sum">纪念众世界慈悯使者先知穆罕默德 ﷺ 诞辰。</string>
+    <string name="ev_maulid_amalan">多诵赞圣词、研读先知传记并积极施舍。</string>
+
+    <string name="ev_isra_title">夜行登霄节 ﷺ</string>
+    <string name="ev_isra_cat">重要伊斯兰节日</string>
+    <string name="ev_isra_sum">纪念先知 ﷺ 从禁寺夜行至远寺并登霄领受每日五番拜功的奇迹。</string>
+    <string name="ev_isra_amalan">谨守五番拜功、夜间礼拜与记念真主。</string>
+
+    <string name="ev_nisfu_title">舍尔邦月中夜 (15 舍尔邦)</string>
+    <string name="ev_nisfu_cat">尊贵之夜</string>
+    <string name="ev_nisfu_sum">舍尔邦月中旬，为迎接尊贵的斋月做精神准备。</string>
+    <string name="ev_nisfu_amalan">多求饶恕、祈祷及封舍尔邦月副斋。</string>
+
+    <string name="ev_ramadhan_title">斋月第一天 (1 莱麦丹)</string>
+    <string name="ev_ramadhan_cat">尊贵斋月</string>
+    <string name="ev_ramadhan_sum">主命斋月的第一天，古兰经亦于此月降示。</string>
+    <string name="ev_ramadhan_amalan">举意封斋、礼泰拉威拜并制定每日诵经计划。</string>
+
+    <string name="ev_nuzulul_title">古兰经降示日 (17 莱麦丹)</string>
+    <string name="ev_nuzulul_cat">尊贵斋月</string>
+    <string name="ev_nuzulul_sum">纪念古兰经首批启示在希拉山洞降示予先知穆罕默德 ﷺ。</string>
+    <string name="ev_nuzulul_amalan">诵读参悟古兰经、坐静与夜间礼拜。</string>
+
+    <string name="ev_fitri_title">开斋节 (1 闪瓦鲁)</string>
+    <string name="ev_fitri_cat">重大节日</string>
+    <string name="ev_fitri_sum">圆满完成斋戒与开斋捐后的欢庆胜利之日。</string>
+    <string name="ev_fitri_amalan">会礼、缴纳开斋捐、诵念大赞词并彼此宽恕。</string>
+
+    <string name="ev_arafah_title">阿拉法特日 (9 都尔黑哲)</string>
+    <string name="ev_arafah_cat">副斋与朝觐</string>
+    <string name="ev_arafah_sum">朝觐的高潮日，祈祷最易蒙应答的吉祥日子。</string>
+    <string name="ev_arafah_amalan">未朝觐者封阿拉法特斋、多念应召词与祈祷。</string>
+
+    <string name="ev_adha_title">古尔邦节 / 宰牲节 (10 都尔黑哲)</string>
+    <string name="ev_adha_cat">重大节日</string>
+    <string name="ev_adha_sum">纪念易卜拉欣先知与伊斯梅尔先知虔诚顺服与奉献的典范。</string>
+    <string name="ev_adha_amalan">参加节日会礼、献牲并与邻里贫困者分享。</string>
+</resources>

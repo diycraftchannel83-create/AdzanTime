@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <!-- Navigation -->
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_mosques">Mosques</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_worship">Worship</string>
+    <string name="nav_prophets">Prophets</string>
+
+    <!-- Prayer Names -->
+    <string name="prayer_subuh">Fajr</string>
+    <string name="prayer_syuruq">Sunrise</string>
+    <string name="prayer_dzuhur">Dhuhr</string>
+    <string name="prayer_ashar">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isha</string>
+
+    <!-- Notification Modes -->
+    <string name="mode_silent">Silent</string>
+    <string name="mode_notification">Notification</string>
+    <string name="mode_adzan">Adzan Sound</string>
+
+    <!-- Calculation Methods -->
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">Fajr 20° · Isha 18° (Indonesia Standard)</string>
+    <string name="calc_mwl_title">Muslim World League</string>
+    <string name="calc_mwl_sub">Fajr 18° · Isha 17°</string>
+    <string name="calc_umm_title">Umm Al-Qura</string>
+    <string name="calc_umm_sub">Fajr 18.5° · Isha +90 min</string>
+    <string name="calc_egypt_title">Egyptian General</string>
+    <string name="calc_egypt_sub">Fajr 19.5° · Isha 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">Fajr 15° · Isha 15°</string>
+
+    <!-- Adzan Sounds -->
+    <string name="sound_makkah_title">Makkah Adzan</string>
+    <string name="sound_makkah_desc">Maqam Hijaz · Masjidil Haram</string>
+    <string name="sound_madinah_title">Madinah Adzan</string>
+    <string name="sound_madinah_desc">Maqam Bayati · Masjid Nabawi</string>
+    <string name="sound_nusantara_title">Nusantara Adzan</string>
+    <string name="sound_nusantara_desc">Bedug Drum &amp; Melodic Chime</string>
+    <string name="sound_lembut_title">Soft Chime</string>
+    <string name="sound_lembut_desc">Calm Crystal Tone</string>
+
+    <!-- Themes & Dark Mode -->
+    <string name="theme_zamrud_title">Madinah Emerald</string>
+    <string name="theme_zamrud_sub">Classic emerald green &amp; warm gold</string>
+    <string name="theme_senja_title">Makkah Dusk</string>
+    <string name="theme_senja_sub">Warm terracotta &amp; golden sand</string>
+    <string name="theme_qamar_title">Qamar Night</string>
+    <string name="theme_qamar_sub">Calm midnight indigo &amp; soft silver</string>
+    <string name="theme_fajar_title">Nusantara Dawn</string>
+    <string name="theme_fajar_sub">Morning teal &amp; bright ivory</string>
+
+    <string name="dark_mode_system">System</string>
+    <string name="dark_mode_light">Light</string>
+    <string name="dark_mode_dark">Dark</string>
+
+    <!-- Languages -->
+    <string name="lang_system">System Default</string>
+    <string name="label_language">Language</string>
+
+    <!-- Home / Schedule Screen -->
+    <string name="gps_default_location">Central Jakarta, Indonesia</string>
+    <string name="gps_default_status">Using default location. Enable GPS for live tracking.</string>
+    <string name="gps_permission_missing">Location permission not granted. Allow GPS for live tracking.</string>
+    <string name="gps_updating">Updating live GPS coordinates...</string>
+    <string name="gps_active_fmt">Live GPS · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">GPS updated (±%1$d m)</string>
+    <string name="gps_waiting">Waiting for GPS signal</string>
+    <string name="btn_enable_gps">Enable GPS</string>
+    <string name="cd_refresh_gps">Refresh GPS</string>
+    <string name="cd_settings">Themes and adzan sound</string>
+    <string name="toward_prayer_fmt">Next: %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">Qibla %1$d° %2$s</string>
+    <string name="today_prayer_schedule">Today\'s Prayer Schedule</string>
+    <string name="badge_next">Next</string>
+    <string name="tap_to_change_mode_fmt">Tap to change: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">Wisdom for %1$s</string>
+
+    <!-- Qibla Compass -->
+    <string name="qibla_title">Qibla Direction</string>
+    <string name="cd_close_compass">Close compass</string>
+    <string name="qibla_aligned">Facing Qibla accurately!</string>
+    <string name="qibla_rotate_device">Rotate device toward the gold arrow</string>
+    <string name="qibla_from_true_north">Qibla angle from True North</string>
+    <string name="kaaba_direction">Kaaba Direction</string>
+    <string name="distance_to_makkah">Distance to Makkah</string>
+    <string name="km_fmt">%1$d km</string>
+
+    <!-- Cardinal Directions -->
+    <string name="dir_n">North</string>
+    <string name="dir_ne">Northeast</string>
+    <string name="dir_e">East</string>
+    <string name="dir_se">Southeast</string>
+    <string name="dir_s">South</string>
+    <string name="dir_sw">Southwest</string>
+    <string name="dir_w">West</string>
+    <string name="dir_nw">Northwest</string>
+
+    <!-- Mosques Screen -->
+    <string name="mosques_title">Nearby Mosques</string>
+    <string name="mosques_subtitle_fmt">Based on live GPS: %1$s</string>
+    <string name="mosques_search_hint">Search mosque name or street...</string>
+    <string name="mosques_story_badge">Story of Baitullah &amp; Mosques</string>
+    <string name="mosques_loading">Searching mosques around your location...</string>
+    <string name="mosques_error_title">Failed to Load Nearby Mosques</string>
+    <string name="mosques_empty_fmt">No mosques found within %1$d km radius</string>
+    <string name="mosques_expand_radius">Expand Radius to 10 km</string>
+    <string name="btn_retry">Try Again</string>
+    <string name="btn_navigate">Directions</string>
+    <string name="bearing_fmt">Direction: %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">Wheelchair Access</string>
+    <string name="fac_ac">Air Conditioned</string>
+    <string name="fac_wudu">Restroom &amp; Wudu</string>
+    <string name="fac_jamaah">Congregational Prayer</string>
+    <string name="fac_mushola">Prayer Room</string>
+
+    <!-- Calendar & Islamic Events -->
+    <string name="calendar_title">Hijri Calendar &amp; Events</string>
+    <string name="btn_today">Today</string>
+    <string name="legend_today">Today</string>
+    <string name="legend_ayyamul_bidh">Ayyamul Bidh (13–15 H)</string>
+    <string name="cal_friday">Friday (Sayyidul Ayyam)</string>
+    <string name="cal_ayyamul_bidh">Ayyamul Bidh Sunnah Fast</string>
+    <string name="cal_mon_thu">Monday-Thursday Sunnah Fast</string>
+    <string name="cal_normal_day">Regular day · Increase dhikr &amp; timely prayers.</string>
+    <string name="hijri_story_badge">Wisdom of the Hijri Calendar</string>
+    <string name="islamic_events_header">Islamic Religious Events</string>
+    <string name="countdown_today">Today</string>
+    <string name="countdown_tomorrow">Tomorrow</string>
+    <string name="countdown_days_fmt">%1$d days left</string>
+    <string name="approx_gregorian_fmt">Approx. Gregorian: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">Recommended: %1$s</string>
+    <string name="btn_story_verse">Story &amp; Verse</string>
+    <string name="label_remind">Remind</string>
+
+    <!-- Worship Reminders -->
+    <string name="worship_title">Daily Worship Reminders</string>
+    <string name="worship_subtitle">Automatic schedule for dhikr, sunnah prayers &amp; Quran</string>
+    <string name="btn_add">Add</string>
+    <string name="worship_progress_title">Today\'s Worship Progress</string>
+    <string name="btn_reminder_tone">Reminder Tone</string>
+    <string name="btn_test_notif">Test Notification</string>
+    <string name="worship_story_badge">Daily Worship Role Model</string>
+    <string name="btn_prophet_example">Prophet Example</string>
+    <string name="set_time_title_fmt">Set Time for %1$s</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="add_worship_dialog_title">Add Worship Reminder</string>
+    <string name="add_worship_name_hint">Worship Name (e.g. Rawatib Prayer)</string>
+    <string name="add_worship_note_hint">Short note</string>
+
+    <!-- Prophet Stories -->
+    <string name="prophets_banner_title">Prophet Stories &amp; Quranic Verses</string>
+    <string name="prophets_banner_sub">Educational wisdom from the Quran connected to every daily act of worship.</string>
+    <string name="prophets_search_hint">Search prophet, surah, or wisdom...</string>
+    <string name="filter_all_fmt">All (%1$d)</string>
+    <string name="filter_saved_fmt">Saved (%1$d)</string>
+    <string name="filter_prayer">Prayer</string>
+    <string name="filter_mosque">Mosque</string>
+    <string name="filter_calendar">Calendar</string>
+    <string name="filter_worship">Daily Worship</string>
+    <string name="read_more_arrow">Read More →</string>
+    <string name="read_story_verse_arrow">Read full story &amp; verse →</string>
+    <string name="prophet_detail_header">Prophet Story &amp; Quranic Verse</string>
+    <string name="word_of_allah">Word of Allah SWT</string>
+    <string name="story_tadabbur_title">Story &amp; Reflection</string>
+    <string name="lessons_title">Wisdom to Practice</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Customize Theme &amp; Adzan</string>
+    <string name="settings_theme_section">Interface Theme</string>
+    <string name="settings_display_mode">Display Mode</string>
+    <string name="settings_adzan_sound">Selected Adzan Sound</string>
+    <string name="btn_test_adzan_notif">Send Test Adzan Notification</string>
+    <string name="settings_calc_method">Prayer Time Calculation Method</string>
+    <string name="btn_enable_permissions">Enable GPS &amp; Notification Permissions</string>
+
+    <!-- Snackbars & Notifications -->
+    <string name="snack_enable_gps">Enable GPS location permission to track your coordinates.</string>
+    <string name="snack_loc_updated_fmt">Location updated: %1$s</string>
+    <string name="snack_gps_unavailable">GPS signal unavailable. Ensure device GPS is enabled.</string>
+    <string name="snack_prayer_mode_fmt">%1$s reminder: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">Test adzan notification sent (%1$s).</string>
+    <string name="snack_test_worship_sent">Test daily worship notification sent.</string>
+    <string name="snack_worship_time_fmt">Worship reminder updated to %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">Reminder \'%1$s\' added.</string>
+    <string name="notif_test_adzan_title_fmt">Adzan Test · %1$s</string>
+    <string name="notif_test_worship_title">Daily Worship Reminder Test</string>
+    <string name="notif_test_worship_body">Time for dhikr &amp; Quran · Example of Prophet Dawud AS (QS. Sad: 18)</string>
+
+    <!-- Months & Weekdays -->
+    <string-array name="gregorian_months">
+        <item>January</item><item>February</item><item>March</item><item>April</item>
+        <item>May</item><item>June</item><item>July</item><item>August</item>
+        <item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>Sunday</item><item>Monday</item><item>Tuesday</item><item>Wednesday</item>
+        <item>Thursday</item><item>Friday</item><item>Saturday</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>Sun</item><item>Mon</item><item>Tue</item><item>Wed</item>
+        <item>Thu</item><item>Fri</item><item>Sat</item>
+    </string-array>
+
+    <!-- Worship Default Titles & Descriptions -->
+    <string name="worship_tahajud_title">Tahajud &amp; Witr Prayer</string>
+    <string name="worship_tahajud_desc">Wake up in the last third of the night for prayer and supplication.</string>
+    <string name="worship_dzikir_pagi_title">Morning Dhikr</string>
+    <string name="worship_dzikir_pagi_desc">Recite morning remembrance for peace and protection throughout the day.</string>
+    <string name="worship_dhuha_title">Dhuha Sunnah Prayer</string>
+    <string name="worship_dhuha_desc">2–4 rakats in the forenoon as gratitude charity for all joints.</string>
+    <string name="worship_tilawah_title">Daily Quran Recitation</string>
+    <string name="worship_tilawah_desc">Read at least 1 page or 10 verses while reflecting on their meaning.</string>
+    <string name="worship_dzikir_petang_title">Evening Dhikr &amp; Prayer</string>
+    <string name="worship_dzikir_petang_desc">Close the afternoon with tasbih, tahmid, and istighfar.</string>
+    <string name="worship_muhasabah_title">Self-Reflection &amp; Sleep Dua</string>
+    <string name="worship_muhasabah_desc">Recite istighfar, Ayat Kursi, and Prophet Adam\'s repentance dua before sleep.</string>
+
+    <!-- Islamic Events -->
+    <string name="ev_tahun_baru_title">Islamic New Year (1 Muharram)</string>
+    <string name="ev_tahun_baru_cat">Major Islamic Day</string>
+    <string name="ev_tahun_baru_sum">Marks the start of the Hijri calendar commemorating Prophet Muhammad\'s Hijrah from Makkah to Madinah.</string>
+    <string name="ev_tahun_baru_amalan">Self-reflection, new year prayer, and strengthening family ties.</string>
+
+    <string name="ev_asyura_title">Day of Ashura (10 Muharram)</string>
+    <string name="ev_asyura_cat">Sunnah Fast &amp; History</string>
+    <string name="ev_asyura_sum">Historic day when Allah saved Prophet Musa AS and his people from Pharaoh at the Red Sea.</string>
+    <string name="ev_asyura_amalan">Tasu\'a (9 Muharram) &amp; Ashura (10 Muharram) fasting, and caring for orphans.</string>
+
+    <string name="ev_maulid_title">Mawlid al-Nabi ﷺ</string>
+    <string name="ev_maulid_cat">Major Islamic Day</string>
+    <string name="ev_maulid_sum">Commemorates the birth of Prophet Muhammad ﷺ, bearer of mercy for all worlds.</string>
+    <string name="ev_maulid_amalan">Send abundant salawat, study the Sirah, and give charity.</string>
+
+    <string name="ev_isra_title">Isra Mi\'raj ﷺ</string>
+    <string name="ev_isra_cat">Major Islamic Day</string>
+    <string name="ev_isra_sum">Miraculous night journey of the Prophet ﷺ from Masjidil Haram to Masjidil Aqsa and ascent to receive the five daily prayers.</string>
+    <string name="ev_isra_amalan">Guard timely five daily prayers, night prayer, and dhikr.</string>
+
+    <string name="ev_nisfu_title">Mid-Sha\'ban Night (15 Sha\'ban)</string>
+    <string name="ev_nisfu_cat">Blessed Night</string>
+    <string name="ev_nisfu_sum">Middle of Sha\'ban as spiritual preparation ahead of the holy month of Ramadan.</string>
+    <string name="ev_nisfu_amalan">Increase istighfar, prayers for forgiveness, and Sha\'ban sunnah fasting.</string>
+
+    <string name="ev_ramadhan_title">1 Ramadan (Start of Fasting)</string>
+    <string name="ev_ramadhan_cat">Holy Month</string>
+    <string name="ev_ramadhan_sum">First day of obligatory Ramadan fasting, the month in which the Quran was revealed.</string>
+    <string name="ev_ramadhan_amalan">Fasting intention, Tarawih prayers, and daily Quran reading goal.</string>
+
+    <string name="ev_nuzulul_title">Nuzulul Quran (17 Ramadan)</string>
+    <string name="ev_nuzulul_cat">Holy Month</string>
+    <string name="ev_nuzulul_sum">Commemorates the first revelation of the Quran to Prophet Muhammad ﷺ at Cave Hira.</string>
+    <string name="ev_nuzulul_amalan">Quran recitation &amp; reflection, i\'tikaf, and qiyamul lail.</string>
+
+    <string name="ev_fitri_title">Eid al-Fitr (1 Shawwal)</string>
+    <string name="ev_fitri_cat">Eid Celebration</string>
+    <string name="ev_fitri_sum">Day of celebration after completing Ramadan fasting and Zakat al-Fitr.</string>
+    <string name="ev_fitri_amalan">Congregational Eid prayer, Zakat al-Fitr, takbir, and forgiving one another.</string>
+
+    <string name="ev_arafah_title">Day of Arafah (9 Dhul-Hijjah)</string>
+    <string name="ev_arafah_cat">Sunnah Fast &amp; Hajj</string>
+    <string name="ev_arafah_sum">Climax of Hajj at the Plains of Arafah; a day when supplications are deeply answered.</string>
+    <string name="ev_arafah_amalan">Arafah fasting (for non-pilgrims), talbiyah, takbir, and dua.</string>
+
+    <string name="ev_adha_title">Eid al-Adha (10 Dhul-Hijjah)</string>
+    <string name="ev_adha_cat">Eid Celebration</string>
+    <string name="ev_adha_sum">Honors the sincerity and devotion of Prophet Ibrahim AS and Prophet Ismail AS.</string>
+    <string name="ev_adha_amalan">Eid al-Adha prayer, Qurbani sacrifice, and sharing meat with neighbors and the needy.</string>
+</resources>

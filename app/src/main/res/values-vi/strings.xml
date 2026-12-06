@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">Lịch lễ</string>
+    <string name="nav_mosques">Thánh đường</string>
+    <string name="nav_calendar">Lịch Hijri</string>
+    <string name="nav_worship">Thờ phượng</string>
+    <string name="nav_prophets">Tiên tri</string>
+
+    <string name="prayer_subuh">Fajr</string>
+    <string name="prayer_syuruq">Bình minh</string>
+    <string name="prayer_dzuhur">Dhuhr</string>
+    <string name="prayer_ashar">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isha</string>
+
+    <string name="mode_silent">Im lặng</string>
+    <string name="mode_notification">Thông báo</string>
+    <string name="mode_adzan">Âm thanh Adzan</string>
+
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">Fajr 20° · Isha 18° (Chuẩn Indonesia)</string>
+    <string name="calc_mwl_title">Muslim World League</string>
+    <string name="calc_mwl_sub">Fajr 18° · Isha 17°</string>
+    <string name="calc_umm_title">Umm Al-Qura</string>
+    <string name="calc_umm_sub">Fajr 18.5° · Isha +90 phút</string>
+    <string name="calc_egypt_title">Egyptian General</string>
+    <string name="calc_egypt_sub">Fajr 19.5° · Isha 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">Fajr 15° · Isha 15°</string>
+
+    <string name="sound_makkah_title">Adzan Makkah</string>
+    <string name="sound_makkah_desc">Maqam Hijaz · Masjidil Haram</string>
+    <string name="sound_madinah_title">Adzan Madinah</string>
+    <string name="sound_madinah_desc">Maqam Bayati · Masjid Nabawi</string>
+    <string name="sound_nusantara_title">Adzan Nusantara</string>
+    <string name="sound_nusantara_desc">Trống Bedug &amp; Giai điệu êm dịu</string>
+    <string name="sound_lembut_title">Chuông nhẹ</string>
+    <string name="sound_lembut_desc">Âm thanh pha lê êm ái</string>
+
+    <string name="theme_zamrud_title">Ngọc lục bảo Madinah</string>
+    <string name="theme_zamrud_sub">Xanh ngọc cổ điển &amp; vàng ấm</string>
+    <string name="theme_senja_title">Hoàng hôn Makkah</string>
+    <string name="theme_senja_sub">Đất nung ấm &amp; cát vàng</string>
+    <string name="theme_qamar_title">Đêm Qamar</string>
+    <string name="theme_qamar_sub">Chàm nửa đêm &amp; bạc dịu</string>
+    <string name="theme_fajar_title">Bình minh Nusantara</string>
+    <string name="theme_fajar_sub">Xanh ngọc buổi sáng &amp; trắng ngà</string>
+
+    <string name="dark_mode_system">Theo hệ thống</string>
+    <string name="dark_mode_light">Sáng</string>
+    <string name="dark_mode_dark">Tối</string>
+
+    <string name="lang_system">Mặc định hệ thống</string>
+    <string name="label_language">Ngôn ngữ</string>
+
+    <string name="gps_default_location">Jakarta, Indonesia</string>
+    <string name="gps_default_status">Đang dùng vị trí mặc định. Bật GPS để theo dõi thực tế.</string>
+    <string name="gps_permission_missing">Chưa cấp quyền vị trí. Cho phép GPS để theo dõi thực tế.</string>
+    <string name="gps_updating">Đang cập nhật tọa độ GPS thực tế...</string>
+    <string name="gps_active_fmt">GPS trực tiếp · %1$.4f, %2$.4f (±%3$d m)</string>
+    <string name="gps_updated_fmt">Đã cập nhật GPS (±%1$d m)</string>
+    <string name="gps_waiting">Đang chờ tín hiệu GPS</string>
+    <string name="btn_enable_gps">Bật GPS</string>
+    <string name="cd_refresh_gps">Làm mới GPS</string>
+    <string name="cd_settings">Giao diện và âm thanh adzan</string>
+    <string name="toward_prayer_fmt">Sắp tới %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">Qibla %1$d° %2$s</string>
+    <string name="today_prayer_schedule">Lịch lễ nguyện hôm nay</string>
+    <string name="badge_next">Tiếp theo</string>
+    <string name="tap_to_change_mode_fmt">Chạm để đổi: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">Bài học giờ %1$s</string>
+
+    <string name="qibla_title">Hướng Qibla</string>
+    <string name="cd_close_compass">Đóng la bàn</string>
+    <string name="qibla_aligned">Đã hướng đúng về Qibla!</string>
+    <string name="qibla_rotate_device">Xoay thiết bị theo mũi tên vàng</string>
+    <string name="qibla_from_true_north">Góc Qibla tính từ hướng Bắc thực</string>
+    <string name="kaaba_direction">Hướng Kaaba</string>
+    <string name="distance_to_makkah">Khoảng cách tới Makkah</string>
+    <string name="km_fmt">%1$d km</string>
+
+    <string name="dir_n">Bắc</string>
+    <string name="dir_ne">Đông Bắc</string>
+    <string name="dir_e">Đông</string>
+    <string name="dir_se">Đông Nam</string>
+    <string name="dir_s">Nam</string>
+    <string name="dir_sw">Tây Nam</string>
+    <string name="dir_w">Tây</string>
+    <string name="dir_nw">Tây Bắc</string>
+
+    <string name="mosques_title">Thánh đường gần đây</string>
+    <string name="mosques_subtitle_fmt">Theo tọa độ GPS thực tế: %1$s</string>
+    <string name="mosques_search_hint">Tìm tên thánh đường hoặc đường...</string>
+    <string name="mosques_story_badge">Câu chuyện Kaaba &amp; Thánh đường</string>
+    <string name="mosques_loading">Đang tìm thánh đường quanh bạn...</string>
+    <string name="mosques_error_title">Không thể tải danh sách thánh đường</string>
+    <string name="mosques_empty_fmt">Không tìm thấy thánh đường trong bán kính %1$d km</string>
+    <string name="mosques_expand_radius">Mở rộng bán kính lên 10 km</string>
+    <string name="btn_retry">Thử lại</string>
+    <string name="btn_navigate">Chỉ đường</string>
+    <string name="bearing_fmt">Hướng %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">Lối xe lăn</string>
+    <string name="fac_ac">Điều hòa</string>
+    <string name="fac_wudu">Nhà vệ sinh &amp; Wudu</string>
+    <string name="fac_jamaah">Lễ tập thể</string>
+    <string name="fac_mushola">Phòng cầu nguyện</string>
+
+    <string name="calendar_title">Lịch Hijri &amp; Sự kiện</string>
+    <string name="btn_today">Hôm nay</string>
+    <string name="legend_today">Hôm nay</string>
+    <string name="legend_ayyamul_bidh">Ayyamul Bidh (13–15 H)</string>
+    <string name="cal_friday">Thứ Sáu (Sayyidul Ayyam)</string>
+    <string name="cal_ayyamul_bidh">Nhịn ăn Sunnah Ayyamul Bidh</string>
+    <string name="cal_mon_thu">Nhịn ăn Sunnah Thứ Hai &amp; Năm</string>
+    <string name="cal_normal_day">Ngày thường · Tăng cường dhikr và lễ nguyện đúng giờ.</string>
+    <string name="hijri_story_badge">Ý nghĩa lịch Hijri</string>
+    <string name="islamic_events_header">Lịch sự kiện tôn giáo Hồi giáo</string>
+    <string name="countdown_today">Hôm nay</string>
+    <string name="countdown_tomorrow">Ngày mai</string>
+    <string name="countdown_days_fmt">Còn %1$d ngày</string>
+    <string name="approx_gregorian_fmt">Dương lịch dự kiến: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">Việc nên làm: %1$s</string>
+    <string name="btn_story_verse">Câu chuyện &amp; Câu kinh</string>
+    <string name="label_remind">Nhắc nhở</string>
+
+    <string name="worship_title">Nhắc nhở thờ phượng hàng ngày</string>
+    <string name="worship_subtitle">Lịch tự động dhikr, lễ sunnah &amp; đọc Kinh Quran</string>
+    <string name="btn_add">Thêm</string>
+    <string name="worship_progress_title">Tiến độ hôm nay</string>
+    <string name="btn_reminder_tone">Âm báo</string>
+    <string name="btn_test_notif">Thử thông báo</string>
+    <string name="worship_story_badge">Tấm gương thờ phượng</string>
+    <string name="btn_prophet_example">Gương Tiên tri</string>
+    <string name="set_time_title_fmt">Đặt giờ %1$s</string>
+    <string name="btn_save">Lưu</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="add_worship_dialog_title">Thêm nhắc nhở thờ phượng</string>
+    <string name="add_worship_name_hint">Tên việc thờ phượng (vd. Lễ Rawatib)</string>
+    <string name="add_worship_note_hint">Ghi chú ngắn</string>
+
+    <string name="prophets_banner_title">Câu chuyện các Tiên tri &amp; Kinh Quran</string>
+    <string name="prophets_banner_sub">Bài học giáo dục từ Kinh Quran gắn liền với từng nghi lễ hàng ngày.</string>
+    <string name="prophets_search_hint">Tìm tên tiên tri, chương hoặc bài học...</string>
+    <string name="filter_all_fmt">Tất cả (%1$d)</string>
+    <string name="filter_saved_fmt">Đã lưu (%1$d)</string>
+    <string name="filter_prayer">Lễ nguyện</string>
+    <string name="filter_mosque">Thánh đường</string>
+    <string name="filter_calendar">Lịch</string>
+    <string name="filter_worship">Hàng ngày</string>
+    <string name="read_more_arrow">Đọc thêm →</string>
+    <string name="read_story_verse_arrow">Đọc đầy đủ câu chuyện &amp; câu kinh →</string>
+    <string name="prophet_detail_header">Câu chuyện Tiên tri &amp; Kinh Quran</string>
+    <string name="word_of_allah">Lời của Allah SWT</string>
+    <string name="story_tadabbur_title">Câu chuyện &amp; Suy ngẫm</string>
+    <string name="lessons_title">Bài học thực hành</string>
+
+    <string name="settings_title">Tùy chỉnh giao diện &amp; Adzan</string>
+    <string name="settings_theme_section">Chủ đề giao diện</string>
+    <string name="settings_display_mode">Chế độ hiển thị</string>
+    <string name="settings_adzan_sound">Chọn âm thanh Adzan</string>
+    <string name="btn_test_adzan_notif">Gửi thông báo thử Adzan</string>
+    <string name="settings_calc_method">Phương pháp tính giờ lễ</string>
+    <string name="btn_enable_permissions">Bật quyền GPS &amp; Thông báo</string>
+
+    <string name="snack_enable_gps">Bật quyền vị trí GPS để theo dõi tọa độ của bạn.</string>
+    <string name="snack_loc_updated_fmt">Đã cập nhật vị trí: %1$s</string>
+    <string name="snack_gps_unavailable">Chưa có tín hiệu GPS. Hãy kiểm tra GPS thiết bị.</string>
+    <string name="snack_prayer_mode_fmt">Nhắc nhở %1$s: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">Đã gửi thông báo thử Adzan (%1$s).</string>
+    <string name="snack_test_worship_sent">Đã gửi thông báo thử hàng ngày.</string>
+    <string name="snack_worship_time_fmt">Đã cập nhật giờ thành %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">Đã thêm nhắc nhở \'%1$s\'.</string>
+    <string name="notif_test_adzan_title_fmt">Thử Adzan · %1$s</string>
+    <string name="notif_test_worship_title">Thử nhắc nhở thờ phượng hàng ngày</string>
+    <string name="notif_test_worship_body">Đến giờ dhikr &amp; đọc Quran · Gương Tiên tri Dawud (38:18)</string>
+
+    <string-array name="gregorian_months">
+        <item>Tháng 1</item><item>Tháng 2</item><item>Tháng 3</item><item>Tháng 4</item>
+        <item>Tháng 5</item><item>Tháng 6</item><item>Tháng 7</item><item>Tháng 8</item>
+        <item>Tháng 9</item><item>Tháng 10</item><item>Tháng 11</item><item>Tháng 12</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>Chủ Nhật</item><item>Thứ Hai</item><item>Thứ Ba</item><item>Thứ Tư</item>
+        <item>Thứ Năm</item><item>Thứ Sáu</item><item>Thứ Bảy</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>CN</item><item>T2</item><item>T3</item><item>T4</item>
+        <item>T5</item><item>T6</item><item>T7</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">Lễ Tahajud &amp; Witr</string>
+    <string name="worship_tahajud_desc">Thức dậy vào một phần ba cuối đêm để cầu nguyện và khẩn cầu.</string>
+    <string name="worship_dzikir_pagi_title">Dhikr buổi sáng</string>
+    <string name="worship_dzikir_pagi_desc">Đọc lời tưởng niệm buổi sáng để được bình an và che chở suốt ngày.</string>
+    <string name="worship_dhuha_title">Lễ Sunnah Dhuha</string>
+    <string name="worship_dhuha_desc">2–4 rakat buổi sáng như lời tạ ơn cho toàn bộ cơ thể.</string>
+    <string name="worship_tilawah_title">Đọc Kinh Quran hàng ngày</string>
+    <string name="worship_tilawah_desc">Đọc ít nhất 1 trang hoặc 10 câu kinh và suy ngẫm ý nghĩa.</string>
+    <string name="worship_dzikir_petang_title">Dhikr &amp; Cầu nguyện buổi chiều</string>
+    <string name="worship_dzikir_petang_desc">Kết thúc buổi chiều bằng tasbih, tahmid và istighfar.</string>
+    <string name="worship_muhasabah_title">Suy ngẫm &amp; Dua trước khi ngủ</string>
+    <string name="worship_muhasabah_desc">Đọc istighfar, Ayat Kursi và lời sám hối của Tiên tri Adam trước khi ngủ.</string>
+
+    <string name="ev_tahun_baru_title">Năm mới Hồi giáo (1 Muharram)</string>
+    <string name="ev_tahun_baru_cat">Ngày lễ lớn</string>
+    <string name="ev_tahun_baru_sum">Đánh dấu khởi đầu lịch Hijri tưởng nhớ cuộc Hijrah của Tiên tri Muhammad ﷺ.</string>
+    <string name="ev_tahun_baru_amalan">Tự nhìn lại bản thân, cầu nguyện đầu năm và gắn kết gia đình.</string>
+
+    <string name="ev_asyura_title">Ngày Ashura (10 Muharram)</string>
+    <string name="ev_asyura_cat">Nhịn ăn Sunnah &amp; Lịch sử</string>
+    <string name="ev_asyura_sum">Ngày lịch sử Allah cứu Tiên tri Musa và dân chúng khỏi Pharaoh tại Biển Đỏ.</string>
+    <string name="ev_asyura_amalan">Nhịn ăn ngày 9 và 10 Muharram, giúp đỡ trẻ mồ côi.</string>
+
+    <string name="ev_maulid_title">Ngày sinh Tiên tri ﷺ</string>
+    <string name="ev_maulid_cat">Ngày lễ lớn</string>
+    <string name="ev_maulid_sum">Kỷ niệm ngày sinh của Tiên tri Muhammad ﷺ, vị sứ giả đầy lòng thương xót.</string>
+    <string name="ev_maulid_amalan">Đọc nhiều salawat, học tiểu sử và làm từ thiện.</string>
+
+    <string name="ev_isra_title">Đêm Isra Mi\'raj ﷺ</string>
+    <string name="ev_isra_cat">Ngày lễ lớn</string>
+    <string name="ev_isra_sum">Hành trình đêm kỳ diệu của Tiên tri ﷺ và việc tiếp nhận năm buổi lễ nguyện.</string>
+    <string name="ev_isra_amalan">Giữ gìn năm buổi lễ đúng giờ, lễ đêm và dhikr.</string>
+
+    <string name="ev_nisfu_title">Đêm Nisfu Sha\'ban (15 Sha\'ban)</string>
+    <string name="ev_nisfu_cat">Đêm thiêng</string>
+    <string name="ev_nisfu_sum">Giữa tháng Sha\'ban nhằm chuẩn bị tâm linh đón tháng Ramadan.</string>
+    <string name="ev_nisfu_amalan">Cầu xin tha thứ, đọc dua và nhịn ăn sunnah.</string>
+
+    <string name="ev_ramadhan_title">1 Ramadan (Bắt đầu nhịn ăn)</string>
+    <string name="ev_ramadhan_cat">Tháng thiêng</string>
+    <string name="ev_ramadhan_sum">Ngày đầu tiên của tháng nhịn ăn bắt buộc Ramadan, tháng ban Kinh Quran.</string>
+    <string name="ev_ramadhan_amalan">Phát nguyện nhịn ăn, lễ Tarawih và mục tiêu đọc Quran mỗi ngày.</string>
+
+    <string name="ev_nuzulul_title">Ngày ban Kinh Quran (17 Ramadan)</string>
+    <string name="ev_nuzulul_cat">Tháng thiêng</string>
+    <string name="ev_nuzulul_sum">Kỷ niệm mặc khải đầu tiên của Kinh Quran tại hang Hira.</string>
+    <string name="ev_nuzulul_amalan">Đọc và suy ngẫm Quran, i\'tikaf và cầu nguyện đêm.</string>
+
+    <string name="ev_fitri_title">Lễ Eid al-Fitr (1 Shawwal)</string>
+    <string name="ev_fitri_cat">Đại lễ</string>
+    <string name="ev_fitri_sum">Ngày hội hân hoan sau khi hoàn thành tháng Ramadan và Zakat al-Fitr.</string>
+    <string name="ev_fitri_amalan">Lễ Eid tập thể, đóng Zakat, đọc takbir và tha thứ cho nhau.</string>
+
+    <string name="ev_arafah_title">Ngày Arafah (9 Dhul-Hijjah)</string>
+    <string name="ev_arafah_cat">Nhịn ăn &amp; Hành hương</string>
+    <string name="ev_arafah_sum">Đỉnh cao của lễ Hajj tại đồng bằng Arafah; ngày lời cầu nguyện dễ được đáp lời.</string>
+    <string name="ev_arafah_amalan">Nhịn ăn Arafah, đọc talbiyah, takbir và dua.</string>
+
+    <string name="ev_adha_title">Lễ Hiến sinh Eid al-Adha (10 Dhul-Hijjah)</string>
+    <string name="ev_adha_cat">Đại lễ</string>
+    <string name="ev_adha_sum">Tôn vinh lòng thành kính và sự hy sinh của Tiên tri Ibrahim và Ismail.</string>
+    <string name="ev_adha_amalan">Lễ Eid al-Adha, nghi lễ hiến sinh Qurban và chia sẻ với mọi người.</string>
+</resources>

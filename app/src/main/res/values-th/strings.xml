@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Adzan Time</string>
+
+    <string name="nav_schedule">เวลาละหมาด</string>
+    <string name="nav_mosques">มัสยิด</string>
+    <string name="nav_calendar">ปฏิทินฮิจเราะห์</string>
+    <string name="nav_worship">อิบาดะฮ์</string>
+    <string name="nav_prophets">เรื่องนบี</string>
+
+    <string name="prayer_subuh">ศุบฮิ</string>
+    <string name="prayer_syuruq">ชุรูก</string>
+    <string name="prayer_dzuhur">ซุฮ์ริ</string>
+    <string name="prayer_ashar">อัศริ</string>
+    <string name="prayer_maghrib">มัฆริบ</string>
+    <string name="prayer_isya">อิชาอ์</string>
+
+    <string name="mode_silent">ปิดเสียง</string>
+    <string name="mode_notification">แจ้งเตือน</string>
+    <string name="mode_adzan">เสียงอาซาน</string>
+
+    <string name="calc_kemenag_title">Kemenag RI</string>
+    <string name="calc_kemenag_sub">ศุบฮิ 20° · อิชาอ์ 18° (มาตรฐานอินโดนีเซีย)</string>
+    <string name="calc_mwl_title">Muslim World League</string>
+    <string name="calc_mwl_sub">ศุบฮิ 18° · อิชาอ์ 17°</string>
+    <string name="calc_umm_title">Umm Al-Qura</string>
+    <string name="calc_umm_sub">ศุบฮิ 18.5° · อิชาอ์ +90 นาที</string>
+    <string name="calc_egypt_title">Egyptian General</string>
+    <string name="calc_egypt_sub">ศุบฮิ 19.5° · อิชาอ์ 17.5°</string>
+    <string name="calc_isna_title">ISNA</string>
+    <string name="calc_isna_sub">ศุบฮิ 15° · อิชาอ์ 15°</string>
+
+    <string name="sound_makkah_title">อาซานมักกะฮ์</string>
+    <string name="sound_makkah_desc">ทำนองฮิญาซ · มัสยิดิลฮะรอม</string>
+    <string name="sound_madinah_title">อาซานมะดีนะฮ์</string>
+    <string name="sound_madinah_desc">ทำนองบายาตี · มัสยิดนะบะวี</string>
+    <string name="sound_nusantara_title">อาซานนูซันตารา</string>
+    <string name="sound_nusantara_desc">เสียงกลองเบอดุกและทำนองไพเราะ</string>
+    <string name="sound_lembut_title">เสียงเตือนนุ่มนวล</string>
+    <string name="sound_lembut_desc">โทนคริสตัลสงบ</string>
+
+    <string name="theme_zamrud_title">มรกตมะดีนะฮ์</string>
+    <string name="theme_zamrud_sub">เขียวมรกตคลาสสิกและทองอบอุ่น</string>
+    <string name="theme_senja_title">ยามเย็นมักกะฮ์</string>
+    <string name="theme_senja_sub">สีดินเผาอบอุ่นและทรายทอง</string>
+    <string name="theme_qamar_title">ราตรีเกาะมัร</string>
+    <string name="theme_qamar_sub">ครามยามค่ำคืนและเงินนุ่มนวล</string>
+    <string name="theme_fajar_title">รุ่งอรุณนูซันตารา</string>
+    <string name="theme_fajar_sub">เขียวน้ำทะเลและงาช้างสว่าง</string>
+
+    <string name="dark_mode_system">ตามระบบ</string>
+    <string name="dark_mode_light">สว่าง</string>
+    <string name="dark_mode_dark">มืด</string>
+
+    <string name="lang_system">ตามระบบ</string>
+    <string name="label_language">ภาษา</string>
+
+    <string name="gps_default_location">จาการ์ตา อินโดนีเซีย</string>
+    <string name="gps_default_status">กำลังใช้ตำแหน่งเริ่มต้น เปิด GPS เพื่อติดตามแบบเรียลไทม์</string>
+    <string name="gps_permission_missing">ยังไม่ได้อนุญาตตำแหน่ง โปรดเปิดสิทธิ์ GPS</string>
+    <string name="gps_updating">กำลังอัปเดตพิกัด GPS แบบเรียลไทม์...</string>
+    <string name="gps_active_fmt">GPS เรียลไทม์ · %1$.4f, %2$.4f (±%3$d ม.)</string>
+    <string name="gps_updated_fmt">อัปเดต GPS แล้ว (±%1$d ม.)</string>
+    <string name="gps_waiting">กำลังรอสัญญาณ GPS</string>
+    <string name="btn_enable_gps">เปิด GPS</string>
+    <string name="cd_refresh_gps">รีเฟรช GPS</string>
+    <string name="cd_settings">ธีมและเสียงอาซาน</string>
+    <string name="toward_prayer_fmt">ถัดไป %1$s (%2$s)</string>
+    <string name="qibla_chip_fmt">กิบลัต %1$d° %2$s</string>
+    <string name="today_prayer_schedule">ตารางเวลาละหมาดวันนี้</string>
+    <string name="badge_next">ถัดไป</string>
+    <string name="tap_to_change_mode_fmt">แตะเพื่อเปลี่ยน: %1$s</string>
+    <string name="wisdom_for_prayer_fmt">ข้อคิดช่วงเวลา%1$s</string>
+
+    <string name="qibla_title">ทิศกิบลัต</string>
+    <string name="cd_close_compass">ปิดเข็มทิศ</string>
+    <string name="qibla_aligned">หันหน้าตรงทิศกิบลัตแล้ว!</string>
+    <string name="qibla_rotate_device">หมุนอุปกรณ์ไปยังทิศลูกศรสีทอง</string>
+    <string name="qibla_from_true_north">มุมกิบลัตจากทิศเหนือจริง</string>
+    <string name="kaaba_direction">ทิศกะอ์บะฮ์</string>
+    <string name="distance_to_makkah">ระยะทางถึงมักกะฮ์</string>
+    <string name="km_fmt">%1$d กม.</string>
+
+    <string name="dir_n">เหนือ</string>
+    <string name="dir_ne">ตะวันออกเฉียงเหนือ</string>
+    <string name="dir_e">ตะวันออก</string>
+    <string name="dir_se">ตะวันออกเฉียงใต้</string>
+    <string name="dir_s">ใต้</string>
+    <string name="dir_sw">ตะวันตกเฉียงใต้</string>
+    <string name="dir_w">ตะวันตก</string>
+    <string name="dir_nw">ตะวันตกเฉียงเหนือ</string>
+
+    <string name="mosques_title">มัสยิดใกล้เคียง</string>
+    <string name="mosques_subtitle_fmt">อ้างอิง GPS เรียลไทม์: %1$s</string>
+    <string name="mosques_search_hint">ค้นหาชื่อมัสยิดหรือถนน...</string>
+    <string name="mosques_story_badge">เรื่องราวกะอ์บะฮ์และมัสยิด</string>
+    <string name="mosques_loading">กำลังค้นหามัสยิดรอบตัวคุณ...</string>
+    <string name="mosques_error_title">ไม่สามารถโหลดมัสยิดใกล้เคียงได้</string>
+    <string name="mosques_empty_fmt">ไม่พบมัสยิดในรัศมี %1$d กม.</string>
+    <string name="mosques_expand_radius">ขยายรัศมีเป็น 10 กม.</string>
+    <string name="btn_retry">ลองใหม่</string>
+    <string name="btn_navigate">นำทาง</string>
+    <string name="bearing_fmt">ทิศ %1$s (%2$d°)</string>
+    <string name="fac_wheelchair">ทางลาดรถเข็น</string>
+    <string name="fac_ac">เครื่องปรับอากาศ</string>
+    <string name="fac_wudu">ห้องน้ำและที่อาบน้ำละหมาด</string>
+    <string name="fac_jamaah">ละหมาดญะมาอะฮ์</string>
+    <string name="fac_mushola">ห้องละหมาด</string>
+
+    <string name="calendar_title">ปฏิทินฮิจเราะห์และวันสำคัญ</string>
+    <string name="btn_today">วันนี้</string>
+    <string name="legend_today">วันนี้</string>
+    <string name="legend_ayyamul_bidh">อัยยามุลบีฎ (13–15 ฮ.ศ.)</string>
+    <string name="cal_friday">วันศุกร์ (ซัยยิดุลอัยยาม)</string>
+    <string name="cal_ayyamul_bidh">ถือศีลอดสุนัตอัยยามุลบีฎ</string>
+    <string name="cal_mon_thu">ถือศีลอดสุนัตวันจันทร์-พฤหัสบดี</string>
+    <string name="cal_normal_day">วันปกติ · หมั่นซิกิรและละหมาดตรงเวลา</string>
+    <string name="hijri_story_badge">ภูมิปัญญาปฏิทินฮิจเราะห์</string>
+    <string name="islamic_events_header">ปฏิทินวันสำคัญทางศาสนาอิสลาม</string>
+    <string name="countdown_today">วันนี้</string>
+    <string name="countdown_tomorrow">พรุ่งนี้</string>
+    <string name="countdown_days_fmt">อีก %1$d วัน</string>
+    <string name="approx_gregorian_fmt">ประมาณสากล: %1$d/%2$d/%3$d</string>
+    <string name="practices_prefix_fmt">อะมัลที่แนะนำ: %1$s</string>
+    <string name="btn_story_verse">เรื่องราวและอายะฮ์</string>
+    <string name="label_remind">เตือน</string>
+
+    <string name="worship_title">แจ้งเตือนอิบาดะฮ์ประจำวัน</string>
+    <string name="worship_subtitle">ตารางอัตโนมัติสำหรับซิกิร ละหมาดสุนัต และอัลกุรอาน</string>
+    <string name="btn_add">เพิ่ม</string>
+    <string name="worship_progress_title">ความคืบหน้าวันนี้</string>
+    <string name="btn_reminder_tone">เสียงเตือน</string>
+    <string name="btn_test_notif">ทดสอบแจ้งเตือน</string>
+    <string name="worship_story_badge">แบบอย่างอิบาดะฮ์ประจำวัน</string>
+    <string name="btn_prophet_example">แบบอย่างนบี</string>
+    <string name="set_time_title_fmt">ตั้งเวลา %1$s</string>
+    <string name="btn_save">บันทึก</string>
+    <string name="btn_cancel">ยกเลิก</string>
+    <string name="add_worship_dialog_title">เพิ่มการแจ้งเตือนอิบาดะฮ์</string>
+    <string name="add_worship_name_hint">ชื่ออิบาดะฮ์ (เช่น ละหมาดเราะวาติบ)</string>
+    <string name="add_worship_note_hint">บันทึกย่อ</string>
+
+    <string name="prophets_banner_title">เรื่องราวบรรดานบีและอายะฮ์อัลกุรอาน</string>
+    <string name="prophets_banner_sub">บทเรียนจากอัลกุรอานที่เชื่อมโยงกับทุกอิบาดะฮ์ประจำวันของคุณ</string>
+    <string name="prophets_search_hint">ค้นหาชื่อนบี ซูเราะฮ์ หรือข้อคิด...</string>
+    <string name="filter_all_fmt">ทั้งหมด (%1$d)</string>
+    <string name="filter_saved_fmt">ที่บันทึก (%1$d)</string>
+    <string name="filter_prayer">ละหมาด</string>
+    <string name="filter_mosque">มัสยิด</string>
+    <string name="filter_calendar">ปฏิทิน</string>
+    <string name="filter_worship">อิบาดะฮ์</string>
+    <string name="read_more_arrow">อ่านเพิ่มเติม →</string>
+    <string name="read_story_verse_arrow">อ่านเรื่องราวและอายะฮ์ฉบับเต็ม →</string>
+    <string name="prophet_detail_header">เรื่องราวนบีและอายะฮ์อัลกุรอาน</string>
+    <string name="word_of_allah">พระดำรัสของอัลลอฮ์</string>
+    <string name="story_tadabbur_title">เรื่องราวและการใคร่ครวญ</string>
+    <string name="lessons_title">ข้อคิดเพื่อนำไปปฏิบัติ</string>
+
+    <string name="settings_title">ปรับแต่งธีมและอาซาน</string>
+    <string name="settings_theme_section">ธีมหน้าจอ</string>
+    <string name="settings_display_mode">โหมดการแสดงผล</string>
+    <string name="settings_adzan_sound">เลือกเสียงอาซาน</string>
+    <string name="btn_test_adzan_notif">ส่งแจ้งเตือนทดสอบอาซาน</string>
+    <string name="settings_calc_method">วิธีคำนวณเวลาละหมาด</string>
+    <string name="btn_enable_permissions">เปิดสิทธิ์ GPS และการแจ้งเตือน</string>
+
+    <string name="snack_enable_gps">เปิดสิทธิ์ตำแหน่ง GPS เพื่อติดตามพิกัดของคุณ</string>
+    <string name="snack_loc_updated_fmt">อัปเดตตำแหน่งแล้ว: %1$s</string>
+    <string name="snack_gps_unavailable">ยังไม่มีสัญญาณ GPS โปรดตรวจสอบ GPS ของอุปกรณ์</string>
+    <string name="snack_prayer_mode_fmt">แจ้งเตือน %1$s: %2$s</string>
+    <string name="snack_test_adzan_sent_fmt">ส่งแจ้งเตือนทดสอบอาซานแล้ว (%1$s)</string>
+    <string name="snack_test_worship_sent">ส่งแจ้งเตือนทดสอบอิบาดะฮ์แล้ว</string>
+    <string name="snack_worship_time_fmt">อัปเดตเวลาอิบาดะฮ์เป็น %1$02d:%2$02d</string>
+    <string name="snack_worship_added_fmt">เพิ่มการแจ้งเตือน \'%1$s\' แล้ว</string>
+    <string name="notif_test_adzan_title_fmt">ทดสอบอาซาน · %1$s</string>
+    <string name="notif_test_worship_title">ทดสอบแจ้งเตือนอิบาดะฮ์</string>
+    <string name="notif_test_worship_body">ได้เวลาซิกิรและอ่านอัลกุรอาน · แบบอย่างนบีดาวูด (38:18)</string>
+
+    <string-array name="gregorian_months">
+        <item>มกราคม</item><item>กุมภาพันธ์</item><item>มีนาคม</item><item>เมษายน</item>
+        <item>พฤษภาคม</item><item>มิถุนายน</item><item>กรกฎาคม</item><item>สิงหาคม</item>
+        <item>กันยายน</item><item>ตุลาคม</item><item>พฤศจิกายน</item><item>ธันวาคม</item>
+    </string-array>
+    <string-array name="weekdays_full">
+        <item>วันอาทิตย์</item><item>วันจันทร์</item><item>วันอังคาร</item><item>วันพุธ</item>
+        <item>วันพฤหัสบดี</item><item>วันศุกร์</item><item>วันเสาร์</item>
+    </string-array>
+    <string-array name="weekdays_short">
+        <item>อา</item><item>จ</item><item>อ</item><item>พ</item>
+        <item>พฤ</item><item>ศ</item><item>ส</item>
+    </string-array>
+
+    <string name="worship_tahajud_title">ละหมาดตะฮัจญุดและวิติร</string>
+    <string name="worship_tahajud_desc">ตื่นในช่วงหนึ่งในสามสุดท้ายของคืนเพื่อละหมาดและขอดุอาอ์</string>
+    <string name="worship_dzikir_pagi_title">ซิกิรยามเช้า</string>
+    <string name="worship_dzikir_pagi_desc">อ่านบทซิกิรยามเช้าเพื่อความสงบและความคุ้มครองตลอดวัน</string>
+    <string name="worship_dhuha_title">ละหมาดสุนัตฎุฮา</string>
+    <string name="worship_dhuha_desc">2–4 ร็อกอะฮ์ในช่วงสายเพื่อขอบคุณอัลลอฮ์</string>
+    <string name="worship_tilawah_title">อ่านอัลกุรอานประจำวัน</string>
+    <string name="worship_tilawah_desc">อ่านอย่างน้อยวันละ 1 หน้า หรือ 10 อายะฮ์พร้อมใคร่ครวญความหมาย</string>
+    <string name="worship_dzikir_petang_title">ซิกิรและดุอาอ์ยามเย็น</string>
+    <string name="worship_dzikir_petang_desc">ปิดท้ายยามเย็นด้วยตัสบีฮ์ ตะห์มีด และอิสติฆฟาร</string>
+    <string name="worship_muhasabah_title">ทบทวนตนเองและดุอาอ์ก่อนนอน</string>
+    <string name="worship_muhasabah_desc">อ่านอิสติฆฟาร อายะฮ์กุรซี และดุอาอ์ของนบีอาดัมก่อนนอน</string>
+
+    <string name="ev_tahun_baru_title">วันขึ้นปีใหม่อิสลาม (1 มุฮัรรอม)</string>
+    <string name="ev_tahun_baru_cat">วันสำคัญอิสลาม</string>
+    <string name="ev_tahun_baru_sum">วันเริ่มต้นปฏิทินฮิจเราะห์ เพื่อรำลึกถึงการฮิจเราะห์ของนบีมุฮัมมัด ﷺ</string>
+    <string name="ev_tahun_baru_amalan">ทบทวนตนเอง ขอดุอาอ์ปีใหม่ และเชื่อมสัมพันธ์เครือญาติ</string>
+
+    <string name="ev_asyura_title">วันอาชูรอ (10 มุฮัรรอม)</string>
+    <string name="ev_asyura_cat">ถือศีลอดสุนัต &amp; ประวัติศาสตร์</string>
+    <string name="ev_asyura_sum">วันที่อัลลอฮ์ทรงช่วยเหลือนบีมูซาและผู้ศรัทธาให้พ้นจากฟาโรห์</string>
+    <string name="ev_asyura_amalan">ถือศีลอดวันที่ 9 และ 10 มุฮัรรอม และดูแลเด็กกำพร้า</string>
+
+    <string name="ev_maulid_title">วันเมาลิดนบี ﷺ</string>
+    <string name="ev_maulid_cat">วันสำคัญอิสลาม</string>
+    <string name="ev_maulid_sum">รำลึกถึงวันประสูติของท่านนบีมุฮัมมัด ﷺ ผู้เป็นความเมตตาแก่สากลโลก</string>
+    <string name="ev_maulid_amalan">กล่าวเศาะละวาต ศึกษาชีวประวัติ และบริจาคทาน</string>
+
+    <string name="ev_isra_title">อิสรออ์และมิอ์รอจญ์ ﷺ</string>
+    <string name="ev_isra_cat">วันสำคัญอิสลาม</string>
+    <string name="ev_isra_sum">เหตุการณ์การเดินทางยามค่ำคืนและการรับบัญญัติละหมาด 5 เวลา</string>
+    <string name="ev_isra_amalan">รักษาเวลาละหมาด 5 เวลา ละหมาดกลางคืน และซิกิร</string>
+
+    <string name="ev_nisfu_title">คืนนิศฟูชะอ์บาน (15 ชะอ์บาน)</string>
+    <string name="ev_nisfu_cat">คืนอันประเสริฐ</string>
+    <string name="ev_nisfu_sum">ช่วงกลางเดือนชะอ์บานเพื่อเตรียมความพร้อมทางจิตวิญญาณสู่เดือนรอมฎอน</string>
+    <string name="ev_nisfu_amalan">ขออภัยโทษ ขอดุอาอ์ และถือศีลอดสุนัต</string>
+
+    <string name="ev_ramadhan_title">1 รอมฎอน (วันแรกแห่งการถือศีลอด)</string>
+    <string name="ev_ramadhan_cat">เดือนอันประเสริฐ</string>
+    <string name="ev_ramadhan_sum">วันแรกของการถือศีลอดฟัรฎูเดือนรอมฎอน เดือนแห่งการประทานอัลกุรอาน</string>
+    <string name="ev_ramadhan_amalan">ตั้งเจตนาถือศีลอด ละหมาดตะรอเวียะห์ และอ่านอัลกุรอานทุกวัน</string>
+
+    <string name="ev_nuzulul_title">วันประทานอัลกุรอาน (17 รอมฎอน)</string>
+    <string name="ev_nuzulul_cat">เดือนอันประเสริฐ</string>
+    <string name="ev_nuzulul_sum">รำลึกถึงการประทานวะฮีย์แรกแก่นบีมุฮัมมัด ﷺ ณ ถ้ำฮิรออ์</string>
+    <string name="ev_nuzulul_amalan">อ่านและใคร่ครวญอัลกุรอาน เอียะอ์ติกาฟ และกิยามุลลัยล์</string>
+
+    <string name="ev_fitri_title">วันอีดิ้ลฟิฏรี (1 เชาวาล)</string>
+    <string name="ev_fitri_cat">วันอีด</string>
+    <string name="ev_fitri_sum">วันเฉลิมฉลองหลังจากปฏิบัติศาสนกิจถือศีลอดและจ่ายซะกาตฟิฏเราะฮ์</string>
+    <string name="ev_fitri_amalan">ละหมาดอีด จ่ายซะกาตฟิฏเราะฮ์ ตักบีร และขออภัยซึ่งกันและกัน</string>
+
+    <string name="ev_arafah_title">วันอะเราะฟะฮ์ (9 ซุลฮิจญะฮ์)</string>
+    <string name="ev_arafah_cat">ถือศีลอด &amp; ฮัจญ์</string>
+    <string name="ev_arafah_sum">วันสำคัญที่สุดของการประกอบพิธีฮัจญ์ ณ ทุ่งอะเราะฟะฮ์</string>
+    <string name="ev_arafah_amalan">ถือศีลอดวันอะเราะฟะฮ์ ตัลบียะฮ์ ตักบีร และขอดุอาอ์</string>
+
+    <string name="ev_adha_title">วันอีดิ้ลอัฎฮา (10 ซุลฮิจญะฮ์)</string>
+    <string name="ev_adha_cat">วันอีด</string>
+    <string name="ev_adha_sum">รำลึกถึงความศรัทธาและการเสียสละของนบีอิบรอฮีมและนบีอิสมาอีล</string>
+    <string name="ev_adha_amalan">ละหมาดอีด ทำกุรบาน และแบ่งปันแก่ผู้ยากไร้</string>
+</resources>

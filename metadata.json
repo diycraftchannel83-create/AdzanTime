@@ -1,0 +1,6 @@
+{
+  "name": "Adzan Time",
+  "description": "Pengingat adzan interaktif dengan pelacakan GPS real-time, kalender Hijriah & acara Islam, masjid terdekat, kisah nabi & ayat Al-Qur'an, serta pengingat ibadah harian.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
