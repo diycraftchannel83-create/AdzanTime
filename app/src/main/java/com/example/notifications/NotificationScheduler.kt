@@ -173,13 +173,19 @@ object NotificationScheduler {
             )
         }
 
-        // Schedule Daily Worship Reminders
-        worshipReminders.forEachIndexed { idx, reminder ->
-            val requestCode = 3000 + idx
+        // Schedule Daily Worship Reminders using stable IDs, never list positions.
+        val schedulePrefs = context.getSharedPreferences("notification_schedule_state", Context.MODE_PRIVATE)
+        val previousIds = schedulePrefs.getStringSet("worship_request_codes", emptySet()).orEmpty()
+            .mapNotNull { it.toIntOrNull() }.toSet()
+        val activeIds = mutableSetOf<Int>()
+
+        worshipReminders.forEach { reminder ->
+            val stableId = 3000 + (reminder.id.hashCode() and 0x7fffffff) % 1_000_000
             if (!reminder.enabled) {
-                cancelAlarm(context, alarmManager, requestCode)
-                return@forEachIndexed
+                cancelAlarm(context, alarmManager, stableId)
+                return@forEach
             }
+            activeIds += stableId
             val triggerCal = Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, reminder.hour)
                 set(Calendar.MINUTE, reminder.minute)
@@ -195,18 +201,26 @@ object NotificationScheduler {
             )
             val wTitle = LocalizationHelper.localizedWorshipTitle(localizedCtx, reminder)
             val wDesc = LocalizationHelper.localizedWorshipDescription(localizedCtx, reminder)
+            val stableNotificationId = 1_000_000 + (reminder.id.hashCode() and 0x7fffffff) % 1_000_000_000
             scheduleExactOrInexact(
                 context = context,
                 alarmManager = alarmManager,
-                requestCode = requestCode,
+                requestCode = stableId,
                 triggerAtMillis = triggerCal.timeInMillis,
                 type = TYPE_WORSHIP,
                 title = "$wTitle (${reminder.formattedTime})",
                 body = "$wDesc · ${story.prophetName} (${story.surahReference})",
                 channelId = CHANNEL_WORSHIP,
-                notifId = 4000 + idx
+                notifId = stableNotificationId
             )
         }
+
+        // Cancel pending intents for reminders deleted from the user's list.
+        (previousIds - activeIds).forEach { cancelAlarm(context, alarmManager, it) }
+        schedulePrefs.edit()
+            .putStringSet("worship_request_codes", activeIds.map(Int::toString).toSet())
+            .apply()
+
     }
 
     fun showImmediateTestNotification(
