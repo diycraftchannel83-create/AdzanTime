@@ -271,4 +271,6 @@
     <string name="ev_adha_cat">Hari Raya</string>
     <string name="ev_adha_sum">Mengenang keteladanan keikhlasan dan pengorbanan Nabi Ibrahim AS serta Nabi Ismail AS.</string>
     <string name="ev_adha_amalan">Sholat Idul Adha, penyembelihan hewan kurban, dan berbagi daging kepada sesama.</string>
+    <string name="exact_alarm_permission_explanation">Izinkan alarm tepat agar pengingat waktu sholat dan ibadah diterima mendekati jadwal. Jika tidak diizinkan, Android dapat menundanya.</string>
+    <string name="btn_enable_exact_alarms">Aktifkan pengingat tepat waktu</string>
 </resources>
