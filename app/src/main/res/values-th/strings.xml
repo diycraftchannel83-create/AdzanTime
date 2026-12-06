@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">วันอีด</string>
     <string name="ev_adha_sum">รำลึกถึงความศรัทธาและการเสียสละของนบีอิบรอฮีมและนบีอิสมาอีล</string>
     <string name="ev_adha_amalan">ละหมาดอีด ทำกุรบาน และแบ่งปันแก่ผู้ยากไร้</string>
+    <string name="exact_alarm_permission_explanation">อนุญาตการตั้งปลุกที่ตรงเวลาเพื่อให้การแจ้งเตือนเวลาละหมาดและการปฏิบัติศาสนกิจส่งใกล้เคียงเวลาที่กำหนด หากไม่อนุญาต Android อาจเลื่อนการแจ้งเตือน</string>
+    <string name="btn_enable_exact_alarms">เปิดการแจ้งเตือนตรงเวลา</string>
 </resources>
