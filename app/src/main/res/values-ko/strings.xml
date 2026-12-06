@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">명절</string>
     <string name="ev_adha_sum">선지자 이브라힘과 이스마일의 순종과 헌신을 기리는 명절.</string>
     <string name="ev_adha_amalan">이드 예배, 쿠르반 희생 및 이웃과 나누기.</string>
+    <string name="exact_alarm_permission_explanation">기도 및 예배 알림이 예약된 시간에 가깝게 전달되도록 정확한 알람을 허용하세요. 허용하지 않으면 Android가 알림을 지연할 수 있습니다.</string>
+    <string name="btn_enable_exact_alarms">정확한 시간 알림 사용</string>
 </resources>
