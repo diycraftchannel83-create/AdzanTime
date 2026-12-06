@@ -271,6 +271,7 @@ class NurulAdzanViewModel(application: Application) : AndroidViewModel(applicati
                 _uiState.value.preferences,
                 _uiState.value.worshipReminders
             )
+            _uiState.update { it.copy(snackbarMessage = "Status izin pengingat diperbarui.") }
         }
     }
 
