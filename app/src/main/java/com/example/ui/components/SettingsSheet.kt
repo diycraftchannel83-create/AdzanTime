@@ -65,6 +65,7 @@ fun SettingsSheet(
     playingAudioId: String?,
     hasLocationPermission: Boolean,
     hasNotificationPermission: Boolean,
+    canScheduleExactAlarms: Boolean,
     onSelectTheme: (AppThemeOption) -> Unit,
     onSelectDarkMode: (DarkModeOption) -> Unit,
     onSelectLanguage: (AppLanguageOption) -> Unit,
@@ -73,6 +74,7 @@ fun SettingsSheet(
     onSelectCalcMethod: (CalculationMethod) -> Unit,
     onTestAdzanNotification: () -> Unit,
     onRequestPermissions: () -> Unit,
+    onRequestExactAlarmPermission: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -322,6 +324,21 @@ fun SettingsSheet(
                 Icon(Icons.Filled.NotificationsActive, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.btn_test_adzan_notif))
+            }
+
+            if (!canScheduleExactAlarms) {
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = stringResource(R.string.exact_alarm_permission_explanation),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedButton(
+                    onClick = onRequestExactAlarmPermission,
+                    modifier = Modifier.fillMaxWidth().testTag("request_exact_alarm_button")
+                ) {
+                    Text(stringResource(R.string.btn_enable_exact_alarms))
+                }
             }
 
             Spacer(modifier = Modifier.height(18.dp))
