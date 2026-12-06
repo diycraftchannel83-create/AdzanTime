@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">祝日</string>
     <string name="ev_adha_sum">預言者イブラーヒームとイスマーイールの誠実な献身と従順を讃える祝日。</string>
     <string name="ev_adha_amalan">イード礼拝、犠牲の捧げ物、隣人や貧しい人々への分かち合い。</string>
+    <string name="exact_alarm_permission_explanation">礼拝や信仰行為のリマインダーを予定時刻に近いタイミングで受け取るには、正確なアラームを許可してください。許可しない場合、Android により通知が遅れることがあります。</string>
+    <string name="btn_enable_exact_alarms">正確な時刻のリマインダーを有効にする</string>
 </resources>
