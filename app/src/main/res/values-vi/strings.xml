@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">Đại lễ</string>
     <string name="ev_adha_sum">Tôn vinh lòng thành kính và sự hy sinh của Tiên tri Ibrahim và Ismail.</string>
     <string name="ev_adha_amalan">Lễ Eid al-Adha, nghi lễ hiến sinh Qurban và chia sẻ với mọi người.</string>
+    <string name="exact_alarm_permission_explanation">Cho phép báo thức chính xác để lời nhắc giờ cầu nguyện và thờ phượng đến gần đúng lịch. Nếu từ chối, Android có thể trì hoãn.</string>
+    <string name="btn_enable_exact_alarms">Bật lời nhắc đúng giờ</string>
 </resources>
