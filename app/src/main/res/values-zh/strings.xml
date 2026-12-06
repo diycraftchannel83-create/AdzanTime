@@ -252,4 +252,6 @@
     <string name="ev_adha_cat">重大节日</string>
     <string name="ev_adha_sum">纪念易卜拉欣先知与伊斯梅尔先知虔诚顺服与奉献的典范。</string>
     <string name="ev_adha_amalan">参加节日会礼、献牲并与邻里贫困者分享。</string>
+    <string name="exact_alarm_permission_explanation">允许精确闹钟，以便祈祷和宗教活动提醒尽可能按预定时间送达。如果不允许，Android 可能会延迟提醒。</string>
+    <string name="btn_enable_exact_alarms">启用准时提醒</string>
 </resources>
