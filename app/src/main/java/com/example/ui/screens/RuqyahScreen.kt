@@ -869,7 +869,7 @@ private fun RuqyahEntryCard(
                                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                         Text(
                                             text = ayah.arabicText + marker,
-                                            fontFamily = quranFont,
+                                            fontFamily = LpmqIsepMisbahFamily,
                                             fontSize = arabicFontSizeSp.sp,
                                             lineHeight = (arabicFontSizeSp * 1.9f).sp,
                                             textAlign = TextAlign.Right,
