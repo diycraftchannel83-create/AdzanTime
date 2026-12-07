@@ -44,34 +44,20 @@ jobs:
           set -euo pipefail
           KEYSTORE_FILE="$RUNNER_TEMP/adzantime-upload-key.jks"
 
-          if [[ -n "$ANDROID_KEYSTORE_BASE64" ]]; then
-            if [[ -z "$ANDROID_KEYSTORE_PASSWORD" || -z "$ANDROID_KEY_PASSWORD" ]]; then
-              echo "::error::Set ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_PASSWORD together with ANDROID_KEYSTORE_BASE64."
-              exit 1
-            fi
-            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
-            echo "Using the repository's persistent upload keystore."
-          else
-            # Temporary signing key keeps CI builds installable. It is NOT suitable
-            # for Play Store updates; configure the three secrets above for publishing.
-            TEMP_PASSWORD="$(openssl rand -hex 24)"
-            keytool -genkeypair -v \
-              -keystore "$KEYSTORE_FILE" \
-              -storepass "$TEMP_PASSWORD" \
-              -keypass "$TEMP_PASSWORD" \
-              -alias upload \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=AdzanTime CI, OU=Android, O=Wins Mediatama, C=ID"
-            echo "STORE_PASSWORD=$TEMP_PASSWORD" >> "$GITHUB_ENV"
-            echo "KEY_PASSWORD=$TEMP_PASSWORD" >> "$GITHUB_ENV"
-            echo "::warning::No persistent upload keystore configured. This build uses a temporary CI key and cannot update a Play Store release signed with another key."
+          # Never create an ephemeral signing key for a release build. All release
+          # artifacts must use the persistent upload key configured in repository secrets.
+          if [[ -z "$ANDROID_KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" || -z "$ANDROID_KEY_PASSWORD" ]]; then
+            echo "::error::Missing signing secrets. Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, and ANDROID_KEY_PASSWORD."
+            exit 1
           fi
 
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
+          test -s "$KEYSTORE_FILE"
+          keytool -list -keystore "$KEYSTORE_FILE" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias upload >/dev/null
           echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
-          if [[ -n "$ANDROID_KEYSTORE_BASE64" ]]; then
-            echo "STORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-            echo "KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
-          fi
+          echo "STORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "Persistent upload keystore validated successfully."
 
       - name: Grant Gradle wrapper permission
         run: chmod +x ./gradlew
