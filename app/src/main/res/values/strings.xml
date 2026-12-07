@@ -189,6 +189,8 @@
     <string name="btn_test_adzan_notif">Send Test Adzan Notification</string>
     <string name="settings_calc_method">Prayer Time Calculation Method</string>
     <string name="btn_enable_permissions">Enable GPS &amp; Notification Permissions</string>
+    <string name="exact_alarm_permission_explanation">Allow exact alarms so prayer reminders and adzan notifications can run at the scheduled time.</string>
+    <string name="btn_enable_exact_alarms">Enable Exact Alarm Permission</string>
 
     <!-- Snackbars & Notifications -->
     <string name="snack_enable_gps">Enable GPS location permission to track your coordinates.</string>
