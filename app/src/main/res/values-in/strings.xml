@@ -380,4 +380,22 @@
     <string name="ruqyah_desc_fussilat_44">Petunjuk dan penawar bagi orang-orang yang beriman.</string>
     <string name="nav_quran">Al-Qur\'an</string>
     <string name="ruqyah_repeat_all">Repeat All (Ulangi Semua)</string>
+
+    <string name="nav_dzikir_ratib">Dzikir &amp; Ratib</string>
+    <string name="dzikir_ratib_title">Dzikir &amp; Ratib</string>
+    <string name="dzikir_ratib_subtitle">Kumpulan dzikir harian dan wirid pilihan</string>
+    <string name="dzikir_ratib_note">Pilih bacaan di bawah ini. Bagian Ratib Al-Haddad memuat teks Arab, panduan baca Latin, arti bahasa Indonesia, serta penghitung pengulangan.</string>
+    <string name="ratib_haddad_title">Ratib Al-Haddad</string>
+    <string name="ratib_haddad_subtitle">Wirid lengkap · Arab, Latin &amp; terjemahan Indonesia</string>
+    <string name="ratib_haddad_count">%1$d bagian bacaan</string>
+    <string name="ratib_haddad_intro">Ratib Al-Haddad adalah rangkaian wirid yang disusun oleh al-Imam al-Habib Abdullah bin Alawi al-Haddad. Bacalah dengan tenang dan ikuti jumlah pengulangan pada setiap bagian. Teks bahasa Indonesia menyampaikan makna doa dan dzikir.</string>
+    <string name="ratib_haddad_source_note">Rujukan susunan bacaan: NU Online, Ratib Al-Haddad (Majmû‘ah Anwâriyyah, Maqrû-ât Yaumiyyah wa Usbû‘iyyah, Pondok Pesantren al-Anwar Sarang). Cocokkan juga dengan kitab wirid yang digunakan guru atau majelis Anda karena beberapa edisi dapat memiliki perbedaan redaksi dan urutan.</string>
+    <string name="ratib_transliteration_label">BACAAN LATIN</string>
+    <string name="ratib_translation_label">TERJEMAHAN INDONESIA</string>
+    <string name="ratib_repeat_count">Dibaca %1$d kali</string>
+    <string name="ratib_repeat_progress">%1$d dari %2$d selesai</string>
+    <string name="ratib_repeat_done">Selesai</string>
+    <string name="ratib_repeat_tap">Hitung</string>
+    <string name="ratib_repeat_reset">Ulangi</string>
+
 </resources>
