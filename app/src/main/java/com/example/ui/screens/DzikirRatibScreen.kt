@@ -163,8 +163,10 @@ private fun RatibItemCard(number: Int, item: RatibHaddadItem) {
                 )
             }
             HorizontalDivider()
-            Text(stringResource(R.string.ratib_transliteration_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(item.transliteration, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
+            if (item.transliteration.isNotBlank()) {
+                Text(stringResource(R.string.ratib_transliteration_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Text(item.transliteration, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
+            }
             Text(stringResource(R.string.ratib_translation_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
             Text(item.translation, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
             if (item.repetitions > 1) {
