@@ -133,12 +133,8 @@ fun RatibHaddadScreen(
             )
             try {
                 translator.downloadModelIfNeeded().awaitResult()
-                val separator = "\n⟦RATIB_ITEM_SPLIT_7F3A⟧\n"
-                val sourceText = RatibHaddadCatalog.items.joinToString(separator) { it.translation }
-                val result = translator.translate(sourceText).awaitResult()
-                val parts = result.split(separator)
-                if (parts.size == RatibHaddadCatalog.items.size) {
-                    translatedMeanings.addAll(parts)
+                RatibHaddadCatalog.items.forEach { item ->
+                    translatedMeanings.add(translator.translate(item.translation).awaitResult())
                 }
             } catch (_: Exception) {
                 // Keep the complete Indonesian meaning visible if model download or translation fails.
