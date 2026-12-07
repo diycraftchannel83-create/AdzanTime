@@ -382,4 +382,22 @@
     <string name="ruqyah_desc_fussilat_44">Guidance and a healing balm for those who believe.</string>
     <string name="nav_quran">Al-Qur\'an</string>
     <string name="ruqyah_repeat_all">Repeat All</string>
+
+    <string name="nav_dzikir_ratib">Dhikr &amp; Ratib</string>
+    <string name="dzikir_ratib_title">Dhikr &amp; Ratib</string>
+    <string name="dzikir_ratib_subtitle">Daily remembrance and selected devotional litanies</string>
+    <string name="dzikir_ratib_note">Choose a reading collection below. The Ratib al-Haddad section includes Arabic text, a Latin reading guide, Indonesian meanings, and repetition counters.</string>
+    <string name="ratib_haddad_title">Ratib al-Haddad</string>
+    <string name="ratib_haddad_subtitle">Complete daily wird · Arabic, transliteration &amp; Indonesian meaning</string>
+    <string name="ratib_haddad_count">%1$d reading sections</string>
+    <string name="ratib_haddad_intro">Ratib al-Haddad is a devotional wird composed by al-Imam al-Habib Abdullah bin Alawi al-Haddad. Read calmly and follow the repetition count shown on each section. The Indonesian text conveys the meaning of the supplications.</string>
+    <string name="ratib_haddad_source_note">Text reference: NU Online, Ratib al-Haddad (Majmû‘ah Anwâriyyah, Maqrû-ât Yaumiyyah wa Usbû‘iyyah, Pondok Pesantren al-Anwar Sarang). Please compare with the printed wird used by your teacher or congregation, as local editions may differ in wording and order.</string>
+    <string name="ratib_transliteration_label">LATIN READING</string>
+    <string name="ratib_translation_label">INDONESIAN MEANING</string>
+    <string name="ratib_repeat_count">Repeat %1$d times</string>
+    <string name="ratib_repeat_progress">%1$d of %2$d completed</string>
+    <string name="ratib_repeat_done">Done</string>
+    <string name="ratib_repeat_tap">Count</string>
+    <string name="ratib_repeat_reset">Reset</string>
+
 </resources>
