@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -23,15 +25,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.GpsFixed
 import androidx.compose.material.icons.filled.GpsNotFixed
+import androidx.compose.material.icons.filled.LocationOff
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsOff
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -79,6 +84,8 @@ fun HomeScreen(
     onRequestLocationPermission: () -> Unit,
     onOpenQibla: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenQuran: () -> Unit,
+    onOpenRuqyah: () -> Unit,
     onCyclePrayerMode: (PrayerType) -> Unit,
     onOpenProphetStory: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -131,7 +138,7 @@ fun HomeScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Filled.Palette,
+                                imageVector = Icons.Filled.Settings,
                                 contentDescription = stringResource(R.string.cd_settings),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -154,9 +161,17 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = if (state.gpsLocation.isLiveGps) Icons.Filled.GpsFixed else Icons.Filled.GpsNotFixed,
+                            imageVector = when {
+                                !state.gpsLocation.isDeviceLocationEnabled -> Icons.Filled.LocationOff
+                                state.gpsLocation.isLiveGps -> Icons.Filled.GpsFixed
+                                else -> Icons.Filled.GpsNotFixed
+                            },
                             contentDescription = null,
-                            tint = if (state.gpsLocation.isLiveGps) appColors.successTint else MaterialTheme.colorScheme.secondary,
+                            tint = when {
+                                !state.gpsLocation.isDeviceLocationEnabled -> MaterialTheme.colorScheme.error
+                                state.gpsLocation.isLiveGps -> appColors.successTint
+                                else -> MaterialTheme.colorScheme.secondary
+                            },
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
@@ -169,42 +184,75 @@ fun HomeScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                             Text(
-                                text = if (state.gpsLocation.isLiveGps) {
-                                    stringResource(
+                                text = when {
+                                    !state.gpsLocation.permissionGranted -> stringResource(R.string.gps_permission_missing)
+                                    !state.gpsLocation.isDeviceLocationEnabled -> stringResource(R.string.gps_settings_disabled)
+                                    state.gpsLocation.isLiveGps && !state.gpsLocation.finePermissionGranted -> stringResource(R.string.gps_approx_notice)
+                                    state.gpsLocation.isLiveGps -> stringResource(
                                         R.string.gps_active_fmt,
                                         state.gpsLocation.latitude,
                                         state.gpsLocation.longitude,
                                         state.gpsLocation.accuracyMeters?.toInt() ?: 0
                                     )
-                                } else if (!state.gpsLocation.permissionGranted) {
-                                    stringResource(R.string.gps_permission_missing)
-                                } else {
-                                    stringResource(R.string.gps_default_status)
+                                    state.gpsLocation.statusMessage.isNotBlank() -> state.gpsLocation.statusMessage
+                                    else -> stringResource(R.string.gps_default_status)
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        if (!state.gpsLocation.permissionGranted) {
-                            Button(
-                                onClick = onRequestLocationPermission,
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                                modifier = Modifier.testTag("grant_gps_button")
-                            ) {
-                                Text(stringResource(R.string.btn_enable_gps), style = MaterialTheme.typography.labelSmall)
+                        when {
+                            !state.gpsLocation.permissionGranted || !state.gpsLocation.finePermissionGranted -> {
+                                Button(
+                                    onClick = onRequestLocationPermission,
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                    modifier = Modifier.testTag("grant_gps_button")
+                                ) {
+                                    Text(stringResource(R.string.btn_enable_gps), style = MaterialTheme.typography.labelSmall)
+                                }
                             }
-                        } else {
-                            IconButton(
-                                onClick = onRefreshGps,
-                                modifier = Modifier.testTag("refresh_gps_button")
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Refresh,
-                                    contentDescription = stringResource(R.string.cd_refresh_gps),
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
+                            !state.gpsLocation.isDeviceLocationEnabled -> {
+                                Button(
+                                    onClick = {
+                                        val launched = runCatching {
+                                            context.startActivity(
+                                                Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).apply {
+                                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                }
+                                            )
+                                        }.isSuccess
+                                        if (!launched) {
+                                            val fallback = runCatching {
+                                                context.startActivity(
+                                                    Intent(Settings.ACTION_SETTINGS).apply {
+                                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                                    }
+                                                )
+                                            }.isSuccess
+                                            if (!fallback) {
+                                                onRefreshGps()
+                                            }
+                                        }
+                                    },
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                                    modifier = Modifier.testTag("open_gps_settings_button")
+                                ) {
+                                    Text(stringResource(R.string.btn_open_loc_settings), style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                            else -> {
+                                IconButton(
+                                    onClick = onRefreshGps,
+                                    modifier = Modifier.testTag("refresh_gps_button")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Refresh,
+                                        contentDescription = stringResource(R.string.cd_refresh_gps),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
                             }
                         }
                     }
@@ -347,13 +395,145 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = stringResource(state.preferences.adzanSound.titleResId),
+                                    text = stringResource(
+                                        state.preferences.soundForPrayer(nextPrayer?.type ?: PrayerType.DZUHUR).titleResId
+                                    ),
                                     style = MaterialTheme.typography.labelMedium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
                         }
+                    }
+                }
+            }
+        }
+
+        // Featured Al-Qur'an 30 Juz Banner Card
+        item {
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, appColors.subtleBorder),
+                modifier = Modifier
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .testTag("home_quran_card")
+                    .clickable { onOpenQuran() }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            modifier = Modifier.size(46.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = stringResource(R.string.quran_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = state.quranLastRead?.let {
+                                    "${stringResource(R.string.quran_continue_reading)}: ${it.label}"
+                                } ?: stringResource(R.string.quran_30_juz_tagline),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(
+                        onClick = onOpenQuran,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                        modifier = Modifier.testTag("home_open_quran_button")
+                    ) {
+                        Text(stringResource(R.string.quran_read_now), style = MaterialTheme.typography.labelMedium)
+                    }
+                }
+            }
+        }
+
+        // Featured Ayat-Ayat Ruqyah & Syifa' Shortcut Card
+        item {
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, appColors.subtleBorder),
+                modifier = Modifier
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .testTag("home_ruqyah_card")
+                    .clickable { onOpenRuqyah() }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            modifier = Modifier.size(46.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Filled.Shield,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onSecondaryContainer
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Column {
+                            Text(
+                                text = stringResource(R.string.ruqyah_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = stringResource(R.string.ruqyah_home_tagline),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(
+                        onClick = onOpenRuqyah,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                        modifier = Modifier.testTag("home_open_ruqyah_button")
+                    ) {
+                        Text(stringResource(R.string.ruqyah_open_now), style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }

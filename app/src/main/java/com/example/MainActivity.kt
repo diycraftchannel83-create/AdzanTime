@@ -2,9 +2,6 @@ package com.example
 
 import android.Manifest
 import android.app.Activity
-import android.app.AlarmManager
-import android.content.Intent
-import android.provider.Settings
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -25,13 +22,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.AccessTimeFilled
+import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Mosque
 import androidx.compose.material.icons.outlined.AccessTime
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Mosque
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -56,6 +53,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -69,18 +68,22 @@ import com.example.ui.components.SettingsSheet
 import com.example.ui.i18n.rememberLocalizedContext
 import com.example.ui.screens.CalendarEventsScreen
 import com.example.ui.screens.HomeScreen
-import com.example.ui.screens.MosquesScreen
 import com.example.ui.screens.ProphetsScreen
+import com.example.ui.screens.QuranIndexScreen
+import com.example.ui.screens.QuranReaderScreen
+import com.example.ui.screens.RuqyahScreen
 import com.example.ui.screens.WorshipScreen
 import com.example.ui.theme.NurulAdzanTheme
 import com.example.ui.viewmodel.NurulAdzanViewModel
 
 object Routes {
     const val JADWAL = "jadwal_screen"
-    const val MASJID = "masjid_screen"
     const val KALENDER = "kalender_screen"
     const val IBADAH = "ibadah_screen"
     const val KISAH_NABI = "kisah_nabi_screen"
+    const val QURAN_INDEX = "quran_index_screen"
+    const val QURAN_READER = "quran_reader_screen"
+    const val RUQYAH = "ruqyah_screen"
 }
 
 private data class NavDestinationItem(
@@ -149,24 +152,15 @@ fun AdzanTimeApp(
         checkPermissionsAndSync()
     }
 
-    val exactAlarmPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) {
-        viewModel.refreshNotificationSchedules()
-    }
-
-    val canScheduleExactAlarms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        (baseContext.getSystemService(android.content.Context.ALARM_SERVICE) as AlarmManager)
-            .canScheduleExactAlarms()
-    } else {
-        true
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        checkPermissionsAndSync()
     }
 
     LaunchedEffect(Unit) {
         checkPermissionsAndSync()
         val locMissing = ContextCompat.checkSelfPermission(
             baseContext,
-            Manifest.permission.ACCESS_COARSE_LOCATION
+            Manifest.permission.ACCESS_FINE_LOCATION
         ) != PackageManager.PERMISSION_GRANTED
         val notifMissing = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(
@@ -194,10 +188,10 @@ fun AdzanTimeApp(
                 unselectedIcon = Icons.Outlined.AccessTime
             ),
             NavDestinationItem(
-                route = Routes.MASJID,
-                labelResId = R.string.nav_mosques,
-                selectedIcon = Icons.Filled.Mosque,
-                unselectedIcon = Icons.Outlined.Mosque
+                route = Routes.QURAN_INDEX,
+                labelResId = R.string.nav_quran,
+                selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
+                unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook
             ),
             NavDestinationItem(
                 route = Routes.KALENDER,
@@ -214,8 +208,8 @@ fun AdzanTimeApp(
             NavDestinationItem(
                 route = Routes.KISAH_NABI,
                 labelResId = R.string.nav_prophets,
-                selectedIcon = Icons.AutoMirrored.Filled.MenuBook,
-                unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook
+                selectedIcon = Icons.Filled.AutoStories,
+                unselectedIcon = Icons.Outlined.AutoStories
             )
         )
     }
@@ -223,7 +217,8 @@ fun AdzanTimeApp(
     CompositionLocalProvider(LocalContext provides localizedContext) {
         NurulAdzanTheme(
             themeOption = state.preferences.themeOption,
-            darkModeOption = state.preferences.darkModeOption
+            darkModeOption = state.preferences.darkModeOption,
+            quranFontOption = state.preferences.quranFontOption
         ) {
             val navController = rememberNavController()
             val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -239,7 +234,7 @@ fun AdzanTimeApp(
                         restoreState = true
                     }
                 }
-                if (route == Routes.MASJID || route == Routes.KALENDER) {
+                if (route == Routes.KALENDER) {
                     appInstance?.interstitialAdManager?.trackActionAndShowIfReady(activity) {
                         performNavigate()
                     } ?: performNavigate()
@@ -249,6 +244,8 @@ fun AdzanTimeApp(
             }
 
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val showTopNav = currentRoute != Routes.QURAN_READER &&
+                    currentRoute != Routes.RUQYAH
                 val useRail = maxWidth >= 600.dp
 
                 Scaffold(
@@ -256,7 +253,7 @@ fun AdzanTimeApp(
                     contentWindowInsets = WindowInsets.safeDrawing,
                     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                     bottomBar = {
-                        if (!useRail) {
+                        if (showTopNav && !useRail) {
                             NavigationBar(
                                 containerColor = MaterialTheme.colorScheme.surface,
                                 modifier = Modifier.navigationBarsPadding()
@@ -286,7 +283,7 @@ fun AdzanTimeApp(
                             .fillMaxSize()
                             .padding(innerPadding)
                     ) {
-                        if (useRail) {
+                        if (showTopNav && useRail) {
                             NavigationRail(containerColor = MaterialTheme.colorScheme.surface) {
                                 destinations.forEach { dest ->
                                     val selected = currentRoute == dest.route
@@ -319,16 +316,9 @@ fun AdzanTimeApp(
                                         onRequestLocationPermission = { permissionLauncher.launch(requiredPermissions) },
                                         onOpenQibla = { showQiblaDialog = true },
                                         onOpenSettings = { showSettingsSheet = true },
+                                        onOpenQuran = { navigateTo(Routes.QURAN_INDEX) },
+                                        onOpenRuqyah = { navController.navigate(Routes.RUQYAH) },
                                         onCyclePrayerMode = { viewModel.cyclePrayerNotificationMode(it) },
-                                        onOpenProphetStory = { viewModel.openProphetStory(it) }
-                                    )
-                                }
-                                composable(Routes.MASJID) {
-                                    MosquesScreen(
-                                        state = state,
-                                        onLoadMosques = { viewModel.loadNearbyMosques(it) },
-                                        onSearchQueryChange = { viewModel.setMosqueSearchQuery(it) },
-                                        onRefreshGps = { viewModel.refreshLocationNow() },
                                         onOpenProphetStory = { viewModel.openProphetStory(it) }
                                     )
                                 }
@@ -355,7 +345,8 @@ fun AdzanTimeApp(
                                         onDeleteCustomReminder = { viewModel.deleteCustomWorshipReminder(it) },
                                         onTogglePreviewWorshipChime = { viewModel.togglePlayWorshipChime() },
                                         onTestWorshipNotification = { viewModel.testWorshipNotification() },
-                                        onOpenProphetStory = { viewModel.openProphetStory(it) }
+                                        onOpenProphetStory = { viewModel.openProphetStory(it) },
+                                        onOpenQuran = { navigateTo(Routes.QURAN_INDEX) }
                                     )
                                 }
                                 composable(Routes.KISAH_NABI) {
@@ -366,6 +357,76 @@ fun AdzanTimeApp(
                                         onToggleBookmarkedOnly = { viewModel.toggleBookmarkedProphetsFilter() },
                                         onToggleBookmark = { viewModel.toggleProphetBookmark(it) },
                                         onOpenStory = { viewModel.openProphetStory(it) }
+                                    )
+                                }
+                                composable(Routes.QURAN_INDEX) {
+                                    QuranIndexScreen(
+                                        state = state,
+                                        onSelectTab = { viewModel.setQuranIndexTab(it) },
+                                        onSearchQueryChange = { viewModel.setQuranSearchQuery(it) },
+                                        onOpenSurah = { surahNum, ayahNum ->
+                                            viewModel.openQuranSurah(surahNum, ayahNum)
+                                            navController.navigate(Routes.QURAN_READER)
+                                        },
+                                        onOpenJuz = { juzNum, ayahNum ->
+                                            viewModel.openQuranJuz(juzNum, ayahNum)
+                                            navController.navigate(Routes.QURAN_READER)
+                                        },
+                                        onOpenRuqyah = { navController.navigate(Routes.RUQYAH) },
+                                        onToggleOfflineMode = { viewModel.setQuranOfflineMode(it) },
+                                        onSelectReciter = { viewModel.setQuranReciter(it) },
+                                        onDownloadAllTextOffline = { viewModel.downloadAllQuranTextOffline() },
+                                        onDownloadAllAudioOffline = { viewModel.downloadAllQuranAudioOffline() },
+                                        onCancelDownload = { viewModel.cancelQuranDownload() },
+                                        showBackButton = false,
+                                        onBack = { navigateTo(Routes.JADWAL) }
+                                    )
+                                }
+                                composable(Routes.RUQYAH) {
+                                    RuqyahScreen(
+                                        state = state,
+                                        onLoadVerses = { viewModel.loadRuqyahVerses() },
+                                        onSelectCategory = { viewModel.selectRuqyahCategory(it) },
+                                        onSelectReciter = { viewModel.setQuranReciter(it) },
+                                        onPlayAll = { viewModel.playRuqyahAll() },
+                                        onPlayCategory = { viewModel.playRuqyahCategory(it) },
+                                        onPlayEntry = { viewModel.playRuqyahEntry(it) },
+                                        onPlayAyah = { entry, globalAyah -> viewModel.playRuqyahAyah(entry, globalAyah) },
+                                        onTogglePauseOrResume = { viewModel.toggleRuqyahPauseOrResume() },
+                                        onPlayPrev = { viewModel.playPrevRuqyahAyah() },
+                                        onPlayNext = { viewModel.playNextRuqyahAyah() },
+                                        onToggleLoop = { viewModel.toggleRuqyahLoop() },
+                                        onStopAudio = { viewModel.stopQuranAudio() },
+                                        onDownloadAllOffline = { viewModel.downloadAllRuqyahOffline() },
+                                        onCancelDownload = { viewModel.cancelQuranDownload() },
+                                        onBack = { navController.popBackStack() }
+                                    )
+                                }
+                                composable(Routes.QURAN_READER) {
+                                    QuranReaderScreen(
+                                        state = state,
+                                        onRetry = { viewModel.reloadCurrentQuran() },
+                                        onOpenSurah = { viewModel.openQuranSurah(it) },
+                                        onOpenJuz = { viewModel.openQuranJuz(it) },
+                                        onToggleBookmark = { viewModel.toggleQuranBookmark(it) },
+                                        onPlayOrToggleAyah = { viewModel.playOrToggleQuranAyah(it) },
+                                        onPlayPrevAyah = { viewModel.playPrevQuranAyah() },
+                                        onPlayNextAyah = { viewModel.playNextQuranAyah() },
+                                        onStopAudio = { viewModel.stopQuranAudio() },
+                                        onFontSizeChange = { viewModel.setQuranFontSize(it) },
+                                        onSelectQuranFont = { viewModel.setQuranFontOption(it) },
+                                        onToggleTransliteration = { viewModel.setQuranShowTransliteration(it) },
+                                        onToggleTranslation = { viewModel.setQuranShowTranslation(it) },
+                                        onToggleOfflineMode = { viewModel.setQuranOfflineMode(it) },
+                                        onSelectReciter = { viewModel.setQuranReciter(it) },
+                                        onDownloadAllTextOffline = { viewModel.downloadAllQuranTextOffline() },
+                                        onDownloadSurahAudioOffline = { viewModel.downloadSurahAudioOffline(it) },
+                                        onCancelDownload = { viewModel.cancelQuranDownload() },
+                                        onBack = {
+                                            appInstance?.interstitialAdManager?.trackActionAndShowIfReady(activity) {
+                                                navController.popBackStack()
+                                            } ?: navController.popBackStack()
+                                        }
                                     )
                                 }
                             }
@@ -395,23 +456,16 @@ fun AdzanTimeApp(
                         playingAudioId = state.playingAudioId,
                         hasLocationPermission = state.gpsLocation.permissionGranted,
                         hasNotificationPermission = state.hasNotificationPermission,
-                        canScheduleExactAlarms = canScheduleExactAlarms,
                         onSelectTheme = { viewModel.setThemeOption(it) },
                         onSelectDarkMode = { viewModel.setDarkModeOption(it) },
                         onSelectLanguage = { viewModel.setLanguageOption(it) },
                         onSelectAdzanSound = { viewModel.setAdzanSound(it) },
-                        onTogglePreviewSound = { viewModel.togglePlayAdzanSound(it) },
+                        onSelectNonSubuhAdzanSound = { viewModel.setNonSubuhAdzanSound(it) },
+                        onTogglePreviewSound = { sound, prefix -> viewModel.togglePlayAdzanSound(sound, prefix) },
+                        onSelectQuranFont = { viewModel.setQuranFontOption(it) },
                         onSelectCalcMethod = { viewModel.setCalculationMethod(it) },
                         onTestAdzanNotification = { viewModel.testAdzanNotification() },
                         onRequestPermissions = { permissionLauncher.launch(requiredPermissions) },
-                        onRequestExactAlarmPermission = {
-                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
-                                    data = android.net.Uri.parse("package:${baseContext.packageName}")
-                                }
-                                exactAlarmPermissionLauncher.launch(intent)
-                            }
-                        },
                         onDismiss = {
                             viewModel.stopAudioPreview()
                             showSettingsSheet = false

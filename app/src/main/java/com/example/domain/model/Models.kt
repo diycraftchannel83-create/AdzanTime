@@ -76,8 +76,27 @@ enum class AdzanSoundOption(
     val muadzinDesc: String,
     @StringRes val titleResId: Int,
     @StringRes val descResId: Int,
-    @RawRes val rawResId: Int
+    @RawRes val rawResId: Int,
+    val remoteUrl: String? = null
 ) {
+    FAJR(
+        id = "fajr",
+        title = "Adzan Subuh MP3",
+        muadzinDesc = "Adzan Subuh (Fajr) · MP3",
+        titleResId = R.string.sound_fajr_title,
+        descResId = R.string.sound_fajr_desc,
+        rawResId = R.raw.adzan_makkah,
+        remoteUrl = "https://islamdownload.net/r/123801/fajr_128_44.mp3"
+    ),
+    MESIR(
+        id = "mesir",
+        title = "Adzan Mesir 3",
+        muadzinDesc = "Adzan Mesir · Selain Subuh",
+        titleResId = R.string.sound_mesir_title,
+        descResId = R.string.sound_mesir_desc,
+        rawResId = R.raw.adzan_makkah,
+        remoteUrl = "https://islamdownload.net/r/123801/adzan-mesir-3.mp3"
+    ),
     MAKKAH("makkah", "Adzan Makkah", "Maqam Hijaz · Masjidil Haram", R.string.sound_makkah_title, R.string.sound_makkah_desc, R.raw.adzan_makkah),
     MADINAH("madinah", "Adzan Madinah", "Maqam Bayati · Masjid Nabawi", R.string.sound_madinah_title, R.string.sound_madinah_desc, R.raw.adzan_madinah),
     NUSANTARA("nusantara", "Adzan Nusantara", "Bedug & Lantunan Merdu", R.string.sound_nusantara_title, R.string.sound_nusantara_desc, R.raw.adzan_nusantara),
@@ -104,6 +123,23 @@ enum class DarkModeOption(
     DARK("dark", R.string.dark_mode_dark)
 }
 
+enum class QuranFontOption(
+    val id: String,
+    @StringRes val titleResId: Int,
+    @StringRes val descResId: Int
+) {
+    LPMQ_ISEP_MISBAH(
+        id = "lpmq_isep_misbah",
+        titleResId = R.string.quran_font_lpmq_title,
+        descResId = R.string.quran_font_lpmq_desc
+    ),
+    AMIRI_QURAN(
+        id = "amiri_quran",
+        titleResId = R.string.quran_font_amiri_title,
+        descResId = R.string.quran_font_amiri_desc
+    )
+}
+
 data class GpsLocationState(
     val latitude: Double = -6.2088,
     val longitude: Double = 106.8456,
@@ -113,6 +149,8 @@ data class GpsLocationState(
     val isTracking: Boolean = false,
     val lastUpdatedEpochMs: Long = 0L,
     val permissionGranted: Boolean = false,
+    val finePermissionGranted: Boolean = false,
+    val isDeviceLocationEnabled: Boolean = true,
     val statusMessage: String = ""
 )
 
@@ -196,7 +234,8 @@ data class UserPreferences(
     val themeOption: AppThemeOption = AppThemeOption.ZAMRUD_MADINAH,
     val darkModeOption: DarkModeOption = DarkModeOption.SYSTEM,
     val languageOption: AppLanguageOption = AppLanguageOption.SYSTEM,
-    val adzanSound: AdzanSoundOption = AdzanSoundOption.MAKKAH,
+    val adzanSound: AdzanSoundOption = AdzanSoundOption.FAJR,
+    val nonSubuhAdzanSound: AdzanSoundOption = AdzanSoundOption.MESIR,
     val calculationMethod: CalculationMethod = CalculationMethod.KEMENAG,
     val prayerModes: Map<PrayerType, PrayerNotificationMode> = mapOf(
         PrayerType.SUBUH to PrayerNotificationMode.ADZAN,
@@ -209,6 +248,16 @@ data class UserPreferences(
     val savedLatitude: Double = -6.2088,
     val savedLongitude: Double = 106.8456,
     val savedLocationName: String = "Jakarta Pusat, Indonesia",
+    val hasSavedLocation: Boolean = false,
     val bookmarkedProphetIds: Set<String> = emptySet(),
-    val eventReminderIds: Set<String> = setOf("idul_fitri", "idul_adha", "awal_ramadhan")
-)
+    val eventReminderIds: Set<String> = setOf("idul_fitri", "idul_adha", "awal_ramadhan"),
+    val quranFontSizeSp: Float = 26f,
+    val quranFontOption: QuranFontOption = QuranFontOption.AMIRI_QURAN,
+    val showQuranTransliteration: Boolean = true,
+    val showQuranTranslation: Boolean = true,
+    val quranOfflineMode: Boolean = false,
+    val quranReciter: QuranReciter = QuranReciter.HANI_AR_RIFAI
+) {
+    fun soundForPrayer(prayerType: PrayerType): AdzanSoundOption =
+        if (prayerType == PrayerType.SUBUH) adzanSound else nonSubuhAdzanSound
+}

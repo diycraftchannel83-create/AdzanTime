@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -47,16 +48,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.domain.model.AdzanSoundOption
 import com.example.domain.model.AppLanguageOption
 import com.example.domain.model.AppThemeOption
 import com.example.domain.model.CalculationMethod
 import com.example.domain.model.DarkModeOption
+import com.example.domain.model.QuranFontOption
 import com.example.domain.model.UserPreferences
 import com.example.ui.theme.previewSecondarySwatchColor
 import com.example.ui.theme.previewSwatchColor
+import com.example.ui.theme.quranFontFamily
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,7 +75,9 @@ fun SettingsSheet(
     onSelectDarkMode: (DarkModeOption) -> Unit,
     onSelectLanguage: (AppLanguageOption) -> Unit,
     onSelectAdzanSound: (AdzanSoundOption) -> Unit,
-    onTogglePreviewSound: (AdzanSoundOption) -> Unit,
+    onSelectNonSubuhAdzanSound: (AdzanSoundOption) -> Unit,
+    onTogglePreviewSound: (AdzanSoundOption, String) -> Unit,
+    onSelectQuranFont: (QuranFontOption) -> Unit,
     onSelectCalcMethod: (CalculationMethod) -> Unit,
     onTestAdzanNotification: () -> Unit,
     onRequestPermissions: () -> Unit,
@@ -236,7 +243,85 @@ fun SettingsSheet(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // Adzan Sound Picker
+            // Al-Quran Font Mode Picker
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.MenuBook,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.settings_quran_font),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+
+            QuranFontOption.entries.forEach { fontOpt ->
+                val selected = preferences.quranFontOption == fontOpt
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .testTag("quran_font_${fontOpt.id}")
+                        .clickable { onSelectQuranFont(fontOpt) },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        }
+                    ),
+                    border = if (selected) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = selected,
+                                onClick = { onSelectQuranFont(fontOpt) }
+                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(fontOpt.titleResId),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    text = stringResource(fontOpt.descResId),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Text(
+                            text = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                            fontFamily = quranFontFamily(fontOpt),
+                            fontSize = 20.sp,
+                            lineHeight = 34.sp,
+                            textAlign = TextAlign.End,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 12.dp, end = 8.dp, top = 4.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // Non-Subuh Adzan Sound Picker (Dzuhur, Ashar, Maghrib, Isya — Default Adzan Mesir 3)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.VolumeUp,
@@ -246,7 +331,88 @@ fun SettingsSheet(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.settings_adzan_sound),
+                    text = stringResource(R.string.settings_adzan_sound_non_subuh),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+
+            AdzanSoundOption.entries.forEach { sound ->
+                val selected = preferences.nonSubuhAdzanSound == sound
+                val isPlaying = playingAudioId == "nonsubuh_${sound.id}"
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                        .testTag("nonsubuh_adzan_sound_${sound.id}")
+                        .clickable { onSelectNonSubuhAdzanSound(sound) },
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        }
+                    ),
+                    border = if (selected) BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary) else null
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = selected,
+                            onClick = { onSelectNonSubuhAdzanSound(sound) }
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(sound.titleResId),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = stringResource(sound.descResId),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable { onTogglePreviewSound(sound, "nonsubuh") }
+                                .testTag("preview_nonsubuh_sound_${sound.id}")
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = if (isPlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow,
+                                    contentDescription = stringResource(sound.titleResId),
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Subuh Adzan Sound Picker
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.VolumeUp,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.settings_adzan_sound_subuh),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -255,7 +421,7 @@ fun SettingsSheet(
 
             AdzanSoundOption.entries.forEach { sound ->
                 val selected = preferences.adzanSound == sound
-                val isPlaying = playingAudioId == "adzan_${sound.id}"
+                val isPlaying = playingAudioId == "subuh_${sound.id}"
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -298,15 +464,15 @@ fun SettingsSheet(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
                             modifier = Modifier
-                                .size(44.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable { onTogglePreviewSound(sound) }
+                                .clickable { onTogglePreviewSound(sound, "subuh") }
                                 .testTag("preview_sound_${sound.id}")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
                                     imageVector = if (isPlaying) Icons.Filled.Stop else Icons.Filled.PlayArrow,
-                                    contentDescription = null,
+                                    contentDescription = stringResource(sound.titleResId),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }

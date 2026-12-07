@@ -56,8 +56,8 @@ import com.example.domain.model.ProphetFeatureTag
 import com.example.domain.model.ProphetStory
 import com.example.ui.i18n.LocalizationHelper
 import com.example.ui.i18n.ProphetStoriesLocalization
-import com.example.ui.theme.AmiriArabicFamily
 import com.example.ui.theme.LocalAppColors
+import com.example.ui.theme.LocalQuranFontFamily
 import com.example.ui.theme.PlayfairDisplayFamily
 import com.example.ui.viewmodel.MainUiState
 
@@ -284,7 +284,7 @@ private fun ProphetLibraryCard(
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                         Text(
                             text = story.arabicVerse,
-                            fontFamily = AmiriArabicFamily,
+                            fontFamily = LocalQuranFontFamily.current,
                             fontSize = 18.sp,
                             lineHeight = 30.sp,
                             textAlign = TextAlign.Right,

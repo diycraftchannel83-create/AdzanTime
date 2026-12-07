@@ -16,6 +16,11 @@ import com.example.domain.model.DailyWorshipReminder
 import com.example.domain.model.DarkModeOption
 import com.example.domain.model.PrayerNotificationMode
 import com.example.domain.model.PrayerType
+import com.example.domain.model.QuranBookmark
+import com.example.domain.model.QuranFontOption
+import com.example.domain.model.QuranLastRead
+import com.example.domain.model.QuranReaderMode
+import com.example.domain.model.QuranReciter
 import com.example.domain.model.UserPreferences
 import com.squareup.moshi.JsonClass
 import com.squareup.moshi.Moshi
@@ -44,25 +49,58 @@ data class WorshipReminderDto(
     val isCustom: Boolean = false
 )
 
+@JsonClass(generateAdapter = true)
+data class QuranBookmarkDto(
+    val surahNumber: Int,
+    val ayahNumber: Int,
+    val surahLatinName: String,
+    val juz: Int,
+    val arabicSnippet: String,
+    val translationSnippet: String,
+    val savedAtMs: Long
+)
+
+@JsonClass(generateAdapter = true)
+data class QuranLastReadDto(
+    val isJuzMode: Boolean,
+    val targetNumber: Int,
+    val surahNumber: Int,
+    val ayahNumber: Int,
+    val label: String
+)
+
 class UserPreferencesRepository(private val context: Context) {
 
     private val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
     private val reminderListType = Types.newParameterizedType(List::class.java, WorshipReminderDto::class.java)
     private val reminderAdapter = moshi.adapter<List<WorshipReminderDto>>(reminderListType)
+    private val bookmarkListType = Types.newParameterizedType(List::class.java, QuranBookmarkDto::class.java)
+    private val bookmarkAdapter = moshi.adapter<List<QuranBookmarkDto>>(bookmarkListType)
+    private val lastReadAdapter = moshi.adapter(QuranLastReadDto::class.java)
 
     private object Keys {
         val THEME = stringPreferencesKey("theme_option")
         val DARK_MODE = stringPreferencesKey("dark_mode_option")
         val LANGUAGE = stringPreferencesKey("language_option")
         val ADZAN_SOUND = stringPreferencesKey("adzan_sound")
+        val NON_SUBUH_ADZAN_SOUND = stringPreferencesKey("non_subuh_adzan_sound")
         val CALC_METHOD = stringPreferencesKey("calculation_method")
         val SAVED_LAT = doublePreferencesKey("saved_lat")
         val SAVED_LON = doublePreferencesKey("saved_lon")
         val SAVED_LOC_NAME = stringPreferencesKey("saved_loc_name")
+        val HAS_SAVED_LOCATION = androidx.datastore.preferences.core.booleanPreferencesKey("has_saved_location")
         val BOOKMARKED_PROPHETS = stringSetPreferencesKey("bookmarked_prophets")
         val EVENT_REMINDERS = stringSetPreferencesKey("event_reminders")
         val WORSHIP_REMINDERS_JSON = stringPreferencesKey("worship_reminders_json")
         val CHECKLIST_DATE = stringPreferencesKey("checklist_date")
+        val QURAN_FONT_SIZE = androidx.datastore.preferences.core.floatPreferencesKey("quran_font_size")
+        val QURAN_FONT_OPTION = stringPreferencesKey("quran_font_option")
+        val QURAN_SHOW_TRANSLITERATION = androidx.datastore.preferences.core.booleanPreferencesKey("quran_show_translit")
+        val QURAN_SHOW_TRANSLATION = androidx.datastore.preferences.core.booleanPreferencesKey("quran_show_translation")
+        val QURAN_BOOKMARKS_JSON = stringPreferencesKey("quran_bookmarks_json")
+        val QURAN_LAST_READ_JSON = stringPreferencesKey("quran_last_read_json")
+        val QURAN_OFFLINE_MODE = androidx.datastore.preferences.core.booleanPreferencesKey("quran_offline_mode")
+        val QURAN_RECITER = stringPreferencesKey("quran_reciter")
         fun prayerMode(type: PrayerType) = stringPreferencesKey("prayer_mode_${type.name}")
     }
 
@@ -70,7 +108,9 @@ class UserPreferencesRepository(private val context: Context) {
         val theme = AppThemeOption.entries.find { it.id == prefs[Keys.THEME] } ?: AppThemeOption.ZAMRUD_MADINAH
         val darkMode = DarkModeOption.entries.find { it.id == prefs[Keys.DARK_MODE] } ?: DarkModeOption.SYSTEM
         val language = AppLanguageOption.entries.find { it.tag == prefs[Keys.LANGUAGE] } ?: AppLanguageOption.SYSTEM
-        val adzanSound = AdzanSoundOption.entries.find { it.id == prefs[Keys.ADZAN_SOUND] } ?: AdzanSoundOption.MAKKAH
+        val adzanSound = AdzanSoundOption.entries.find { it.id == prefs[Keys.ADZAN_SOUND] } ?: AdzanSoundOption.FAJR
+        val nonSubuhAdzanSound = AdzanSoundOption.entries.find { it.id == prefs[Keys.NON_SUBUH_ADZAN_SOUND] }
+            ?: AdzanSoundOption.MESIR
         val calcMethod = CalculationMethod.entries.find { it.name == prefs[Keys.CALC_METHOD] } ?: CalculationMethod.KEMENAG
 
         val prayerModes = PrayerType.entries.associateWith { type ->
@@ -79,19 +119,66 @@ class UserPreferencesRepository(private val context: Context) {
                 ?: if (type == PrayerType.SYURUQ) PrayerNotificationMode.NOTIFICATION else PrayerNotificationMode.ADZAN
         }
 
+        val quranReciter = QuranReciter.entries.find { it.editionId == prefs[Keys.QURAN_RECITER] }
+            ?: QuranReciter.HANI_AR_RIFAI
+        val quranFontOption = QuranFontOption.entries.find { it.id == prefs[Keys.QURAN_FONT_OPTION] }
+            ?: QuranFontOption.AMIRI_QURAN
+
         UserPreferences(
             themeOption = theme,
             darkModeOption = darkMode,
             languageOption = language,
             adzanSound = adzanSound,
+            nonSubuhAdzanSound = nonSubuhAdzanSound,
             calculationMethod = calcMethod,
             prayerModes = prayerModes,
             savedLatitude = prefs[Keys.SAVED_LAT] ?: -6.2088,
             savedLongitude = prefs[Keys.SAVED_LON] ?: 106.8456,
             savedLocationName = prefs[Keys.SAVED_LOC_NAME] ?: "Jakarta Pusat, Indonesia",
+            hasSavedLocation = prefs[Keys.HAS_SAVED_LOCATION] ?: (prefs[Keys.SAVED_LAT] != null),
             bookmarkedProphetIds = prefs[Keys.BOOKMARKED_PROPHETS] ?: emptySet(),
-            eventReminderIds = prefs[Keys.EVENT_REMINDERS] ?: setOf("idul_fitri", "idul_adha", "awal_ramadhan")
+            eventReminderIds = prefs[Keys.EVENT_REMINDERS] ?: setOf("idul_fitri", "idul_adha", "awal_ramadhan"),
+            quranFontSizeSp = prefs[Keys.QURAN_FONT_SIZE] ?: 26f,
+            quranFontOption = quranFontOption,
+            showQuranTransliteration = prefs[Keys.QURAN_SHOW_TRANSLITERATION] ?: true,
+            showQuranTranslation = prefs[Keys.QURAN_SHOW_TRANSLATION] ?: true,
+            quranOfflineMode = prefs[Keys.QURAN_OFFLINE_MODE] ?: false,
+            quranReciter = quranReciter
         )
+    }
+
+    val quranBookmarksFlow: Flow<List<QuranBookmark>> = context.dataStore.data.map { prefs ->
+        val json = prefs[Keys.QURAN_BOOKMARKS_JSON]
+        if (json.isNullOrBlank()) emptyList()
+        else runCatching {
+            bookmarkAdapter.fromJson(json)?.map {
+                QuranBookmark(
+                    surahNumber = it.surahNumber,
+                    ayahNumber = it.ayahNumber,
+                    surahLatinName = it.surahLatinName,
+                    juz = it.juz,
+                    arabicSnippet = it.arabicSnippet,
+                    translationSnippet = it.translationSnippet,
+                    savedAtMs = it.savedAtMs
+                )
+            }
+        }.getOrNull() ?: emptyList()
+    }
+
+    val quranLastReadFlow: Flow<QuranLastRead?> = context.dataStore.data.map { prefs ->
+        val json = prefs[Keys.QURAN_LAST_READ_JSON]
+        if (json.isNullOrBlank()) null
+        else runCatching {
+            lastReadAdapter.fromJson(json)?.let {
+                QuranLastRead(
+                    mode = if (it.isJuzMode) QuranReaderMode.JUZ else QuranReaderMode.SURAH,
+                    targetNumber = it.targetNumber,
+                    surahNumber = it.surahNumber,
+                    ayahNumber = it.ayahNumber,
+                    label = it.label
+                )
+            }
+        }.getOrNull()
     }
 
     val worshipRemindersFlow: Flow<List<DailyWorshipReminder>> = context.dataStore.data.map { prefs ->
@@ -140,6 +227,10 @@ class UserPreferencesRepository(private val context: Context) {
         context.dataStore.edit { it[Keys.ADZAN_SOUND] = option.id }
     }
 
+    suspend fun setNonSubuhAdzanSound(option: AdzanSoundOption) {
+        context.dataStore.edit { it[Keys.NON_SUBUH_ADZAN_SOUND] = option.id }
+    }
+
     suspend fun setCalculationMethod(method: CalculationMethod) {
         context.dataStore.edit { it[Keys.CALC_METHOD] = method.name }
     }
@@ -153,6 +244,77 @@ class UserPreferencesRepository(private val context: Context) {
             it[Keys.SAVED_LAT] = lat
             it[Keys.SAVED_LON] = lon
             it[Keys.SAVED_LOC_NAME] = name
+            it[Keys.HAS_SAVED_LOCATION] = true
+        }
+    }
+
+    suspend fun setQuranFontSize(sizeSp: Float) {
+        context.dataStore.edit { it[Keys.QURAN_FONT_SIZE] = sizeSp.coerceIn(18f, 40f) }
+    }
+
+    suspend fun setQuranFontOption(option: QuranFontOption) {
+        context.dataStore.edit { it[Keys.QURAN_FONT_OPTION] = option.id }
+    }
+
+    suspend fun setQuranShowTransliteration(show: Boolean) {
+        context.dataStore.edit { it[Keys.QURAN_SHOW_TRANSLITERATION] = show }
+    }
+
+    suspend fun setQuranShowTranslation(show: Boolean) {
+        context.dataStore.edit { it[Keys.QURAN_SHOW_TRANSLATION] = show }
+    }
+
+    suspend fun setQuranOfflineMode(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.QURAN_OFFLINE_MODE] = enabled }
+    }
+
+    suspend fun setQuranReciter(reciter: QuranReciter) {
+        context.dataStore.edit { it[Keys.QURAN_RECITER] = reciter.editionId }
+    }
+
+    suspend fun toggleQuranBookmark(bookmark: QuranBookmark): Boolean {
+        var added = false
+        context.dataStore.edit { prefs ->
+            val current = prefs[Keys.QURAN_BOOKMARKS_JSON]?.let { raw ->
+                runCatching { bookmarkAdapter.fromJson(raw) }.getOrNull()
+            }.orEmpty()
+            val exists = current.any {
+                it.surahNumber == bookmark.surahNumber && it.ayahNumber == bookmark.ayahNumber
+            }
+            val updated = if (exists) {
+                added = false
+                current.filterNot {
+                    it.surahNumber == bookmark.surahNumber && it.ayahNumber == bookmark.ayahNumber
+                }
+            } else {
+                added = true
+                listOf(
+                    QuranBookmarkDto(
+                        surahNumber = bookmark.surahNumber,
+                        ayahNumber = bookmark.ayahNumber,
+                        surahLatinName = bookmark.surahLatinName,
+                        juz = bookmark.juz,
+                        arabicSnippet = bookmark.arabicSnippet,
+                        translationSnippet = bookmark.translationSnippet,
+                        savedAtMs = bookmark.savedAtMs
+                    )
+                ) + current
+            }
+            prefs[Keys.QURAN_BOOKMARKS_JSON] = bookmarkAdapter.toJson(updated)
+        }
+        return added
+    }
+
+    suspend fun saveQuranLastRead(lastRead: QuranLastRead) {
+        val dto = QuranLastReadDto(
+            isJuzMode = lastRead.mode == QuranReaderMode.JUZ,
+            targetNumber = lastRead.targetNumber,
+            surahNumber = lastRead.surahNumber,
+            ayahNumber = lastRead.ayahNumber,
+            label = lastRead.label
+        )
+        context.dataStore.edit {
+            it[Keys.QURAN_LAST_READ_JSON] = lastReadAdapter.toJson(dto)
         }
     }
 

@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.example.domain.model.QuranFontOption
 
 val PlusJakartaSansFamily = FontFamily(
     Font(R.font.plus_jakarta_sans, FontWeight.Normal),
@@ -25,6 +26,19 @@ val AmiriArabicFamily = FontFamily(
     Font(R.font.amiri, FontWeight.Normal),
     Font(R.font.amiri, FontWeight.Bold)
 )
+
+val QuranMushafFamily = FontFamily(
+    Font(R.font.amiri_quran, FontWeight.Normal)
+)
+
+val LpmqIsepMisbahFamily = FontFamily(
+    Font(R.font.lpmq_isep_misbah, FontWeight.Normal)
+)
+
+fun quranFontFamily(option: QuranFontOption): FontFamily = when (option) {
+    QuranFontOption.LPMQ_ISEP_MISBAH -> LpmqIsepMisbahFamily
+    QuranFontOption.AMIRI_QURAN -> QuranMushafFamily
+}
 
 val JetBrainsMonoFamily = FontFamily(
     Font(R.font.jetbrains_mono, FontWeight.Normal),

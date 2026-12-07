@@ -14,9 +14,6 @@ import java.util.Date
 
 object AdMobConfig {
     const val APPLICATION_ID = "ca-app-pub-1254774552944426~7676108719"
-
-    // Production Ad Unit IDs for Publisher ca-app-pub-1254774552944426.
-    // Dedicated production App Open and Interstitial units from AdMob Console.
     const val APP_OPEN_AD_UNIT_ID = "ca-app-pub-1254774552944426/9533896500"
     const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-1254774552944426/3774492347"
 }

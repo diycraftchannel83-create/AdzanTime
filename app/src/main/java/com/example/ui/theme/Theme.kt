@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.domain.model.AppThemeOption
 import com.example.domain.model.DarkModeOption
+import com.example.domain.model.QuranFontOption
 
 @Immutable
 data class AppExtendedColors(
@@ -36,6 +37,8 @@ val LocalAppColors = staticCompositionLocalOf {
         subtleBorder = Color(0xFFD5E0DA)
     )
 }
+
+val LocalQuranFontFamily = staticCompositionLocalOf { QuranMushafFamily }
 
 private val AppShapes = Shapes(
     small = RoundedCornerShape(12.dp),
@@ -62,6 +65,7 @@ fun previewSecondarySwatchColor(option: AppThemeOption): Color = when (option) {
 fun NurulAdzanTheme(
     themeOption: AppThemeOption = AppThemeOption.ZAMRUD_MADINAH,
     darkModeOption: DarkModeOption = DarkModeOption.SYSTEM,
+    quranFontOption: QuranFontOption = QuranFontOption.AMIRI_QURAN,
     content: @Composable () -> Unit
 ) {
     val useDark = when (darkModeOption) {
@@ -251,7 +255,10 @@ fun NurulAdzanTheme(
         )
     }
 
-    CompositionLocalProvider(LocalAppColors provides extendedColors) {
+    CompositionLocalProvider(
+        LocalAppColors provides extendedColors,
+        LocalQuranFontFamily provides quranFontFamily(quranFontOption)
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = AppTypography,

@@ -57,8 +57,8 @@ import com.example.domain.model.AppLanguageOption
 import com.example.domain.model.ProphetStory
 import com.example.ui.i18n.LocalizationHelper
 import com.example.ui.i18n.ProphetStoriesLocalization
-import com.example.ui.theme.AmiriArabicFamily
 import com.example.ui.theme.LocalAppColors
+import com.example.ui.theme.LocalQuranFontFamily
 import com.example.ui.theme.PlayfairDisplayFamily
 
 @Composable
@@ -141,7 +141,7 @@ fun ContextualProphetCard(
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Text(
                     text = localized.arabicVerse,
-                    fontFamily = AmiriArabicFamily,
+                    fontFamily = LocalQuranFontFamily.current,
                     fontSize = 19.sp,
                     lineHeight = 32.sp,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -310,7 +310,7 @@ fun ProphetDetailDialog(
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                     Text(
                                         text = localized.arabicVerse,
-                                        fontFamily = AmiriArabicFamily,
+                                        fontFamily = LocalQuranFontFamily.current,
                                         fontSize = 24.sp,
                                         lineHeight = 42.sp,
                                         color = MaterialTheme.colorScheme.onSurface,

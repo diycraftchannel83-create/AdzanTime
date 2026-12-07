@@ -35,14 +35,18 @@ object NotificationScheduler {
     const val EXTRA_BODY = "extra_body"
     const val EXTRA_CHANNEL_ID = "extra_channel_id"
     const val EXTRA_NOTIF_ID = "extra_notif_id"
+    const val EXTRA_SOUND_ID = "extra_sound_id"
 
     const val TYPE_ADZAN = "adzan"
     const val TYPE_WORSHIP = "worship"
+    const val ACTION_STOP_ADZAN = "com.winsmediatama.adzantime.ACTION_STOP_ADZAN"
 
     private const val CHANNEL_SILENT = "nurul_adzan_silent"
     private const val CHANNEL_WORSHIP = "nurul_adzan_worship"
 
-    fun channelIdForAdzanSound(sound: AdzanSoundOption): String = "nurul_adzan_${sound.id}_v1"
+    fun channelIdForAdzanSound(sound: AdzanSoundOption): String =
+        if (sound.remoteUrl != null) "nurul_adzan_${sound.id}_remote_v1"
+        else "nurul_adzan_${sound.id}_v1"
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -55,14 +59,19 @@ object NotificationScheduler {
 
         AdzanSoundOption.entries.forEach { sound ->
             val channelId = channelIdForAdzanSound(sound)
-            val soundUri = Uri.parse("android.resource://${context.packageName}/${sound.rawResId}")
             val channel = NotificationChannel(
                 channelId,
                 "Pengingat ${sound.title}",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = "Notifikasi waktu sholat dengan suara ${sound.title}"
-                setSound(soundUri, alarmAudioAttrs)
+                if (sound.remoteUrl == null) {
+                    val soundUri = Uri.parse("android.resource://${context.packageName}/${sound.rawResId}")
+                    setSound(soundUri, alarmAudioAttrs)
+                } else {
+                    // Remote MP3 playback is handled directly via AdzanAudioPlayer to avoid double audio
+                    setSound(null, null)
+                }
                 enableVibration(true)
             }
             manager.createNotificationChannel(channel)
@@ -150,8 +159,9 @@ object NotificationScheduler {
                 ProphetStoriesRepository.getContextualForPrayer(entry.type),
                 langTag
             )
+            val prayerSound = prefs.soundForPrayer(entry.type)
             val channelId = if (mode == PrayerNotificationMode.ADZAN) {
-                channelIdForAdzanSound(prefs.adzanSound)
+                channelIdForAdzanSound(prayerSound)
             } else {
                 CHANNEL_SILENT
             }
@@ -169,23 +179,18 @@ object NotificationScheduler {
                 title = title,
                 body = body,
                 channelId = channelId,
-                notifId = 2000 + entry.type.ordinal
+                notifId = 2000 + entry.type.ordinal,
+                soundId = if (mode == PrayerNotificationMode.ADZAN) prayerSound.id else null
             )
         }
 
-        // Schedule Daily Worship Reminders using stable IDs, never list positions.
-        val schedulePrefs = context.getSharedPreferences("notification_schedule_state", Context.MODE_PRIVATE)
-        val previousIds = schedulePrefs.getStringSet("worship_request_codes", emptySet()).orEmpty()
-            .mapNotNull { it.toIntOrNull() }.toSet()
-        val activeIds = mutableSetOf<Int>()
-
-        worshipReminders.forEach { reminder ->
-            val stableId = 3000 + (reminder.id.hashCode() and 0x7fffffff) % 1_000_000
+        // Schedule Daily Worship Reminders
+        worshipReminders.forEachIndexed { idx, reminder ->
+            val requestCode = 3000 + idx
             if (!reminder.enabled) {
-                cancelAlarm(context, alarmManager, stableId)
-                return@forEach
+                cancelAlarm(context, alarmManager, requestCode)
+                return@forEachIndexed
             }
-            activeIds += stableId
             val triggerCal = Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, reminder.hour)
                 set(Calendar.MINUTE, reminder.minute)
@@ -201,26 +206,19 @@ object NotificationScheduler {
             )
             val wTitle = LocalizationHelper.localizedWorshipTitle(localizedCtx, reminder)
             val wDesc = LocalizationHelper.localizedWorshipDescription(localizedCtx, reminder)
-            val stableNotificationId = 1_000_000 + (reminder.id.hashCode() and 0x7fffffff) % 1_000_000_000
             scheduleExactOrInexact(
                 context = context,
                 alarmManager = alarmManager,
-                requestCode = stableId,
+                requestCode = requestCode,
                 triggerAtMillis = triggerCal.timeInMillis,
                 type = TYPE_WORSHIP,
                 title = "$wTitle (${reminder.formattedTime})",
                 body = "$wDesc · ${story.prophetName} (${story.surahReference})",
                 channelId = CHANNEL_WORSHIP,
-                notifId = stableNotificationId
+                notifId = 4000 + idx,
+                soundId = null
             )
         }
-
-        // Cancel pending intents for reminders deleted from the user's list.
-        (previousIds - activeIds).forEach { cancelAlarm(context, alarmManager, it) }
-        schedulePrefs.edit()
-            .putStringSet("worship_request_codes", activeIds.map(Int::toString).toSet())
-            .apply()
-
     }
 
     fun showImmediateTestNotification(
@@ -236,8 +234,12 @@ object NotificationScheduler {
             notifId = (System.currentTimeMillis() % 10000).toInt() + 5000,
             channelId = channelId,
             title = title,
-            body = body
+            body = body,
+            sound = sound
         )
+        if (sound?.remoteUrl != null) {
+            AdzanAudioPlayer.playAlarmSound(context.applicationContext, sound)
+        }
     }
 
     fun dispatchNotification(
@@ -245,7 +247,8 @@ object NotificationScheduler {
         notifId: Int,
         channelId: String,
         title: String,
-        body: String
+        body: String,
+        sound: AdzanSoundOption? = null
     ) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val openIntent = Intent(context, MainActivity::class.java).apply {
@@ -258,7 +261,18 @@ object NotificationScheduler {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(context, channelId)
+        val stopIntent = Intent(context, StopAdzanReceiver::class.java).apply {
+            action = ACTION_STOP_ADZAN
+            putExtra(EXTRA_NOTIF_ID, notifId)
+        }
+        val stopPending = PendingIntent.getBroadcast(
+            context,
+            notifId + 10_000,
+            stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(title)
             .setContentText(body)
@@ -266,10 +280,18 @@ object NotificationScheduler {
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
+            .setDeleteIntent(stopPending)
             .setContentIntent(contentPending)
-            .build()
 
-        manager.notify(notifId, notification)
+        if (sound?.remoteUrl != null) {
+            builder.addAction(
+                0,
+                context.getString(R.string.quran_stop_audio),
+                stopPending
+            )
+        }
+
+        manager.notify(notifId, builder.build())
     }
 
     private fun scheduleExactOrInexact(
@@ -281,7 +303,8 @@ object NotificationScheduler {
         title: String,
         body: String,
         channelId: String,
-        notifId: Int
+        notifId: Int,
+        soundId: String?
     ) {
         val intent = Intent(context, AdzanAlarmReceiver::class.java).apply {
             putExtra(EXTRA_TYPE, type)
@@ -289,6 +312,9 @@ object NotificationScheduler {
             putExtra(EXTRA_BODY, body)
             putExtra(EXTRA_CHANNEL_ID, channelId)
             putExtra(EXTRA_NOTIF_ID, notifId)
+            if (soundId != null) {
+                putExtra(EXTRA_SOUND_ID, soundId)
+            }
         }
         val pendingIntent = PendingIntent.getBroadcast(
             context,
@@ -331,9 +357,14 @@ class AdzanAlarmReceiver : BroadcastReceiver() {
         val channelId = intent.getStringExtra(NotificationScheduler.EXTRA_CHANNEL_ID)
             ?: NotificationScheduler.channelIdForAdzanSound(AdzanSoundOption.MAKKAH)
         val notifId = intent.getIntExtra(NotificationScheduler.EXTRA_NOTIF_ID, 2001)
+        val soundId = intent.getStringExtra(NotificationScheduler.EXTRA_SOUND_ID)
+        val sound = soundId?.let { id -> AdzanSoundOption.entries.find { it.id == id } }
 
         NotificationScheduler.ensureChannels(context)
-        NotificationScheduler.dispatchNotification(context, notifId, channelId, title, body)
+        NotificationScheduler.dispatchNotification(context, notifId, channelId, title, body, sound)
+        if (sound?.remoteUrl != null) {
+            AdzanAudioPlayer.playAlarmSound(context.applicationContext, sound)
+        }
 
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
@@ -345,6 +376,17 @@ class AdzanAlarmReceiver : BroadcastReceiver() {
             } finally {
                 pendingResult.finish()
             }
+        }
+    }
+}
+
+class StopAdzanReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        AdzanAudioPlayer.stopAlarmPlayback()
+        val notifId = intent.getIntExtra(NotificationScheduler.EXTRA_NOTIF_ID, -1)
+        if (notifId >= 0) {
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            manager.cancel(notifId)
         }
     }
 }
