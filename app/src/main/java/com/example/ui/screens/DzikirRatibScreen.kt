@@ -28,6 +28,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +48,13 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.content.RatibHaddadCatalog
 import com.example.data.content.RatibHaddadItem
+import com.example.ui.theme.LpmqIsepMisbahFamily
+import com.google.mlkit.nl.translate.Translation
+import com.google.mlkit.nl.translate.TranslatorOptions
+import com.google.android.gms.tasks.Task
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 
 @Composable
 fun DzikirRatibScreen(
@@ -95,6 +105,48 @@ fun RatibHaddadScreen(
     modifier: Modifier = Modifier
 ) {
     BackHandler(onBack = onBack)
+    val context = LocalContext.current
+    val languageTag = remember(context) {
+        context.resources.configuration.locales[0]?.language?.lowercase() ?: "en"
+    }
+    val translatedMeanings = remember { mutableStateListOf<String>() }
+
+    LaunchedEffect(languageTag) {
+        translatedMeanings.clear()
+        val targetLanguage = when (languageTag) {
+            "in", "id" -> "id"
+            "ms" -> "ms"
+            "zh" -> "zh"
+            "ja" -> "ja"
+            "ru" -> "ru"
+            "ko" -> "ko"
+            "vi" -> "vi"
+            "th" -> "th"
+            else -> "en"
+        }
+        if (targetLanguage != "id") {
+            val translator = Translation.getClient(
+                TranslatorOptions.Builder()
+                    .setSourceLanguage("id")
+                    .setTargetLanguage(targetLanguage)
+                    .build()
+            )
+            try {
+                translator.downloadModelIfNeeded().awaitResult()
+                val separator = "\n⟦RATIB_ITEM_SPLIT_7F3A⟧\n"
+                val sourceText = RatibHaddadCatalog.items.joinToString(separator) { it.translation }
+                val result = translator.translate(sourceText).awaitResult()
+                val parts = result.split(separator)
+                if (parts.size == RatibHaddadCatalog.items.size) {
+                    translatedMeanings.addAll(parts)
+                }
+            } catch (_: Exception) {
+                // Keep the complete Indonesian meaning visible if model download or translation fails.
+            } finally {
+                translator.close()
+            }
+        }
+    }
     Column(modifier = modifier.fillMaxSize()) {
         Surface(tonalElevation = 2.dp, color = MaterialTheme.colorScheme.surface) {
             Row(
@@ -125,7 +177,7 @@ fun RatibHaddadScreen(
                 }
             }
             itemsIndexed(RatibHaddadCatalog.items) { index, item ->
-                RatibItemCard(index + 1, item)
+                RatibItemCard(index + 1, item, translatedMeanings.getOrNull(index) ?: item.translation)
             }
             item {
                 Text(
@@ -140,7 +192,7 @@ fun RatibHaddadScreen(
 }
 
 @Composable
-private fun RatibItemCard(number: Int, item: RatibHaddadItem) {
+private fun RatibItemCard(number: Int, item: RatibHaddadItem, localizedTranslation: String) {
     var completedCount by remember(item.title) { mutableIntStateOf(0) }
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -158,7 +210,7 @@ private fun RatibItemCard(number: Int, item: RatibHaddadItem) {
                     item.arabic,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Right,
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 25.sp, lineHeight = 45.sp),
+                    style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LpmqIsepMisbahFamily, fontSize = 27.sp, lineHeight = 48.sp),
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -168,7 +220,7 @@ private fun RatibItemCard(number: Int, item: RatibHaddadItem) {
                 Text(item.transliteration, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
             }
             Text(stringResource(R.string.ratib_translation_label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Text(item.translation, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
+            Text(localizedTranslation, style = MaterialTheme.typography.bodyMedium, lineHeight = 24.sp)
             if (item.repetitions > 1) {
                 HorizontalDivider()
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -189,3 +241,17 @@ private fun RatibItemCard(number: Int, item: RatibHaddadItem) {
         }
     }
 }
+
+
+private suspend fun <T> Task<T>.awaitResult(): T =
+    suspendCancellableCoroutine { continuation ->
+        addOnSuccessListener { value ->
+            if (continuation.isActive) continuation.resume(value)
+        }
+        addOnFailureListener { error ->
+            if (continuation.isActive) continuation.resumeWithException(error)
+        }
+        addOnCanceledListener {
+            continuation.cancel()
+        }
+    }
