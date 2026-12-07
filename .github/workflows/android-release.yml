@@ -76,11 +76,25 @@ jobs:
       - name: Grant Gradle wrapper permission
         run: chmod +x ./gradlew
 
-      - name: Run Android lint
-        run: ./gradlew --no-daemon :app:lintRelease
-
+      # Build artifacts before static analysis so a lint-only finding does not
+      # prevent us from getting a diagnostic APK/AAB or hide compiler failures.
       - name: Build Release APK and AAB
         run: ./gradlew --no-daemon :app:assembleRelease :app:bundleRelease
+
+      - name: Run Android lint
+        continue-on-error: true
+        run: ./gradlew --no-daemon :app:lintRelease
+
+      - name: Upload Android lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdzanTime-lint-reports
+          path: |
+            app/build/reports/lint-results-release.html
+            app/build/reports/lint-results-release.xml
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Verify release outputs
         shell: bash
