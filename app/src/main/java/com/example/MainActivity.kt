@@ -2,8 +2,12 @@ package com.example
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -456,6 +460,18 @@ fun AdzanTimeApp(
                         playingAudioId = state.playingAudioId,
                         hasLocationPermission = state.gpsLocation.permissionGranted,
                         hasNotificationPermission = state.hasNotificationPermission,
+                        canScheduleExactAlarms = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                            baseContext.getSystemService(AlarmManager::class.java).canScheduleExactAlarms(),
+                        onRequestExactAlarmPermission = {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                baseContext.startActivity(
+                                    Intent(
+                                        Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                        Uri.parse("package:${baseContext.packageName}")
+                                    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        },
                         onSelectTheme = { viewModel.setThemeOption(it) },
                         onSelectDarkMode = { viewModel.setDarkModeOption(it) },
                         onSelectLanguage = { viewModel.setLanguageOption(it) },
