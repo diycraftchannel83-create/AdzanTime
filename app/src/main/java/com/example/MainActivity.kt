@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.AccessTimeFilled
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Spa
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -71,11 +72,13 @@ import com.example.ui.components.QiblaCompassDialog
 import com.example.ui.components.SettingsSheet
 import com.example.ui.i18n.rememberLocalizedContext
 import com.example.ui.screens.CalendarEventsScreen
+import com.example.ui.screens.DzikirRatibScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.ProphetsScreen
 import com.example.ui.screens.QuranIndexScreen
 import com.example.ui.screens.QuranReaderScreen
 import com.example.ui.screens.RuqyahScreen
+import com.example.ui.screens.RatibHaddadScreen
 import com.example.ui.screens.WorshipScreen
 import com.example.ui.theme.NurulAdzanTheme
 import com.example.ui.viewmodel.NurulAdzanViewModel
@@ -88,6 +91,8 @@ object Routes {
     const val QURAN_INDEX = "quran_index_screen"
     const val QURAN_READER = "quran_reader_screen"
     const val RUQYAH = "ruqyah_screen"
+    const val DZIKIR_RATIB = "dzikir_ratib_screen"
+    const val RATIB_HADDAD = "ratib_haddad_screen"
 }
 
 private data class NavDestinationItem(
@@ -210,6 +215,12 @@ fun AdzanTimeApp(
                 unselectedIcon = Icons.Outlined.CheckCircle
             ),
             NavDestinationItem(
+                route = Routes.DZIKIR_RATIB,
+                labelResId = R.string.nav_dzikir_ratib,
+                selectedIcon = Icons.Filled.Spa,
+                unselectedIcon = Icons.Filled.Spa
+            ),
+            NavDestinationItem(
                 route = Routes.KISAH_NABI,
                 labelResId = R.string.nav_prophets,
                 selectedIcon = Icons.Filled.AutoStories,
@@ -249,7 +260,7 @@ fun AdzanTimeApp(
 
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
                 val showTopNav = currentRoute != Routes.QURAN_READER &&
-                    currentRoute != Routes.RUQYAH
+                    currentRoute != Routes.RUQYAH && currentRoute != Routes.RATIB_HADDAD
                 val useRail = maxWidth >= 600.dp
 
                 Scaffold(
@@ -385,6 +396,14 @@ fun AdzanTimeApp(
                                         showBackButton = false,
                                         onBack = { navigateTo(Routes.JADWAL) }
                                     )
+                                }
+                                composable(Routes.DZIKIR_RATIB) {
+                                    DzikirRatibScreen(
+                                        onOpenRatib = { navController.navigate(Routes.RATIB_HADDAD) }
+                                    )
+                                }
+                                composable(Routes.RATIB_HADDAD) {
+                                    RatibHaddadScreen(onBack = { navController.popBackStack() })
                                 }
                                 composable(Routes.RUQYAH) {
                                     RuqyahScreen(
