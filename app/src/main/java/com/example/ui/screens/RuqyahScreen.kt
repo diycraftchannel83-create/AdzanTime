@@ -83,7 +83,7 @@ import com.example.domain.model.QuranAyah
 import com.example.domain.model.QuranReciter
 import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.LocalAppColors
-import com.example.ui.theme.LocalQuranFontFamily
+import com.example.ui.theme.LpmqIsepMisbahFamily
 import com.example.ui.theme.PlayfairDisplayFamily
 import com.example.ui.viewmodel.MainUiState
 
@@ -686,7 +686,6 @@ private fun RuqyahEntryCard(
     modifier: Modifier = Modifier
 ) {
     val appColors = LocalAppColors.current
-    val quranFont = LocalQuranFontFamily.current
 
     Card(
         shape = RoundedCornerShape(20.dp),
@@ -725,7 +724,7 @@ private fun RuqyahEntryCard(
                         )
                         Text(
                             text = entry.surahInfo.arabicName,
-                            fontFamily = quranFont,
+                            fontFamily = LpmqIsepMisbahFamily,
                             fontSize = 18.sp,
                             color = MaterialTheme.colorScheme.onSurface
                         )
