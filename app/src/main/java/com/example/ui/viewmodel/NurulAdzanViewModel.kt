@@ -1648,12 +1648,13 @@ class NurulAdzanViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun toggleRuqyahLoop() {
-        val current = _uiState.value
-        val nextLoop = !current.ruqyahIsLooping
-        _uiState.update { it.copy(ruqyahIsLooping = nextLoop) }
-        val hasActive = current.ruqyahAudioQueue.isNotEmpty() && current.quranAudioState.activeGlobalAyah != null
-        if (nextLoop && !hasActive) {
-            playRuqyahAll()
+        val nextLoop = !_uiState.value.ruqyahIsLooping
+        if (nextLoop) {
+            // Repeat All always plays the complete Ruqyah sequence from its first ayah.
+            _uiState.update { it.copy(ruqyahIsLooping = true) }
+            startRuqyahQueue(RuqyahCatalog.allGlobalAyahNumbers)
+        } else {
+            _uiState.update { it.copy(ruqyahIsLooping = false) }
         }
     }
 
