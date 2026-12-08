@@ -78,6 +78,7 @@ import com.example.ui.screens.ProphetsScreen
 import com.example.ui.screens.QuranIndexScreen
 import com.example.ui.screens.QuranReaderScreen
 import com.example.ui.screens.RuqyahScreen
+import com.example.ui.screens.ShadaqahInfakScreen
 import com.example.ui.screens.RatibHaddadScreen
 import com.example.ui.screens.WorshipScreen
 import com.example.ui.theme.NurulAdzanTheme
@@ -87,6 +88,7 @@ object Routes {
     const val JADWAL = "jadwal_screen"
     const val KALENDER = "kalender_screen"
     const val IBADAH = "ibadah_screen"
+    const val SHADAQAH_INFAK = "shadaqah_infak_screen"
     const val KISAH_NABI = "kisah_nabi_screen"
     const val QURAN_INDEX = "quran_index_screen"
     const val QURAN_READER = "quran_reader_screen"
@@ -336,6 +338,9 @@ fun AdzanTimeApp(
                                         onCyclePrayerMode = { viewModel.cyclePrayerNotificationMode(it) },
                                         onOpenProphetStory = { viewModel.openProphetStory(it) }
                                     )
+                                }
+                                composable(Routes.SHADAQAH_INFAK) {
+                                    ShadaqahInfakScreen(onBack = { navController.popBackStack() })
                                 }
                                 composable(Routes.KALENDER) {
                                     CalendarEventsScreen(
