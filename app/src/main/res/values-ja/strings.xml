@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">信仰する人々にとっての導きと癒やし。</string>
     <string name="nav_quran">クルアーン</string>
     <string name="ruqyah_repeat_all">すべてリピート</string>
+    <string name="donation_title">寄付・喜捨</string>
+    <string name="donation_subtitle">共にモスクを建設し、維持しましょう</string>
+    <string name="donation_encouragement_title">恵みの一部を分かち合いましょう</string>
+    <string name="donation_encouragement_body">皆さまの寄付はモスクの建設と維持を支えます。継続する善行となりますように。</string>
+    <string name="donation_gallery_title">モスク建設写真ギャラリー</string>
+    <string name="donation_loading">モスクの写真を読み込んでいます…</string>
+    <string name="donation_load_error">写真を読み込めません。通信環境を確認して再試行してください。</string>
+    <string name="donation_photo_desc">モスク建設記録写真 %1$d</string>
+    <string name="donation_previous">前へ</string>
+    <string name="donation_next">次へ</string>
+    <string name="donation_qris_title">QRISで支払う</string>
+    <string name="donation_qris_instructions">決済アプリまたはモバイルバンキングでQRISコードを読み取ってください。</string>
+    <string name="donation_qris_warning">支払いを完了する前に受取人名と金額を確認してください。</string>
+    <string name="home_donation_subtitle">モスクの建設と維持を支援</string>
+    <string name="ratib_translation_loading">翻訳を準備しています…</string>
+    <string name="ratib_translation_unavailable">現在、翻訳を利用できません。後でもう一度お試しください。</string>
 </resources>
