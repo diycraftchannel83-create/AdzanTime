@@ -110,9 +110,11 @@ fun RatibHaddadScreen(
         context.resources.configuration.locales[0]?.language?.lowercase() ?: "en"
     }
     val translatedMeanings = remember { mutableStateListOf<String>() }
+    var translationFailed by remember { mutableStateOf(false) }
 
     LaunchedEffect(languageTag) {
         translatedMeanings.clear()
+        translationFailed = false
         val targetLanguage = when (languageTag) {
             "in", "id" -> "id"
             "ms" -> "ms"
@@ -137,7 +139,7 @@ fun RatibHaddadScreen(
                     translatedMeanings.add(translator.translate(item.translation).awaitResult())
                 }
             } catch (_: Exception) {
-                // Keep the complete Indonesian meaning visible if model download or translation fails.
+                translationFailed = true
             } finally {
                 translator.close()
             }
@@ -173,7 +175,15 @@ fun RatibHaddadScreen(
                 }
             }
             itemsIndexed(RatibHaddadCatalog.items) { index, item ->
-                RatibItemCard(index + 1, item, translatedMeanings.getOrNull(index) ?: item.translation)
+                RatibItemCard(
+                    index + 1,
+                    item,
+                    if (languageTag == "in" || languageTag == "id") item.translation
+                    else translatedMeanings.getOrNull(index) ?: stringResource(
+                        if (translationFailed) R.string.ratib_translation_unavailable
+                        else R.string.ratib_translation_loading
+                    )
+                )
             }
             item {
                 Text(
