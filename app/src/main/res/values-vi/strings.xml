@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">Sự chỉ dẫn và liều thuốc xoa dịu cho những người tin tưởng.</string>
     <string name="nav_quran">Kinh Qur\'an</string>
     <string name="ruqyah_repeat_all">Lặp lại tất cả</string>
+    <string name="donation_title">Từ thiện &amp; đóng góp</string>
+    <string name="donation_subtitle">Cùng xây dựng và gìn giữ thánh đường</string>
+    <string name="donation_encouragement_title">Hãy dành một phần phước lành để sẻ chia</string>
+    <string name="donation_encouragement_body">Khoản đóng góp của bạn hỗ trợ xây dựng và duy trì thánh đường. Mong đây sẽ là việc thiện tiếp nối lâu dài.</string>
+    <string name="donation_gallery_title">Thư viện ảnh xây dựng thánh đường</string>
+    <string name="donation_loading">Đang tải ảnh thánh đường…</string>
+    <string name="donation_load_error">Không thể tải ảnh. Vui lòng kiểm tra kết nối internet và thử lại.</string>
+    <string name="donation_photo_desc">Ảnh tư liệu xây dựng thánh đường %1$d</string>
+    <string name="donation_previous">Trước</string>
+    <string name="donation_next">Tiếp</string>
+    <string name="donation_qris_title">Thanh toán qua QRIS</string>
+    <string name="donation_qris_instructions">Quét mã QRIS bằng ứng dụng thanh toán hoặc ngân hàng di động.</string>
+    <string name="donation_qris_warning">Vui lòng kiểm tra tên người nhận và số tiền trước khi hoàn tất thanh toán.</string>
+    <string name="home_donation_subtitle">Ủng hộ xây dựng và duy trì thánh đường</string>
+    <string name="ratib_translation_loading">Đang chuẩn bị bản dịch…</string>
+    <string name="ratib_translation_unavailable">Bản dịch hiện tạm thời không khả dụng. Vui lòng thử lại sau.</string>
 </resources>
