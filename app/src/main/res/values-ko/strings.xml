@@ -373,6 +373,10 @@
     <string name="donation_qris_title">QRIS 결제</string>
     <string name="donation_qris_instructions">결제 앱 또는 모바일 뱅킹으로 QRIS 코드를 스캔하세요.</string>
     <string name="donation_qris_warning">결제를 완료하기 전에 수취인 이름과 금액을 확인하세요.</string>
+    <string name="donation_legal_title">재단 법적 정보</string>
+    <string name="donation_qris_share">이미지 공유</string>
+    <string name="donation_qris_close">닫기</string>
+    <string name="donation_qris_share_title">QRIS 이미지 공유</string>
     <string name="home_donation_subtitle">모스크 건립과 유지를 후원하세요</string>
     <string name="ratib_translation_loading">번역을 준비하는 중…</string>
     <string name="ratib_translation_unavailable">현재 번역을 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
