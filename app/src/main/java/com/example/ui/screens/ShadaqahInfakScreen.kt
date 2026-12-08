@@ -152,16 +152,16 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(com.example.R.string.cd_back))
             }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    "Shadaqah & Infak",
+                    stringResource(com.example.R.string.donation_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "Bersama membangun dan memakmurkan masjid",
+                    stringResource(com.example.R.string.donation_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -185,19 +185,19 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    "Mari sisihkan sebagian rezeki",
+                    stringResource(com.example.R.string.donation_encouragement_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "Shadaqah dan infak Anda menjadi dukungan untuk pembangunan serta kemakmuran masjid. Semoga menjadi amal jariyah yang terus mengalir.",
+                    stringResource(com.example.R.string.donation_encouragement_body),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
 
         Text(
-            "Galeri foto pembangunan masjid",
+            stringResource(com.example.R.string.donation_gallery_title),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
@@ -212,14 +212,14 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                     ) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(10.dp))
-                        Text("Memuat foto-foto bangunan masjid…")
+                        Text(stringResource(com.example.R.string.donation_loading))
                     }
                 }
             }
             is MosqueSlidesState.Failed -> {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        "Foto belum dapat dimuat: ${state.message}",
+                        stringResource(com.example.R.string.donation_load_error),
                         modifier = Modifier.padding(18.dp),
                         color = MaterialTheme.colorScheme.error
                     )
@@ -235,7 +235,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                     ) {
                         Image(
                             bitmap = state.pages[currentSlide.coerceIn(state.pages.indices)].asImageBitmap(),
-                            contentDescription = "Foto dokumentasi masjid slide ${currentSlide + 1}",
+                            contentDescription = stringResource(com.example.R.string.donation_photo_desc, currentSlide + 1),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .aspectRatio(0.78f),
@@ -252,7 +252,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                             enabled = currentSlide > 0
                         ) {
                             Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null)
-                            Text("Sebelumnya")
+                            Text(stringResource(com.example.R.string.donation_previous))
                         }
                         Text(
                             "${currentSlide + 1} / ${state.pages.size}",
@@ -265,7 +265,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                             },
                             enabled = currentSlide < state.pages.lastIndex
                         ) {
-                            Text("Berikutnya")
+                            Text(stringResource(com.example.R.string.donation_next))
                             Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null)
                         }
                     }
@@ -275,7 +275,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
 
         Spacer(Modifier.height(4.dp))
         Text(
-            "Pembayaran melalui QRIS",
+            stringResource(com.example.R.string.donation_qris_title),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
@@ -293,17 +293,17 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             ) {
                 AsyncImage(
                     model = MOSQUE_QRIS_URL,
-                    contentDescription = "Kode QRIS untuk pembayaran shadaqah dan infak",
+                    contentDescription = stringResource(com.example.R.string.donation_qris_title),
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                     contentScale = ContentScale.Fit
                 )
                 Text(
-                    "Pindai kode QRIS menggunakan aplikasi pembayaran atau mobile banking Anda.",
+                    stringResource(com.example.R.string.donation_qris_instructions),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    "Pastikan nama penerima dan nominal sudah benar sebelum menyelesaikan pembayaran.",
+                    stringResource(com.example.R.string.donation_qris_warning),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
