@@ -198,6 +198,43 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
         }
 
         Text(
+            stringResource(com.example.R.string.donation_qris_title),
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Card(
+            modifier = Modifier.fillMaxWidth(0.62f),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                AsyncImage(
+                    model = MOSQUE_QRIS_URL,
+                    contentDescription = stringResource(com.example.R.string.donation_qris_title),
+                    modifier = Modifier.fillMaxWidth(0.25f).aspectRatio(1f),
+                    contentScale = ContentScale.Fit
+                )
+                Text(
+                    stringResource(com.example.R.string.donation_qris_instructions),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    stringResource(com.example.R.string.donation_qris_warning),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+
+        Text(
             stringResource(com.example.R.string.donation_gallery_title),
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.titleMedium,
@@ -274,42 +311,6 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(4.dp))
-        Text(
-            stringResource(com.example.R.string.donation_qris_title),
-            modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(18.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                AsyncImage(
-                    model = MOSQUE_QRIS_URL,
-                    contentDescription = stringResource(com.example.R.string.donation_qris_title),
-                    modifier = Modifier.fillMaxWidth().aspectRatio(1f),
-                    contentScale = ContentScale.Fit
-                )
-                Text(
-                    stringResource(com.example.R.string.donation_qris_instructions),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    stringResource(com.example.R.string.donation_qris_warning),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-        }
         Spacer(Modifier.height(20.dp))
     }
 }
