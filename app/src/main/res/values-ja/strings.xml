@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">モスクの建設と維持を支援</string>
     <string name="ratib_translation_loading">翻訳を準備しています…</string>
     <string name="ratib_translation_unavailable">現在、翻訳を利用できません。後でもう一度お試しください。</string>
+    <string name="exact_alarm_permission_explanation">礼拝リマインダーとアザーン通知を予定時刻に実行するため、正確なアラームを許可してください。</string>
+    <string name="btn_enable_exact_alarms">正確なアラームを許可</string>
+    <string name="nav_dzikir_ratib">ズィクルとラーティブ</string>
+    <string name="dzikir_ratib_title">ズィクルとラーティブ</string>
+    <string name="dzikir_ratib_subtitle">毎日の唱念と選定された祈祷集</string>
+    <string name="dzikir_ratib_note">下から読誦集を選択してください。ラーティブ・アル＝ハッダードにはアラビア語本文、ラテン文字の読み方、翻訳、反復回数が含まれます。</string>
+    <string name="ratib_haddad_title">ラーティブ・アル＝ハッダード</string>
+    <string name="ratib_haddad_subtitle">毎日の完全なワird · アラビア語・読み方・翻訳</string>
+    <string name="ratib_haddad_count">%1$d 項目</string>
+    <string name="ratib_haddad_intro">ラーティブ・アル＝ハッダードは、イマーム・アル＝ハビーブ・アブドゥッラー・ビン・アラウィー・アル＝ハッダードによって編まれた祈祷集です。落ち着いて読み、各項目の反復回数に従ってください。</string>
+    <string name="ratib_haddad_source_note">出典：NU Online『ラーティブ・アル＝ハッダード』。文言や順序は地域の版によって異なる場合があるため、師や会衆が使用する冊子とも照合してください。</string>
+    <string name="ratib_transliteration_label">ラテン文字の読み方</string>
+    <string name="ratib_translation_label">意味</string>
+    <string name="ratib_repeat_count">%1$d 回繰り返す</string>
+    <string name="ratib_repeat_progress">%2$d 回中 %1$d 回完了</string>
+    <string name="ratib_repeat_done">完了</string>
+    <string name="ratib_repeat_tap">カウント</string>
+    <string name="ratib_repeat_reset">リセット</string>
 </resources>
