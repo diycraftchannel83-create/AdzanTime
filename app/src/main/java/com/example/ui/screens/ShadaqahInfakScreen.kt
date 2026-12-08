@@ -1,0 +1,310 @@
+package com.example.ui.screens
+
+import android.graphics.Bitmap
+import android.graphics.Rect
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+
+private sealed interface MosqueSlidesState {
+    data object Loading : MosqueSlidesState
+    data class Ready(val pages: List<Bitmap>) : MosqueSlidesState
+    data class Failed(val message: String) : MosqueSlidesState
+}
+
+private const val MOSQUE_PDF_URL =
+    "https://raw.githubusercontent.com/diycraftchannel83-create/AdzanTime/main/Foto%20Bangunan%20Mesjid.pdf"
+private const val MOSQUE_QRIS_URL =
+    "https://raw.githubusercontent.com/diycraftchannel83-create/AdzanTime/main/qris.jpeg"
+
+@Composable
+fun ShadaqahInfakScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val slidesState by produceState<MosqueSlidesState>(
+        initialValue = MosqueSlidesState.Loading,
+        key1 = context
+    ) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val pdfFile = File(context.cacheDir, "foto_bangunan_mesjid.pdf")
+                if (!pdfFile.exists() || pdfFile.length() == 0L) {
+                    val connection = URL(MOSQUE_PDF_URL).openConnection() as HttpURLConnection
+                    connection.connectTimeout = 20_000
+                    connection.readTimeout = 30_000
+                    connection.instanceFollowRedirects = true
+                    try {
+                        connection.inputStream.use { input ->
+                            FileOutputStream(pdfFile).use { output -> input.copyTo(output) }
+                        }
+                    } finally {
+                        connection.disconnect()
+                    }
+                }
+
+                val descriptor = ParcelFileDescriptor.open(
+                    pdfFile,
+                    ParcelFileDescriptor.MODE_READ_ONLY
+                )
+                val renderer = PdfRenderer(descriptor)
+                try {
+                    val pages = mutableListOf<Bitmap>()
+                    for (index in 0 until renderer.pageCount) {
+                        val page = renderer.openPage(index)
+                        try {
+                            val targetWidth = 1400
+                            val targetHeight = (targetWidth.toFloat() * page.height / page.width)
+                                .toInt().coerceAtLeast(1)
+                            val bitmap = Bitmap.createBitmap(
+                                targetWidth,
+                                targetHeight,
+                                Bitmap.Config.ARGB_8888
+                            )
+                            bitmap.eraseColor(android.graphics.Color.WHITE)
+                            page.render(
+                                bitmap,
+                                Rect(0, 0, targetWidth, targetHeight),
+                                null,
+                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
+                            )
+                            pages.add(bitmap)
+                        } finally {
+                            page.close()
+                        }
+                    }
+                    MosqueSlidesState.Ready(pages)
+                } finally {
+                    renderer.close()
+                    descriptor.close()
+                }
+            }.getOrElse {
+                MosqueSlidesState.Failed(
+                    it.message ?: "Tidak dapat memuat foto masjid. Periksa koneksi internet."
+                )
+            }
+        }
+    }
+
+    var currentSlide by remember { mutableIntStateOf(0) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Kembali")
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    "Shadaqah & Infak",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Bersama membangun dan memakmurkan masjid",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Icon(
+                Icons.Filled.Favorite,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(26.dp)
+            )
+        }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    "Mari sisihkan sebagian rezeki",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Shadaqah dan infak Anda menjadi dukungan untuk pembangunan serta kemakmuran masjid. Semoga menjadi amal jariyah yang terus mengalir.",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+
+        Text(
+            "Dokumentasi pembangunan masjid",
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+
+        when (val state = slidesState) {
+            MosqueSlidesState.Loading -> {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(32.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        CircularProgressIndicator()
+                        Spacer(Modifier.height(10.dp))
+                        Text("Memuat foto bangunan masjid…")
+                    }
+                }
+            }
+            is MosqueSlidesState.Failed -> {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "Foto belum dapat dimuat: ${state.message}",
+                        modifier = Modifier.padding(18.dp),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+            is MosqueSlidesState.Ready -> {
+                if (state.pages.isNotEmpty()) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        )
+                    ) {
+                        Image(
+                            bitmap = state.pages[currentSlide.coerceIn(state.pages.indices)].asImageBitmap(),
+                            contentDescription = "Foto dokumentasi masjid slide ${currentSlide + 1}",
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(0.78f),
+                            contentScale = ContentScale.Fit
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        OutlinedButton(
+                            onClick = { currentSlide = (currentSlide - 1).coerceAtLeast(0) },
+                            enabled = currentSlide > 0
+                        ) {
+                            Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = null)
+                            Text("Sebelumnya")
+                        }
+                        Text(
+                            "${currentSlide + 1} / ${state.pages.size}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Button(
+                            onClick = {
+                                currentSlide = (currentSlide + 1).coerceAtMost(state.pages.lastIndex)
+                            },
+                            enabled = currentSlide < state.pages.lastIndex
+                        ) {
+                            Text("Berikutnya")
+                            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = null)
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Pembayaran melalui QRIS",
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                AsyncImage(
+                    model = MOSQUE_QRIS_URL,
+                    contentDescription = "Kode QRIS untuk pembayaran shadaqah dan infak",
+                    modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+                    contentScale = ContentScale.Fit
+                )
+                Text(
+                    "Pindai kode QRIS menggunakan aplikasi pembayaran atau mobile banking Anda.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "Pastikan nama penerima dan nominal sudah benar sebelum menyelesaikan pembayaran.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+        Spacer(Modifier.height(20.dp))
+    }
+}
