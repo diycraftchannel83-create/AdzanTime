@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">Petunjuk dan penawar bagi orang-orang yang beriman.</string>
     <string name="nav_quran">Al-Quran</string>
     <string name="ruqyah_repeat_all">Repeat All (Ulang Semua)</string>
+    <string name="donation_title">Sedekah &amp; Infak</string>
+    <string name="donation_subtitle">Bersama membina dan memakmurkan masjid</string>
+    <string name="donation_encouragement_title">Marilah menyisihkan sebahagian rezeki</string>
+    <string name="donation_encouragement_body">Sedekah dan infak anda menyokong pembinaan serta kemakmuran masjid. Semoga menjadi amal jariah yang berterusan.</string>
+    <string name="donation_gallery_title">Galeri foto pembinaan masjid</string>
+    <string name="donation_loading">Memuatkan foto bangunan masjid…</string>
+    <string name="donation_load_error">Foto tidak dapat dimuatkan. Sila periksa sambungan internet dan cuba lagi.</string>
+    <string name="donation_photo_desc">Foto dokumentasi pembinaan masjid %1$d</string>
+    <string name="donation_previous">Sebelumnya</string>
+    <string name="donation_next">Seterusnya</string>
+    <string name="donation_qris_title">Pembayaran melalui QRIS</string>
+    <string name="donation_qris_instructions">Imbas kod QRIS menggunakan aplikasi pembayaran atau perbankan mudah alih anda.</string>
+    <string name="donation_qris_warning">Pastikan nama penerima dan jumlah adalah betul sebelum menyelesaikan pembayaran.</string>
+    <string name="home_donation_subtitle">Sokong pembinaan dan kemakmuran masjid</string>
+    <string name="ratib_translation_loading">Menyediakan terjemahan…</string>
+    <string name="ratib_translation_unavailable">Terjemahan buat sementara tidak tersedia. Sila cuba lagi kemudian.</string>
 </resources>
