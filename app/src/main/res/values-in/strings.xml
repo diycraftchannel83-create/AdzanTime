@@ -411,6 +411,10 @@
     <string name="donation_qris_title">Pembayaran melalui QRIS</string>
     <string name="donation_qris_instructions">Pindai kode QRIS menggunakan aplikasi pembayaran atau mobile banking Anda.</string>
     <string name="donation_qris_warning">Pastikan nama penerima dan nominal sudah benar sebelum menyelesaikan pembayaran.</string>
+    <string name="donation_legal_title">Legalitas Yayasan</string>
+    <string name="donation_qris_share">Bagikan gambar</string>
+    <string name="donation_qris_close">Tutup</string>
+    <string name="donation_qris_share_title">Bagikan gambar QRIS</string>
     <string name="home_donation_subtitle">Dukung pembangunan dan kemakmuran masjid</string>
     <string name="ratib_translation_loading">Menyiapkan terjemahan…</string>
     <string name="ratib_translation_unavailable">Terjemahan sementara tidak tersedia. Silakan coba lagi nanti.</string>
