@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">Поддержите строительство и содержание мечети</string>
     <string name="ratib_translation_loading">Подготовка перевода…</string>
     <string name="ratib_translation_unavailable">Перевод временно недоступен. Повторите попытку позже.</string>
+    <string name="exact_alarm_permission_explanation">Разрешите точные будильники, чтобы напоминания о молитве и уведомления азана срабатывали по расписанию.</string>
+    <string name="btn_enable_exact_alarms">Разрешить точные будильники</string>
+    <string name="nav_dzikir_ratib">Зикр и ратиб</string>
+    <string name="dzikir_ratib_title">Зикр и ратиб</string>
+    <string name="dzikir_ratib_subtitle">Ежедневное поминание и избранные молитвенные тексты</string>
+    <string name="dzikir_ratib_note">Выберите сборник для чтения ниже. Раздел «Ратиб аль-Хаддад» содержит арабский текст, латинскую транслитерацию, перевод и счётчик повторений.</string>
+    <string name="ratib_haddad_title">Ратиб аль-Хаддад</string>
+    <string name="ratib_haddad_subtitle">Полный ежедневный вирд · арабский текст, транслитерация и перевод</string>
+    <string name="ratib_haddad_count">Разделов для чтения: %1$d</string>
+    <string name="ratib_haddad_intro">Ратиб аль-Хаддад — молитвенный вирд, составленный имамом аль-Хабибом Абдуллахом бин Алави аль-Хаддадом. Читайте спокойно и соблюдайте число повторений для каждого раздела.</string>
+    <string name="ratib_haddad_source_note">Источник текста: NU Online, «Ратиб аль-Хаддад». Сверяйте текст с печатным вирдом вашего учителя или общины: местные издания могут различаться.</string>
+    <string name="ratib_transliteration_label">ТРАНСКРИПЦИЯ</string>
+    <string name="ratib_translation_label">Значение</string>
+    <string name="ratib_repeat_count">Повторить %1$d раз</string>
+    <string name="ratib_repeat_progress">Выполнено %1$d из %2$d</string>
+    <string name="ratib_repeat_done">Готово</string>
+    <string name="ratib_repeat_tap">Счёт</string>
+    <string name="ratib_repeat_reset">Сбросить</string>
 </resources>
