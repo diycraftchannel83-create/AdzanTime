@@ -108,7 +108,6 @@ fun RuqyahScreen(
     modifier: Modifier = Modifier
 ) {
     BackHandler {
-        onStopAudio()
         onBack()
     }
 
@@ -138,10 +137,7 @@ fun RuqyahScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(
-                        onClick = {
-                            onStopAudio()
-                            onBack()
-                        },
+                        onClick = onBack,
                         modifier = Modifier.testTag("ruqyah_back_button")
                     ) {
                         Icon(
