@@ -572,13 +572,13 @@ fun HomeScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            "Shadaqah & Infak",
+                            stringResource(R.string.donation_title),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            "Dukung pembangunan dan kemakmuran masjid",
+                            stringResource(R.string.home_donation_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -588,7 +588,7 @@ fun HomeScreen(
                         onClick = onOpenDonation,
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                     ) {
-                        Text("Infak")
+                        Text(stringResource(R.string.donation_title))
                     }
                 }
             }
