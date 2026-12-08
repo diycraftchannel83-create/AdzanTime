@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">믿는 이들을 위한 인도와 치유.</string>
     <string name="nav_quran">꾸란</string>
     <string name="ruqyah_repeat_all">전체 반복</string>
+    <string name="donation_title">자선 기부 및 인파크</string>
+    <string name="donation_subtitle">함께 모스크를 건립하고 가꾸어 갑니다</string>
+    <string name="donation_encouragement_title">받은 은혜의 일부를 나누세요</string>
+    <string name="donation_encouragement_body">여러분의 기부는 모스크 건립과 유지에 도움이 됩니다. 지속되는 선행이 되기를 바랍니다.</string>
+    <string name="donation_gallery_title">모스크 건립 사진 갤러리</string>
+    <string name="donation_loading">모스크 사진을 불러오는 중…</string>
+    <string name="donation_load_error">사진을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.</string>
+    <string name="donation_photo_desc">모스크 건립 기록 사진 %1$d</string>
+    <string name="donation_previous">이전</string>
+    <string name="donation_next">다음</string>
+    <string name="donation_qris_title">QRIS 결제</string>
+    <string name="donation_qris_instructions">결제 앱 또는 모바일 뱅킹으로 QRIS 코드를 스캔하세요.</string>
+    <string name="donation_qris_warning">결제를 완료하기 전에 수취인 이름과 금액을 확인하세요.</string>
+    <string name="home_donation_subtitle">모스크 건립과 유지를 후원하세요</string>
+    <string name="ratib_translation_loading">번역을 준비하는 중…</string>
+    <string name="ratib_translation_unavailable">현재 번역을 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
 </resources>
