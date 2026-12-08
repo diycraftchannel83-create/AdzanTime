@@ -338,7 +338,11 @@ fun SettingsSheet(
             }
             Spacer(modifier = Modifier.height(8.dp))
 
-            AdzanSoundOption.entries.forEach { sound ->
+            AdzanSoundOption.entries.filterNot { sound ->
+                sound == AdzanSoundOption.MAKKAH ||
+                    sound == AdzanSoundOption.MADINAH ||
+                    sound == AdzanSoundOption.NUSANTARA
+            }.forEach { sound ->
                 val selected = preferences.nonSubuhAdzanSound == sound
                 val isPlaying = playingAudioId == "nonsubuh_${sound.id}"
                 Card(
@@ -419,7 +423,11 @@ fun SettingsSheet(
             }
             Spacer(modifier = Modifier.height(8.dp))
 
-            AdzanSoundOption.entries.forEach { sound ->
+            AdzanSoundOption.entries.filterNot { sound ->
+                sound == AdzanSoundOption.MAKKAH ||
+                    sound == AdzanSoundOption.MADINAH ||
+                    sound == AdzanSoundOption.NUSANTARA
+            }.forEach { sound ->
                 val selected = preferences.adzanSound == sound
                 val isPlaying = playingAudioId == "subuh_${sound.id}"
                 Card(
