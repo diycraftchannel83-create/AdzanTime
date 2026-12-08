@@ -178,6 +178,15 @@ class AdzanPlaybackService : Service() {
     override fun onDestroy() {
         runCatching { player?.release() }
         player = null
+        audioManager?.let { manager ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                focusRequest?.let { manager.abandonAudioFocusRequest(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                manager.abandonAudioFocus(focusListener)
+            }
+        }
+        focusRequest = null
         scope.cancel()
         super.onDestroy()
     }
