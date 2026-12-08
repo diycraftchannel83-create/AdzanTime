@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -21,6 +22,8 @@ import androidx.compose.material.icons.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.Dialog
+import androidx.compose.material3.DialogProperties
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -33,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -139,6 +143,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
     }
 
     var currentSlide by remember { mutableIntStateOf(0) }
+    var showQrisFullScreen by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -218,7 +223,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                 AsyncImage(
                     model = MOSQUE_QRIS_URL,
                     contentDescription = stringResource(com.example.R.string.donation_qris_title),
-                    modifier = Modifier.fillMaxWidth(0.75f).aspectRatio(1f),
+                    modifier = Modifier.fillMaxWidth(0.75f).aspectRatio(1f).clickable { showQrisFullScreen = true },
                     contentScale = ContentScale.Fit
                 )
                 Text(
@@ -234,6 +239,19 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             }
         }
 
+        if (showQrisFullScreen) {
+            Dialog(onDismissRequest = { showQrisFullScreen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Column(modifier = Modifier.fillMaxSize().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                            OutlinedButton(onClick = { showQrisFullScreen = false }) { Text("Tutup") }
+                        }
+                        AsyncImage(model = MOSQUE_QRIS_URL, contentDescription = stringResource(com.example.R.string.donation_qris_title), modifier = Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
+                        Text(stringResource(com.example.R.string.donation_qris_instructions), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        }
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
