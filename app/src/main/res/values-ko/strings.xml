@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">모스크 건립과 유지를 후원하세요</string>
     <string name="ratib_translation_loading">번역을 준비하는 중…</string>
     <string name="ratib_translation_unavailable">현재 번역을 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="exact_alarm_permission_explanation">기도 알림과 아잔 알림이 예약된 시간에 실행되도록 정확한 알람을 허용하세요.</string>
+    <string name="btn_enable_exact_alarms">정확한 알람 권한 허용</string>
+    <string name="nav_dzikir_ratib">즈크르 및 라티브</string>
+    <string name="dzikir_ratib_title">즈크르 및 라티브</string>
+    <string name="dzikir_ratib_subtitle">매일의 기억과 엄선된 기도문</string>
+    <string name="dzikir_ratib_note">아래에서 낭송 모음을 선택하세요. 라티브 알하닷에는 아랍어 원문, 라틴 문자 발음, 번역 및 반복 횟수가 포함됩니다.</string>
+    <string name="ratib_haddad_title">라티브 알하닷</string>
+    <string name="ratib_haddad_subtitle">완전한 일일 와르드 · 아랍어, 발음 및 번역</string>
+    <string name="ratib_haddad_count">낭송 항목 %1$d개</string>
+    <string name="ratib_haddad_intro">라티브 알하닷은 이맘 알하비브 압둘라 빈 알라위 알하닷이 편찬한 기도문입니다. 차분히 읽고 각 항목에 표시된 반복 횟수를 따르세요.</string>
+    <string name="ratib_haddad_source_note">자료 출처: NU Online, 라티브 알하닷. 지역 판본에 따라 문구와 순서가 다를 수 있으므로 스승이나 공동체에서 사용하는 인쇄본과 대조하세요.</string>
+    <string name="ratib_transliteration_label">라틴 문자 발음</string>
+    <string name="ratib_translation_label">뜻</string>
+    <string name="ratib_repeat_count">%1$d회 반복</string>
+    <string name="ratib_repeat_progress">%2$d회 중 %1$d회 완료</string>
+    <string name="ratib_repeat_done">완료</string>
+    <string name="ratib_repeat_tap">횟수 세기</string>
+    <string name="ratib_repeat_reset">초기화</string>
 </resources>
