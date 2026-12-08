@@ -234,6 +234,52 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             }
         }
 
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    "Legalitas Yayasan",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "1. Akta Notaris",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text("Dikeluarkan oleh: Yemi Djuniawati, SH")
+                    Text("Tanggal: 15 Juli 1999")
+                    Text("Nomor: 3")
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "2. Surat Keputusan Menteri Hukum dan Hak Asasi Manusia Republik Indonesia",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text("Tanggal: 15 Desember 2010")
+                    Text("Nomor: AHU-1225.AH.02.01-2010")
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "3. Surat Keputusan Kepala Badan Pertanahan Nasional Republik Indonesia",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text("Tanggal: 17 Oktober 2014")
+                    Text("Nomor: 223/KEP-17.3/X/2014")
+                }
+            }
+        }
+
         Text(
             stringResource(com.example.R.string.donation_gallery_title),
             modifier = Modifier.fillMaxWidth(),
