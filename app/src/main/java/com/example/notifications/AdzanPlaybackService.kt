@@ -117,17 +117,26 @@ class AdzanPlaybackService : Service() {
 
     private fun playRaw(sound: AdzanSoundOption) {
         runCatching {
-            MediaPlayer.create(this, sound.rawResId)?.apply {
+            MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_ALARM)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                         .build()
                 )
+                setDataSource(
+                    this@AdzanPlaybackService,
+                    android.net.Uri.parse("android.resource://$packageName/${sound.rawResId}")
+                )
+                setOnPreparedListener { it.start() }
                 setOnCompletionListener { stopPlayback() }
+                setOnErrorListener { _, _, _ ->
+                    stopPlayback()
+                    true
+                }
                 player = this
-                start()
-            } ?: stopPlayback()
+                prepareAsync()
+            }
         }.onFailure { stopPlayback() }
     }
 
