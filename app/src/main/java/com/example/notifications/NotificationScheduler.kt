@@ -225,9 +225,10 @@ object NotificationScheduler {
     ) {
         ensureChannels(context)
         val channelId = if (sound != null) channelIdForAdzanSound(sound) else CHANNEL_WORSHIP
+        val notifId = (System.currentTimeMillis() % 10000).toInt() + 5000
         dispatchNotification(
             context = context,
-            notifId = (System.currentTimeMillis() % 10000).toInt() + 5000,
+            notifId = notifId,
             channelId = channelId,
             title = title,
             body = body,
