@@ -373,6 +373,10 @@
     <string name="donation_qris_title">Thanh toán qua QRIS</string>
     <string name="donation_qris_instructions">Quét mã QRIS bằng ứng dụng thanh toán hoặc ngân hàng di động.</string>
     <string name="donation_qris_warning">Vui lòng kiểm tra tên người nhận và số tiền trước khi hoàn tất thanh toán.</string>
+    <string name="donation_legal_title">Thông tin pháp lý của quỹ</string>
+    <string name="donation_qris_share">Chia sẻ hình ảnh</string>
+    <string name="donation_qris_close">Đóng</string>
+    <string name="donation_qris_share_title">Chia sẻ hình ảnh QRIS</string>
     <string name="home_donation_subtitle">Ủng hộ xây dựng và duy trì thánh đường</string>
     <string name="ratib_translation_loading">Đang chuẩn bị bản dịch…</string>
     <string name="ratib_translation_unavailable">Bản dịch hiện tạm thời không khả dụng. Vui lòng thử lại sau.</string>
