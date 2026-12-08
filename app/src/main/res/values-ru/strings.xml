@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">Верное руководство и исцеление для тех, кто уверовал.</string>
     <string name="nav_quran">Коран</string>
     <string name="ruqyah_repeat_all">Повторять всё</string>
+    <string name="donation_title">Пожертвования и инфак</string>
+    <string name="donation_subtitle">Вместе строим и поддерживаем мечеть</string>
+    <string name="donation_encouragement_title">Поделитесь частью дарованного вам</string>
+    <string name="donation_encouragement_body">Ваши пожертвования помогают строить мечеть и поддерживать её работу. Пусть это станет непрерывной милостыней.</string>
+    <string name="donation_gallery_title">Фотогалерея строительства мечети</string>
+    <string name="donation_loading">Загрузка фотографий мечети…</string>
+    <string name="donation_load_error">Не удалось загрузить фотографии. Проверьте подключение к интернету и повторите попытку.</string>
+    <string name="donation_photo_desc">Фотоотчёт о строительстве мечети %1$d</string>
+    <string name="donation_previous">Назад</string>
+    <string name="donation_next">Далее</string>
+    <string name="donation_qris_title">Оплата через QRIS</string>
+    <string name="donation_qris_instructions">Отсканируйте QRIS с помощью платёжного приложения или мобильного банка.</string>
+    <string name="donation_qris_warning">Перед оплатой проверьте имя получателя и сумму.</string>
+    <string name="home_donation_subtitle">Поддержите строительство и содержание мечети</string>
+    <string name="ratib_translation_loading">Подготовка перевода…</string>
+    <string name="ratib_translation_unavailable">Перевод временно недоступен. Повторите попытку позже.</string>
 </resources>
