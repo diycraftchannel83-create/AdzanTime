@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import android.graphics.Bitmap
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableIntStateOf
@@ -45,10 +47,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil.compose.AsyncImage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
@@ -144,6 +148,9 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
 
     var currentSlide by remember { mutableIntStateOf(0) }
     var showQrisFullScreen by remember { mutableStateOf(false) }
+    var showLegalDetails by remember { mutableStateOf(false) }
+    var showEncouragementDetails by remember { mutableStateOf(false) }
+    val coroutineScope = rememberCoroutineScope()
 
     Column(
         modifier = Modifier
@@ -192,13 +199,16 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             ) {
                 Text(
                     stringResource(com.example.R.string.donation_encouragement_title),
+                    modifier = Modifier.fillMaxWidth().clickable { showEncouragementDetails = !showEncouragementDetails },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
-                Text(
-                    stringResource(com.example.R.string.donation_encouragement_body),
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                if (showEncouragementDetails) {
+                    Text(
+                        stringResource(com.example.R.string.donation_encouragement_body),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
         }
 
@@ -243,8 +253,42 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
             Dialog(onDismissRequest = { showQrisFullScreen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     Column(modifier = Modifier.fillMaxSize().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                            OutlinedButton(onClick = { showQrisFullScreen = false }) { Text("Tutup") }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedButton(onClick = {
+                                coroutineScope.launch {
+                                    runCatching {
+                                        val qrisFile = kotlinx.coroutines.withContext(Dispatchers.IO) {
+                                            val directory = File(context.cacheDir, "shared").apply { mkdirs() }
+                                            val target = File(directory, "qris.jpeg")
+                                            val connection = URL(MOSQUE_QRIS_URL).openConnection() as HttpURLConnection
+                                            connection.connectTimeout = 20000
+                                            connection.readTimeout = 30000
+                                            try {
+                                                connection.inputStream.use { input ->
+                                                    FileOutputStream(target).use { output -> input.copyTo(output) }
+                                                }
+                                            } finally {
+                                                connection.disconnect()
+                                            }
+                                            target
+                                        }
+                                        val imageUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", qrisFile)
+                                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "image/jpeg"
+                                            putExtra(Intent.EXTRA_STREAM, imageUri)
+                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                        }
+                                        context.startActivity(Intent.createChooser(sendIntent, context.getString(com.example.R.string.donation_qris_share_title)))
+                                    }
+                                }
+                            }) { Text(stringResource(com.example.R.string.donation_qris_share)) }
+                            OutlinedButton(onClick = { showQrisFullScreen = false }) {
+                                Text(stringResource(com.example.R.string.donation_qris_close))
+                            }
                         }
                         AsyncImage(model = MOSQUE_QRIS_URL, contentDescription = stringResource(com.example.R.string.donation_qris_title), modifier = Modifier.fillMaxWidth().weight(1f), contentScale = ContentScale.Fit)
                         Text(stringResource(com.example.R.string.donation_qris_instructions), style = MaterialTheme.typography.bodyMedium)
@@ -263,10 +307,12 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    "Legalitas Yayasan",
+                    stringResource(com.example.R.string.donation_legal_title),
+                    modifier = Modifier.fillMaxWidth().clickable { showLegalDetails = !showLegalDetails },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
+                if (showLegalDetails) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
                         "1. Akta Notaris",
@@ -294,6 +340,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                     )
                     Text("Tanggal: 17 Oktober 2014")
                     Text("Nomor: 223/KEP-17.3/X/2014")
+                }
                 }
             }
         }
