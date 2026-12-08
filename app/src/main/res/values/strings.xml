@@ -400,4 +400,20 @@
     <string name="ratib_repeat_tap">Count</string>
     <string name="ratib_repeat_reset">Reset</string>
 
+    <string name="donation_title">Shadaqah &amp; Infak</string>
+    <string name="donation_subtitle">Together, building and sustaining the mosque</string>
+    <string name="donation_encouragement_title">Set aside a portion of your blessings</string>
+    <string name="donation_encouragement_body">Your shadaqah and infak support the construction and upkeep of the mosque. May it become a lasting charity.</string>
+    <string name="donation_gallery_title">Mosque construction photo gallery</string>
+    <string name="donation_loading">Loading mosque photos…</string>
+    <string name="donation_load_error">Photos could not be loaded. Please check your internet connection and try again.</string>
+    <string name="donation_photo_desc">Mosque construction documentation photo %1$d</string>
+    <string name="donation_previous">Previous</string>
+    <string name="donation_next">Next</string>
+    <string name="donation_qris_title">Payment via QRIS</string>
+    <string name="donation_qris_instructions">Scan this QRIS code using your payment app or mobile banking.</string>
+    <string name="donation_qris_warning">Check the recipient name and amount before completing the payment.</string>
+    <string name="home_donation_subtitle">Support mosque construction and upkeep</string>
+    <string name="ratib_translation_loading">Preparing translation…</string>
+    <string name="ratib_translation_unavailable">Translation is temporarily unavailable. Please try again later.</string>
 </resources>
