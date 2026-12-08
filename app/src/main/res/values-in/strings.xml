@@ -414,4 +414,6 @@
     <string name="home_donation_subtitle">Dukung pembangunan dan kemakmuran masjid</string>
     <string name="ratib_translation_loading">Menyiapkan terjemahan…</string>
     <string name="ratib_translation_unavailable">Terjemahan sementara tidak tersedia. Silakan coba lagi nanti.</string>
+    <string name="exact_alarm_permission_explanation">Izinkan alarm tepat agar pengingat salat dan notifikasi azan berjalan sesuai jadwal.</string>
+    <string name="btn_enable_exact_alarms">Aktifkan Izin Alarm Tepat</string>
 </resources>
