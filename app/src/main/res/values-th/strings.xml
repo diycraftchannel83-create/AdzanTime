@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">สนับสนุนการก่อสร้างและดูแลมัสยิด</string>
     <string name="ratib_translation_loading">กำลังเตรียมคำแปล…</string>
     <string name="ratib_translation_unavailable">ขณะนี้ยังไม่สามารถใช้คำแปลได้ โปรดลองอีกครั้งภายหลัง</string>
+    <string name="exact_alarm_permission_explanation">อนุญาตการตั้งปลุกแบบตรงเวลา เพื่อให้การเตือนละหมาดและการแจ้งเตือนอะซานทำงานตามกำหนด</string>
+    <string name="btn_enable_exact_alarms">อนุญาตการตั้งปลุกแบบตรงเวลา</string>
+    <string name="nav_dzikir_ratib">ซิกิรและรอติบ</string>
+    <string name="dzikir_ratib_title">ซิกิรและรอติบ</string>
+    <string name="dzikir_ratib_subtitle">การรำลึกถึงอัลลอฮ์ประจำวันและบทภาวนาที่คัดสรร</string>
+    <string name="dzikir_ratib_note">เลือกชุดบทอ่านด้านล่าง ส่วนรอติบอัลฮัดดาดประกอบด้วยข้อความภาษาอาหรับ คำอ่านอักษรละติน คำแปล และตัวนับจำนวนครั้ง</string>
+    <string name="ratib_haddad_title">รอติบอัลฮัดดาด</string>
+    <string name="ratib_haddad_subtitle">วิร์ดประจำวันฉบับสมบูรณ์ · ภาษาอาหรับ คำอ่าน และคำแปล</string>
+    <string name="ratib_haddad_count">บทอ่าน %1$d ส่วน</string>
+    <string name="ratib_haddad_intro">รอติบอัลฮัดดาดเป็นบทภาวนาที่เรียบเรียงโดยอัลอิมาม อัลฮะบีบ อับดุลลอฮ์ บิน อะลาวี อัลฮัดดาด โปรดอ่านอย่างสงบและทำซ้ำตามจำนวนที่ระบุในแต่ละส่วน</string>
+    <string name="ratib_haddad_source_note">แหล่งอ้างอิง: NU Online, รอติบอัลฮัดดาด โปรดตรวจสอบเทียบกับฉบับพิมพ์ที่ครูหรือชุมชนของท่านใช้ เนื่องจากแต่ละฉบับอาจมีถ้อยคำและลำดับต่างกัน</string>
+    <string name="ratib_transliteration_label">คำอ่านอักษรละติน</string>
+    <string name="ratib_translation_label">ความหมาย</string>
+    <string name="ratib_repeat_count">ทำซ้ำ %1$d ครั้ง</string>
+    <string name="ratib_repeat_progress">เสร็จแล้ว %1$d จาก %2$d ครั้ง</string>
+    <string name="ratib_repeat_done">เสร็จแล้ว</string>
+    <string name="ratib_repeat_tap">นับ</string>
+    <string name="ratib_repeat_reset">รีเซ็ต</string>
 </resources>
