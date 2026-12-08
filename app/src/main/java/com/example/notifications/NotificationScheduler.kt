@@ -45,8 +45,8 @@ object NotificationScheduler {
     private const val CHANNEL_WORSHIP = "nurul_adzan_worship"
 
     fun channelIdForAdzanSound(sound: AdzanSoundOption): String =
-        if (sound.remoteUrl != null) "nurul_adzan_${sound.id}_remote_v1"
-        else "nurul_adzan_${sound.id}_v1"
+        if (sound.remoteUrl != null) "nurul_adzan_${sound.id}_remote_v2"
+        else "nurul_adzan_${sound.id}_v2"
 
     fun ensureChannels(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
