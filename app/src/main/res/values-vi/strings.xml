@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">Ủng hộ xây dựng và duy trì thánh đường</string>
     <string name="ratib_translation_loading">Đang chuẩn bị bản dịch…</string>
     <string name="ratib_translation_unavailable">Bản dịch hiện tạm thời không khả dụng. Vui lòng thử lại sau.</string>
+    <string name="exact_alarm_permission_explanation">Cho phép báo thức chính xác để lời nhắc giờ cầu nguyện và thông báo azan hoạt động đúng lịch.</string>
+    <string name="btn_enable_exact_alarms">Cho phép báo thức chính xác</string>
+    <string name="nav_dzikir_ratib">Dhikr &amp; Ratib</string>
+    <string name="dzikir_ratib_title">Dhikr &amp; Ratib</string>
+    <string name="dzikir_ratib_subtitle">Tưởng niệm hằng ngày và các bài nguyện được tuyển chọn</string>
+    <string name="dzikir_ratib_note">Chọn bộ bài đọc bên dưới. Phần Ratib al-Haddad gồm văn bản tiếng Ả Rập, cách đọc Latin, bản dịch và bộ đếm số lần lặp.</string>
+    <string name="ratib_haddad_title">Ratib al-Haddad</string>
+    <string name="ratib_haddad_subtitle">Wird hằng ngày đầy đủ · tiếng Ả Rập, phiên âm và bản dịch</string>
+    <string name="ratib_haddad_count">%1$d phần đọc</string>
+    <string name="ratib_haddad_intro">Ratib al-Haddad là bài wird do Imam al-Habib Abdullah bin Alawi al-Haddad biên soạn. Hãy đọc chậm rãi và tuân theo số lần lặp được hiển thị ở mỗi phần.</string>
+    <string name="ratib_haddad_source_note">Nguồn văn bản: NU Online, Ratib al-Haddad. Vui lòng đối chiếu với bản in được thầy hướng dẫn hoặc cộng đồng sử dụng vì các ấn bản địa phương có thể khác nhau.</string>
+    <string name="ratib_transliteration_label">CÁCH ĐỌC LATIN</string>
+    <string name="ratib_translation_label">Ý nghĩa</string>
+    <string name="ratib_repeat_count">Lặp lại %1$d lần</string>
+    <string name="ratib_repeat_progress">Đã hoàn thành %1$d trên %2$d</string>
+    <string name="ratib_repeat_done">Hoàn tất</string>
+    <string name="ratib_repeat_tap">Đếm</string>
+    <string name="ratib_repeat_reset">Đặt lại</string>
 </resources>
