@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.example.R
 import com.example.ui.i18n.LocalizationHelper
@@ -125,20 +126,31 @@ fun QiblaCompassDialog(
                 }
 
                 Text(
-                    text = locationName,
+                    text = locationName.ifBlank { stringResource(R.string.qibla_title) },
                     style = MaterialTheme.typography.bodySmall,
                     color = onSurfaceVariant
                 )
+                Spacer(modifier = Modifier.height(5.dp))
+                Text(
+                    text = "ARAHKAN PERANGKAT MENUJU KA'BAH",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = goldColor,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.1f.sp
+                )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Box(
-                    modifier = Modifier.size(220.dp),
+                    modifier = Modifier.size(270.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Canvas(modifier = Modifier.size(210.dp)) {
+                    Canvas(modifier = Modifier.size(258.dp)) {
                         val center = Offset(size.width / 2f, size.height / 2f)
-                        val radius = size.minDimension / 2f - 10.dp.toPx()
+                        val radius = size.minDimension / 2f - 18.dp.toPx()
+                        drawCircle(color = goldColor.copy(alpha = 0.10f), radius = radius + 13.dp.toPx(), center = center)
+                        drawCircle(color = goldColor.copy(alpha = 0.75f), radius = radius + 8.dp.toPx(), center = center, style = Stroke(width = 1.dp.toPx()))
+                        drawCircle(color = surfaceVariant.copy(alpha = 0.55f), radius = radius, center = center)
 
                         drawCircle(
                             color = if (isAligned) successColor else surfaceVariant,
@@ -187,6 +199,20 @@ fun QiblaCompassDialog(
                                 path = path,
                                 color = if (isAligned) successColor else goldColor
                             )
+                            // Kaaba pictogram marks the Qibla destination.
+                            val marker = Offset(center.x, tip.y + 13.dp.toPx())
+                            val markerWidth = 19.dp.toPx()
+                            val markerHeight = 16.dp.toPx()
+                            drawRect(
+                                color = Color(0xFF171717),
+                                topLeft = Offset(marker.x - markerWidth / 2f, marker.y - markerHeight / 2f),
+                                size = androidx.compose.ui.geometry.Size(markerWidth, markerHeight)
+                            )
+                            drawRect(
+                                color = goldColor,
+                                topLeft = Offset(marker.x - markerWidth / 2f, marker.y - markerHeight / 2f),
+                                size = androidx.compose.ui.geometry.Size(markerWidth, 4.dp.toPx())
+                            )
                             drawLine(
                                 color = primaryColor.copy(alpha = 0.5f),
                                 start = center,
@@ -203,7 +229,7 @@ fun QiblaCompassDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(14.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
                     shape = RoundedCornerShape(50),
@@ -222,7 +248,7 @@ fun QiblaCompassDialog(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
