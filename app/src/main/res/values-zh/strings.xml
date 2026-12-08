@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">对归信者而言，古兰经是正道指引与疗愈。</string>
     <string name="nav_quran">古兰经</string>
     <string name="ruqyah_repeat_all">全部循环</string>
+    <string name="donation_title">施舍与捐献</string>
+    <string name="donation_subtitle">携手建设并维护清真寺</string>
+    <string name="donation_encouragement_title">分享您所得恩典的一部分</string>
+    <string name="donation_encouragement_body">您的捐献将支持清真寺的建设与维护。愿这成为持续不断的善功。</string>
+    <string name="donation_gallery_title">清真寺建设照片集</string>
+    <string name="donation_loading">正在加载清真寺照片…</string>
+    <string name="donation_load_error">无法加载照片。请检查网络连接后重试。</string>
+    <string name="donation_photo_desc">清真寺建设记录照片 %1$d</string>
+    <string name="donation_previous">上一张</string>
+    <string name="donation_next">下一张</string>
+    <string name="donation_qris_title">通过 QRIS 付款</string>
+    <string name="donation_qris_instructions">请使用支付应用或手机银行扫描 QRIS 二维码。</string>
+    <string name="donation_qris_warning">完成付款前，请确认收款人名称和金额正确。</string>
+    <string name="home_donation_subtitle">支持清真寺建设与维护</string>
+    <string name="ratib_translation_loading">正在准备翻译…</string>
+    <string name="ratib_translation_unavailable">翻译暂时不可用，请稍后重试。</string>
 </resources>
