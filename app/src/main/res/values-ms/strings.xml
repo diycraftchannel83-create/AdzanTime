@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">Sokong pembinaan dan kemakmuran masjid</string>
     <string name="ratib_translation_loading">Menyediakan terjemahan…</string>
     <string name="ratib_translation_unavailable">Terjemahan buat sementara tidak tersedia. Sila cuba lagi kemudian.</string>
+    <string name="exact_alarm_permission_explanation">Benarkan penggera tepat supaya peringatan solat dan pemberitahuan azan berjalan mengikut jadual.</string>
+    <string name="btn_enable_exact_alarms">Benarkan Penggera Tepat</string>
+    <string name="nav_dzikir_ratib">Zikir &amp; Ratib</string>
+    <string name="dzikir_ratib_title">Zikir &amp; Ratib</string>
+    <string name="dzikir_ratib_subtitle">Zikir harian dan himpunan wirid pilihan</string>
+    <string name="dzikir_ratib_note">Pilih himpunan bacaan di bawah. Ratib al-Haddad menyediakan teks Arab, panduan bacaan Rumi, terjemahan dan kiraan ulangan.</string>
+    <string name="ratib_haddad_title">Ratib al-Haddad</string>
+    <string name="ratib_haddad_subtitle">Wirid harian lengkap · Arab, transliterasi &amp; terjemahan</string>
+    <string name="ratib_haddad_count">%1$d bahagian bacaan</string>
+    <string name="ratib_haddad_intro">Ratib al-Haddad ialah wirid yang disusun oleh al-Imam al-Habib Abdullah bin Alawi al-Haddad. Bacalah dengan tenang dan ikuti bilangan ulangan bagi setiap bahagian.</string>
+    <string name="ratib_haddad_source_note">Rujukan teks: NU Online, Ratib al-Haddad. Sila bandingkan dengan wirid bercetak yang digunakan oleh guru atau jemaah anda kerana edisi setempat mungkin berbeza.</string>
+    <string name="ratib_transliteration_label">PANDUAN BACAAN RUMI</string>
+    <string name="ratib_translation_label">Maksud</string>
+    <string name="ratib_repeat_count">Ulang %1$d kali</string>
+    <string name="ratib_repeat_progress">%1$d daripada %2$d selesai</string>
+    <string name="ratib_repeat_done">Selesai</string>
+    <string name="ratib_repeat_tap">Kira</string>
+    <string name="ratib_repeat_reset">Tetapkan semula</string>
 </resources>
