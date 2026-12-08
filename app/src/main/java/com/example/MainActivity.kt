@@ -335,6 +335,7 @@ fun AdzanTimeApp(
                                         onOpenSettings = { showSettingsSheet = true },
                                         onOpenQuran = { navigateTo(Routes.QURAN_INDEX) },
                                         onOpenRuqyah = { navController.navigate(Routes.RUQYAH) },
+                                        onOpenDonation = { navController.navigate(Routes.SHADAQAH_INFAK) },
                                         onCyclePrayerMode = { viewModel.cyclePrayerNotificationMode(it) },
                                         onOpenProphetStory = { viewModel.openProphetStory(it) }
                                     )
