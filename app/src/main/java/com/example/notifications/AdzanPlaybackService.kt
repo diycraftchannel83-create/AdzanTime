@@ -29,8 +29,7 @@ class AdzanPlaybackService : Service() {
     private var audioManager: AudioManager? = null
     private var notifId: Int = NOTIFICATION_ID
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
-        // Never pause or duck adzan because of a transient notification focus change.
-        // The exclusive alarm focus is held until playback completes or the user stops it.
+        // Keep adzan playing through transient notification focus changes.
         if (change == AudioManager.AUDIOFOCUS_LOSS) stopPlayback()
     }
 
@@ -45,9 +44,9 @@ class AdzanPlaybackService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        notifId = intent.getIntExtra(EXTRA_NOTIF_ID, NOTIFICATION_ID)
-        val title = intent.getStringExtra(EXTRA_TITLE) ?: "Adzan sedang berkumandang"
-        val body = intent.getStringExtra(EXTRA_BODY) ?: "Tekan Stop Adzan untuk menghentikan suara."
+        notifId = intent?.getIntExtra(EXTRA_NOTIF_ID, NOTIFICATION_ID) ?: NOTIFICATION_ID
+        val title = intent?.getStringExtra(EXTRA_TITLE) ?: "Adzan sedang berkumandang"
+        val body = intent?.getStringExtra(EXTRA_BODY) ?: "Tekan Stop Adzan untuk menghentikan suara."
         startForeground(notifId, buildNotification(title, body))
         requestExclusiveAudioFocus()
         scope.launch {
@@ -58,11 +57,8 @@ class AdzanPlaybackService : Service() {
                     ?.absolutePath
             }
             kotlinx.coroutines.withContext(Dispatchers.Main) {
-                if (sound.remoteUrl != null && source == null) {
-                    playRaw(sound)
-                } else {
-                    playSource(sound, source)
-                }
+                if (sound.remoteUrl != null && source == null) playRaw(sound)
+                else playSource(sound, source)
             }
         }
         return START_NOT_STICKY
