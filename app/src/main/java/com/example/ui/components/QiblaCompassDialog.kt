@@ -227,10 +227,10 @@ fun QiblaCompassDialog(
                             )
                         }
                     }
-                    Text("N", modifier = Modifier.align(Alignment.TopCenter).padding(top = 2.dp), color = Color(0xFFD94B4B), fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelSmall)
-                    Text("S", modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
-                    Text("W", modifier = Modifier.align(Alignment.CenterStart).padding(start = 3.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
-                    Text("E", modifier = Modifier.align(Alignment.CenterEnd).padding(end = 3.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.dir_n), modifier = Modifier.align(Alignment.TopCenter).padding(top = 2.dp), color = Color(0xFFD94B4B), fontWeight = FontWeight.Black, style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.dir_s), modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.dir_w), modifier = Modifier.align(Alignment.CenterStart).padding(start = 3.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.dir_e), modifier = Modifier.align(Alignment.CenterEnd).padding(end = 3.dp), color = onSurfaceVariant, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
