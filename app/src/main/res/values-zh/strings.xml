@@ -376,4 +376,22 @@
     <string name="home_donation_subtitle">支持清真寺建设与维护</string>
     <string name="ratib_translation_loading">正在准备翻译…</string>
     <string name="ratib_translation_unavailable">翻译暂时不可用，请稍后重试。</string>
+    <string name="exact_alarm_permission_explanation">请允许精确闹钟，以便礼拜提醒和宣礼通知按预定时间运行。</string>
+    <string name="btn_enable_exact_alarms">允许精确闹钟</string>
+    <string name="nav_dzikir_ratib">赞念与拉特卜</string>
+    <string name="dzikir_ratib_title">赞念与拉特卜</string>
+    <string name="dzikir_ratib_subtitle">每日纪念真主与精选祈祷文</string>
+    <string name="dzikir_ratib_note">请选择下方的诵读集。哈达德拉特卜部分包含阿拉伯原文、拉丁转写、译文和重复次数计数器。</string>
+    <string name="ratib_haddad_title">哈达德拉特卜</string>
+    <string name="ratib_haddad_subtitle">完整每日祈祷文 · 阿拉伯文、转写与译文</string>
+    <string name="ratib_haddad_count">%1$d 个诵读段落</string>
+    <string name="ratib_haddad_intro">哈达德拉特卜是由伊玛目哈比卜阿卜杜拉·本·阿拉维·哈达德编订的祈祷文。请平静诵读，并按照每段显示的次数重复。</string>
+    <string name="ratib_haddad_source_note">文本参考：NU Online《哈达德拉特卜》。不同地方版本的措辞和顺序可能不同，请与您的老师或团体使用的印刷版本核对。</string>
+    <string name="ratib_transliteration_label">拉丁转写</string>
+    <string name="ratib_translation_label">含义</string>
+    <string name="ratib_repeat_count">重复 %1$d 次</string>
+    <string name="ratib_repeat_progress">已完成 %1$d / %2$d</string>
+    <string name="ratib_repeat_done">完成</string>
+    <string name="ratib_repeat_tap">计数</string>
+    <string name="ratib_repeat_reset">重置</string>
 </resources>
