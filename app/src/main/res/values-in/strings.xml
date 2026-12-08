@@ -398,4 +398,20 @@
     <string name="ratib_repeat_tap">Hitung</string>
     <string name="ratib_repeat_reset">Ulangi</string>
 
+    <string name="donation_title">Sedekah &amp; Infak</string>
+    <string name="donation_subtitle">Bersama membangun dan memakmurkan masjid</string>
+    <string name="donation_encouragement_title">Mari sisihkan sebagian rezeki</string>
+    <string name="donation_encouragement_body">Sedekah dan infak Anda mendukung pembangunan serta kemakmuran masjid. Semoga menjadi amal jariyah yang terus mengalir.</string>
+    <string name="donation_gallery_title">Galeri foto pembangunan masjid</string>
+    <string name="donation_loading">Memuat foto-foto bangunan masjid…</string>
+    <string name="donation_load_error">Foto belum dapat dimuat. Periksa koneksi internet lalu coba lagi.</string>
+    <string name="donation_photo_desc">Foto dokumentasi pembangunan masjid %1$d</string>
+    <string name="donation_previous">Sebelumnya</string>
+    <string name="donation_next">Berikutnya</string>
+    <string name="donation_qris_title">Pembayaran melalui QRIS</string>
+    <string name="donation_qris_instructions">Pindai kode QRIS menggunakan aplikasi pembayaran atau mobile banking Anda.</string>
+    <string name="donation_qris_warning">Pastikan nama penerima dan nominal sudah benar sebelum menyelesaikan pembayaran.</string>
+    <string name="home_donation_subtitle">Dukung pembangunan dan kemakmuran masjid</string>
+    <string name="ratib_translation_loading">Menyiapkan terjemahan…</string>
+    <string name="ratib_translation_unavailable">Terjemahan sementara tidak tersedia. Silakan coba lagi nanti.</string>
 </resources>
