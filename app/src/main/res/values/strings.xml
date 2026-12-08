@@ -413,6 +413,10 @@
     <string name="donation_qris_title">Payment via QRIS</string>
     <string name="donation_qris_instructions">Scan this QRIS code using your payment app or mobile banking.</string>
     <string name="donation_qris_warning">Check the recipient name and amount before completing the payment.</string>
+    <string name="donation_legal_title">Legalitas Yayasan</string>
+    <string name="donation_qris_share">Share image</string>
+    <string name="donation_qris_close">Close</string>
+    <string name="donation_qris_share_title">Share QRIS image</string>
     <string name="home_donation_subtitle">Support mosque construction and upkeep</string>
     <string name="ratib_translation_loading">Preparing translation…</string>
     <string name="ratib_translation_unavailable">Translation is temporarily unavailable. Please try again later.</string>
