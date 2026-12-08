@@ -373,6 +373,10 @@
     <string name="donation_qris_title">QRISで支払う</string>
     <string name="donation_qris_instructions">決済アプリまたはモバイルバンキングでQRISコードを読み取ってください。</string>
     <string name="donation_qris_warning">支払いを完了する前に受取人名と金額を確認してください。</string>
+    <string name="donation_legal_title">財団の法的情報</string>
+    <string name="donation_qris_share">画像を共有</string>
+    <string name="donation_qris_close">閉じる</string>
+    <string name="donation_qris_share_title">QRIS画像を共有</string>
     <string name="home_donation_subtitle">モスクの建設と維持を支援</string>
     <string name="ratib_translation_loading">翻訳を準備しています…</string>
     <string name="ratib_translation_unavailable">現在、翻訳を利用できません。後でもう一度お試しください。</string>
