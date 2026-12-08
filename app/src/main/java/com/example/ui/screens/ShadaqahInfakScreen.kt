@@ -218,7 +218,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                 AsyncImage(
                     model = MOSQUE_QRIS_URL,
                     contentDescription = stringResource(com.example.R.string.donation_qris_title),
-                    modifier = Modifier.fillMaxWidth(0.25f).aspectRatio(1f),
+                    modifier = Modifier.fillMaxWidth(0.75f).aspectRatio(1f),
                     contentScale = ContentScale.Fit
                 )
                 Text(
