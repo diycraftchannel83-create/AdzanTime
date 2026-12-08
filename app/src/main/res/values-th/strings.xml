@@ -373,6 +373,10 @@
     <string name="donation_qris_title">ชำระเงินผ่าน QRIS</string>
     <string name="donation_qris_instructions">สแกน QRIS ด้วยแอปชำระเงินหรือโมบายแบงก์กิ้ง</string>
     <string name="donation_qris_warning">โปรดตรวจสอบชื่อผู้รับและจำนวนเงินก่อนยืนยันการชำระเงิน</string>
+    <string name="donation_legal_title">ข้อมูลทางกฎหมายของมูลนิธิ</string>
+    <string name="donation_qris_share">แชร์รูปภาพ</string>
+    <string name="donation_qris_close">ปิด</string>
+    <string name="donation_qris_share_title">แชร์ภาพ QRIS</string>
     <string name="home_donation_subtitle">สนับสนุนการก่อสร้างและดูแลมัสยิด</string>
     <string name="ratib_translation_loading">กำลังเตรียมคำแปล…</string>
     <string name="ratib_translation_unavailable">ขณะนี้ยังไม่สามารถใช้คำแปลได้ โปรดลองอีกครั้งภายหลัง</string>
