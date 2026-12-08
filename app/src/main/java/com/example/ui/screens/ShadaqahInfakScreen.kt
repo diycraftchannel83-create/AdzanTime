@@ -69,7 +69,20 @@ private fun extractMosquePhotos(resources: PDResources?, output: MutableList<Bit
             is PDImageXObject -> {
                 val image = xObject.image
                 if (image.width >= 250 && image.height >= 250) {
-                    output.add(image)
+                    val scale = minOf(1f, 1600f / maxOf(image.width, image.height))
+                    if (scale < 1f) {
+                        output.add(
+                            Bitmap.createScaledBitmap(
+                                image,
+                                (image.width * scale).toInt().coerceAtLeast(1),
+                                (image.height * scale).toInt().coerceAtLeast(1),
+                                true
+                            )
+                        )
+                        image.recycle()
+                    } else {
+                        output.add(image)
+                    }
                 }
             }
             is PDFormXObject -> extractMosquePhotos(xObject.resources, output)
