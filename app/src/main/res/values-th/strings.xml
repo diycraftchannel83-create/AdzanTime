@@ -360,4 +360,20 @@
     <string name="ruqyah_desc_fussilat_44">ทางนำและยารักษาสำหรับบรรดาผู้ศรัทธา</string>
     <string name="nav_quran">อัลกุรอาน</string>
     <string name="ruqyah_repeat_all">เล่นซ้ำทั้งหมด</string>
+    <string name="donation_title">การบริจาคและอินฟาก</string>
+    <string name="donation_subtitle">ร่วมกันสร้างและดูแลมัสยิด</string>
+    <string name="donation_encouragement_title">แบ่งปันส่วนหนึ่งจากริซกีที่ได้รับ</string>
+    <string name="donation_encouragement_body">การบริจาคของคุณช่วยสนับสนุนการก่อสร้างและดูแลมัสยิด ขอให้เป็นความดีที่ส่งผลต่อเนื่อง</string>
+    <string name="donation_gallery_title">แกลเลอรีภาพการก่อสร้างมัสยิด</string>
+    <string name="donation_loading">กำลังโหลดภาพมัสยิด…</string>
+    <string name="donation_load_error">ไม่สามารถโหลดภาพได้ โปรดตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="donation_photo_desc">ภาพบันทึกการก่อสร้างมัสยิด %1$d</string>
+    <string name="donation_previous">ก่อนหน้า</string>
+    <string name="donation_next">ถัดไป</string>
+    <string name="donation_qris_title">ชำระเงินผ่าน QRIS</string>
+    <string name="donation_qris_instructions">สแกน QRIS ด้วยแอปชำระเงินหรือโมบายแบงก์กิ้ง</string>
+    <string name="donation_qris_warning">โปรดตรวจสอบชื่อผู้รับและจำนวนเงินก่อนยืนยันการชำระเงิน</string>
+    <string name="home_donation_subtitle">สนับสนุนการก่อสร้างและดูแลมัสยิด</string>
+    <string name="ratib_translation_loading">กำลังเตรียมคำแปล…</string>
+    <string name="ratib_translation_unavailable">ขณะนี้ยังไม่สามารถใช้คำแปลได้ โปรดลองอีกครั้งภายหลัง</string>
 </resources>
