@@ -79,7 +79,6 @@ private fun extractMosquePhotos(resources: PDResources?, output: MutableList<Bit
                                 true
                             )
                         )
-                        image.recycle()
                     } else {
                         output.add(image)
                     }
