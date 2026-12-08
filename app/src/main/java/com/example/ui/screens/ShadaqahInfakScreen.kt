@@ -1,9 +1,6 @@
 package com.example.ui.screens
 
 import android.graphics.Bitmap
-import android.graphics.Rect
-import android.graphics.pdf.PdfRenderer
-import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -50,6 +47,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.pdmodel.PDResources
+import com.tom_roush.pdfbox.pdmodel.graphics.form.PDFormXObject
+import com.tom_roush.pdfbox.pdmodel.graphics.image.PDImageXObject
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -57,6 +59,22 @@ private sealed interface MosqueSlidesState {
     data object Loading : MosqueSlidesState
     data class Ready(val pages: List<Bitmap>) : MosqueSlidesState
     data class Failed(val message: String) : MosqueSlidesState
+}
+
+ 
+private fun extractMosquePhotos(resources: PDResources?, output: MutableList<Bitmap>) {
+    if (resources == null) return
+    for (name in resources.xObjectNames) {
+        when (val xObject = resources.getXObject(name)) {
+            is PDImageXObject -> {
+                val image = xObject.image
+                if (image.width >= 250 && image.height >= 250) {
+                    output.add(image)
+                }
+            }
+            is PDFormXObject -> extractMosquePhotos(xObject.resources, output)
+        }
+    }
 }
 
 private const val MOSQUE_PDF_URL =
@@ -88,40 +106,16 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                     }
                 }
 
-                val descriptor = ParcelFileDescriptor.open(
-                    pdfFile,
-                    ParcelFileDescriptor.MODE_READ_ONLY
-                )
-                val renderer = PdfRenderer(descriptor)
-                try {
-                    val pages = mutableListOf<Bitmap>()
-                    for (index in 0 until renderer.pageCount) {
-                        val page = renderer.openPage(index)
-                        try {
-                            val targetWidth = 1400
-                            val targetHeight = (targetWidth.toFloat() * page.height / page.width)
-                                .toInt().coerceAtLeast(1)
-                            val bitmap = Bitmap.createBitmap(
-                                targetWidth,
-                                targetHeight,
-                                Bitmap.Config.ARGB_8888
-                            )
-                            bitmap.eraseColor(android.graphics.Color.WHITE)
-                            page.render(
-                                bitmap,
-                                Rect(0, 0, targetWidth, targetHeight),
-                                null,
-                                PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY
-                            )
-                            pages.add(bitmap)
-                        } finally {
-                            page.close()
-                        }
+                PDFBoxResourceLoader.init(context)
+                PDDocument.load(pdfFile).use { document ->
+                    val photos = mutableListOf<Bitmap>()
+                    document.pages.forEach { page ->
+                        extractMosquePhotos(page.resources, photos)
                     }
-                    MosqueSlidesState.Ready(pages)
-                } finally {
-                    renderer.close()
-                    descriptor.close()
+                    if (photos.isEmpty()) {
+                        error("Tidak ditemukan foto bangunan masjid di dalam PDF.")
+                    }
+                    MosqueSlidesState.Ready(photos)
                 }
             }.getOrElse {
                 MosqueSlidesState.Failed(
@@ -191,7 +185,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
         }
 
         Text(
-            "Dokumentasi pembangunan masjid",
+            "Galeri foto pembangunan masjid",
             modifier = Modifier.fillMaxWidth(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
@@ -206,7 +200,7 @@ fun ShadaqahInfakScreen(onBack: () -> Unit) {
                     ) {
                         CircularProgressIndicator()
                         Spacer(Modifier.height(10.dp))
-                        Text("Memuat foto bangunan masjid…")
+                        Text("Memuat foto-foto bangunan masjid…")
                     }
                 }
             }
