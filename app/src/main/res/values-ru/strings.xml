@@ -373,6 +373,10 @@
     <string name="donation_qris_title">Оплата через QRIS</string>
     <string name="donation_qris_instructions">Отсканируйте QRIS с помощью платёжного приложения или мобильного банка.</string>
     <string name="donation_qris_warning">Перед оплатой проверьте имя получателя и сумму.</string>
+    <string name="donation_legal_title">Юридические сведения фонда</string>
+    <string name="donation_qris_share">Поделиться изображением</string>
+    <string name="donation_qris_close">Закрыть</string>
+    <string name="donation_qris_share_title">Поделиться изображением QRIS</string>
     <string name="home_donation_subtitle">Поддержите строительство и содержание мечети</string>
     <string name="ratib_translation_loading">Подготовка перевода…</string>
     <string name="ratib_translation_unavailable">Перевод временно недоступен. Повторите попытку позже.</string>
