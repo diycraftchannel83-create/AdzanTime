@@ -65,13 +65,9 @@ object NotificationScheduler {
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = "Notifikasi waktu sholat dengan suara ${sound.title}"
-                if (sound.remoteUrl == null) {
-                    val soundUri = Uri.parse("android.resource://${context.packageName}/${sound.rawResId}")
-                    setSound(soundUri, alarmAudioAttrs)
-                } else {
-                    // Remote MP3 playback is handled directly via AdzanAudioPlayer to avoid double audio
-                    setSound(null, null)
-                }
+                // Adzan audio is played by AdzanPlaybackService, not by the notification channel.
+                // This prevents Android from treating a long adzan recording as a short notification tone.
+                setSound(null, null)
                 enableVibration(true)
             }
             manager.createNotificationChannel(channel)
@@ -237,8 +233,8 @@ object NotificationScheduler {
             body = body,
             sound = sound
         )
-        if (sound?.remoteUrl != null) {
-            AdzanAudioPlayer.playAlarmSound(context.applicationContext, sound)
+        if (sound != null) {
+            AdzanPlaybackService.start(context, notifId, title, body, sound.id)
         }
     }
 
@@ -279,11 +275,12 @@ object NotificationScheduler {
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
-            .setAutoCancel(true)
+            .setOngoing(sound != null)
+            .setAutoCancel(sound == null)
             .setDeleteIntent(stopPending)
             .setContentIntent(contentPending)
 
-        if (sound?.remoteUrl != null) {
+        if (sound != null) {
             builder.addAction(
                 0,
                 context.getString(R.string.quran_stop_audio),
@@ -362,8 +359,8 @@ class AdzanAlarmReceiver : BroadcastReceiver() {
 
         NotificationScheduler.ensureChannels(context)
         NotificationScheduler.dispatchNotification(context, notifId, channelId, title, body, sound)
-        if (sound?.remoteUrl != null) {
-            AdzanAudioPlayer.playAlarmSound(context.applicationContext, sound)
+        if (sound != null) {
+            AdzanPlaybackService.start(context, notifId, title, body, sound.id)
         }
 
         val pendingResult = goAsync()
@@ -383,6 +380,7 @@ class AdzanAlarmReceiver : BroadcastReceiver() {
 class StopAdzanReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         AdzanAudioPlayer.stopAlarmPlayback()
+        AdzanPlaybackService.stop(context)
         val notifId = intent.getIntExtra(NotificationScheduler.EXTRA_NOTIF_ID, -1)
         if (notifId >= 0) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
